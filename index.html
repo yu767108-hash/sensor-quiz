@@ -5,129 +5,187 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f1ece0" id="meta-theme-color" />
+  <meta name="theme-color" content="#f3efe5" id="meta-theme-color" />
   <title>传感器与检测技术基础 · 宋韵习题册</title>
+  <!-- 渐进增强加载思源宋体与杂志衬线数字体，离线环境自动无痕降级系统字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       「宋韵 · 淡境」手机端刷题网页样式
-       审美理念：淡 · 静 · 远 · 韵
-       三境切换：宣纸 (xuanzhi) / 金桂 (jingui) / 夜墨 (yemo)
+       「宋韵 · 雅集」高定书卷编辑风移动端刷题系统 (v2.0)
+       美学融合：宋式克制留白 × 宋瓷釉质微光 × 现代杂志发丝线网格
+       四境切换：宣纸 (xuanzhi) / 天青 (tianqing) / 金桂 (jingui) / 夜墨 (yemo)
        ===================================================================== */
     :root {
-      --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+      --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+      --num-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --fs-stem: 17px;
-      --fs-opt: 15.5px;
-      --fs-body: 14.5px;
-      --lh-stem: 1.75;
+      --fs-stem: 17.5px;
+      --fs-opt: 15px;
+      --fs-body: 14px;
+      --lh-stem: 1.84;
     }
 
     html[data-font="sm"] {
       --fs-stem: 15.5px;
-      --fs-opt: 14px;
-      --fs-body: 13.5px;
+      --fs-opt: 13.8px;
+      --fs-body: 13px;
     }
     html[data-font="md"] {
-      --fs-stem: 17px;
-      --fs-opt: 15.5px;
-      --fs-body: 14.5px;
+      --fs-stem: 17.5px;
+      --fs-opt: 15px;
+      --fs-body: 14px;
     }
     html[data-font="lg"] {
-      --fs-stem: 19px;
-      --fs-opt: 17px;
-      --fs-body: 16px;
+      --fs-stem: 19.5px;
+      --fs-opt: 16.8px;
+      --fs-body: 15.5px;
     }
 
-    /* 1. 宣纸素境（默认） */
+    /* 1. 宣纸素境（默认 · 宋版古宣） */
     html[data-theme="xuanzhi"] {
-      --bg: #f1ece0;
-      --bg-elev: rgba(252, 249, 242, 0.90);
-      --bg-solid: #faf7ef;
-      --bg-soft: rgba(120, 108, 90, 0.065);
-      --bg-hover: rgba(120, 108, 90, 0.11);
-      --border: rgba(154, 141, 120, 0.28);
-      --border-strong: rgba(132, 118, 96, 0.44);
-      --ink: #2c2721;
-      --ink-2: #5b5348;
-      --ink-3: #857c6e;
-      --accent: #3d524c;
+      --bg: #f3efe5;
+      --bg-card: rgba(253, 250, 244, 0.86);
+      --bg-solid: #fcf9f2;
+      --bg-wash: rgba(112, 100, 82, 0.05);
+      --bg-wash-hover: rgba(112, 100, 82, 0.095);
+      --hairline: rgba(128, 114, 94, 0.20);
+      --hairline-strong: rgba(112, 98, 78, 0.36);
+      --specular: rgba(255, 255, 255, 0.72);
+      --ink: #27221c;
+      --ink-2: #585046;
+      --ink-3: #8c8274;
+      --accent: #2f4944;
+      --accent-2: #3d5d56;
       --accent-fg: #f8f4eb;
-      --accent-soft: rgba(61, 82, 76, 0.10);
-      --cinnabar: #b03a28;
-      --cinnabar-bg: rgba(176, 58, 40, 0.085);
-      --cinnabar-border: rgba(176, 58, 40, 0.34);
-      --jade: #386b55;
-      --jade-bg: rgba(56, 107, 85, 0.095);
-      --jade-border: rgba(56, 107, 85, 0.36);
-      --gold: #a57a32;
-      --gold-bg: rgba(165, 122, 50, 0.10);
-      --shadow: 0 8px 26px rgba(72, 60, 42, 0.065);
-      --topbar-bg: rgba(241, 236, 224, 0.88);
-      --mist-color: rgba(105, 116, 108, 0.07);
-      --grain-opacity: 0.55;
+      --accent-soft: rgba(47, 73, 68, 0.085);
+      --cinnabar: #a63728;
+      --cinnabar-bg: rgba(166, 55, 40, 0.075);
+      --cinnabar-border: rgba(166, 55, 40, 0.34);
+      --jade: #356853;
+      --jade-bg: rgba(53, 104, 83, 0.085);
+      --jade-border: rgba(53, 104, 83, 0.36);
+      --gold: #9e742b;
+      --gold-bg: rgba(158, 116, 43, 0.09);
+      --shadow-card: 0 12px 34px -12px rgba(62, 50, 34, 0.09), 0 1px 2px rgba(62, 50, 34, 0.04);
+      --shadow-dock: 0 14px 36px -8px rgba(46, 38, 28, 0.16), 0 1px 3px rgba(46, 38, 28, 0.06);
+      --glass-bg: rgba(247, 243, 234, 0.82);
+      --mist-a: rgba(114, 128, 120, 0.08);
+      --mist-b: rgba(196, 174, 134, 0.11);
+      --grain-op: 0.48;
+      --ring-track: rgba(128, 114, 94, 0.16);
     }
 
-    /* 2. 金桂暗香 */
+    /* 2. 汝窑天青（宋瓷巅峰釉色） */
+    html[data-theme="tianqing"] {
+      --bg: #e9efec;
+      --bg-card: rgba(248, 251, 249, 0.86);
+      --bg-solid: #f5f9f7;
+      --bg-wash: rgba(66, 94, 92, 0.055);
+      --bg-wash-hover: rgba(66, 94, 92, 0.105);
+      --hairline: rgba(84, 112, 110, 0.20);
+      --hairline-strong: rgba(70, 98, 98, 0.36);
+      --specular: rgba(255, 255, 255, 0.78);
+      --ink: #1f2b2c;
+      --ink-2: #4b5d5e;
+      --ink-3: #7c8f90;
+      --accent: #2c4e56;
+      --accent-2: #3b646d;
+      --accent-fg: #f4f9f7;
+      --accent-soft: rgba(44, 78, 86, 0.09);
+      --cinnabar: #a93b2e;
+      --cinnabar-bg: rgba(169, 59, 46, 0.08);
+      --cinnabar-border: rgba(169, 59, 46, 0.34);
+      --jade: #2e6b58;
+      --jade-bg: rgba(46, 107, 88, 0.09);
+      --jade-border: rgba(46, 107, 88, 0.36);
+      --gold: #9a7430;
+      --gold-bg: rgba(154, 116, 48, 0.09);
+      --shadow-card: 0 12px 34px -12px rgba(34, 58, 60, 0.10), 0 1px 2px rgba(34, 58, 60, 0.04);
+      --shadow-dock: 0 14px 36px -8px rgba(26, 48, 52, 0.16), 0 1px 3px rgba(26, 48, 52, 0.06);
+      --glass-bg: rgba(238, 244, 241, 0.84);
+      --mist-a: rgba(94, 138, 136, 0.11);
+      --mist-b: rgba(142, 174, 166, 0.10);
+      --grain-op: 0.38;
+      --ring-track: rgba(84, 112, 110, 0.17);
+    }
+
+    /* 3. 金桂暗香（宋画秋绢暖金） */
     html[data-theme="jingui"] {
-      --bg: #f4efe3;
-      --bg-elev: rgba(254, 251, 244, 0.92);
-      --bg-solid: #fdfaf2;
-      --bg-soft: rgba(154, 126, 74, 0.075);
-      --bg-hover: rgba(154, 126, 74, 0.13);
-      --border: rgba(178, 148, 94, 0.30);
-      --border-strong: rgba(162, 128, 70, 0.46);
-      --ink: #2c251c;
-      --ink-2: #5b4f3f;
-      --ink-3: #867760;
-      --accent: #4b6254;
+      --bg: #f5efe2;
+      --bg-card: rgba(254, 251, 244, 0.88);
+      --bg-solid: #fdfaf1;
+      --bg-wash: rgba(156, 124, 66, 0.06);
+      --bg-wash-hover: rgba(156, 124, 66, 0.11);
+      --hairline: rgba(168, 138, 82, 0.23);
+      --hairline-strong: rgba(152, 118, 60, 0.40);
+      --specular: rgba(255, 253, 246, 0.78);
+      --ink: #2b241a;
+      --ink-2: #5b4e3d;
+      --ink-3: #8c7b62;
+      --accent: #455e4e;
+      --accent-2: #557260;
       --accent-fg: #faf6ec;
-      --accent-soft: rgba(75, 98, 84, 0.11);
-      --cinnabar: #ad3c2a;
-      --cinnabar-bg: rgba(173, 60, 42, 0.085);
-      --cinnabar-border: rgba(173, 60, 42, 0.34);
-      --jade: #3f6d55;
-      --jade-bg: rgba(63, 109, 85, 0.10);
-      --jade-border: rgba(63, 109, 85, 0.36);
-      --gold: #aa7822;
-      --gold-bg: rgba(196, 152, 68, 0.14);
-      --shadow: 0 8px 28px rgba(88, 68, 36, 0.075);
-      --topbar-bg: rgba(244, 239, 227, 0.88);
-      --mist-color: rgba(186, 148, 74, 0.09);
-      --grain-opacity: 0.48;
+      --accent-soft: rgba(69, 94, 78, 0.095);
+      --cinnabar: #aa3b29;
+      --cinnabar-bg: rgba(170, 59, 41, 0.08);
+      --cinnabar-border: rgba(170, 59, 41, 0.34);
+      --jade: #3c6c52;
+      --jade-bg: rgba(60, 108, 82, 0.09);
+      --jade-border: rgba(60, 108, 82, 0.36);
+      --gold: #a5741f;
+      --gold-bg: rgba(190, 146, 62, 0.12);
+      --shadow-card: 0 12px 34px -12px rgba(84, 64, 30, 0.09), 0 1px 2px rgba(84, 64, 30, 0.04);
+      --shadow-dock: 0 14px 36px -8px rgba(68, 50, 22, 0.16), 0 1px 3px rgba(68, 50, 22, 0.06);
+      --glass-bg: rgba(248, 242, 230, 0.84);
+      --mist-a: rgba(212, 172, 92, 0.12);
+      --mist-b: rgba(172, 142, 86, 0.09);
+      --grain-op: 0.44;
+      --ring-track: rgba(168, 138, 82, 0.18);
     }
 
-    /* 3. 夜墨淡岚（夜间护眼） */
+    /* 4. 夜墨淡岚（深夜徽墨护眼） */
     html[data-theme="yemo"] {
-      --bg: #0f1317;
-      --bg-elev: rgba(22, 27, 34, 0.88);
-      --bg-solid: #161b22;
-      --bg-soft: rgba(140, 170, 160, 0.075);
-      --bg-hover: rgba(140, 170, 160, 0.13);
-      --border: rgba(136, 168, 158, 0.18);
-      --border-strong: rgba(154, 188, 178, 0.34);
-      --ink: #e7e2d7;
-      --ink-2: #b4b9be;
-      --ink-3: #7d8893;
-      --accent: #8cb2a6;
-      --accent-fg: #0f1317;
-      --accent-soft: rgba(140, 178, 166, 0.15);
-      --cinnabar: #dc6d5c;
-      --cinnabar-bg: rgba(220, 109, 92, 0.13);
-      --cinnabar-border: rgba(220, 109, 92, 0.42);
-      --jade: #6eb898;
-      --jade-bg: rgba(110, 184, 152, 0.13);
-      --jade-border: rgba(110, 184, 152, 0.42);
-      --gold: #d6ad63;
-      --gold-bg: rgba(214, 173, 99, 0.13);
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
-      --topbar-bg: rgba(15, 19, 23, 0.88);
-      --mist-color: rgba(110, 150, 140, 0.08);
-      --grain-opacity: 0.18;
+      --bg: #0e1116;
+      --bg-card: rgba(21, 26, 33, 0.86);
+      --bg-solid: #151a22;
+      --bg-wash: rgba(146, 178, 168, 0.065);
+      --bg-wash-hover: rgba(146, 178, 168, 0.12);
+      --hairline: rgba(142, 172, 162, 0.16);
+      --hairline-strong: rgba(162, 194, 184, 0.30);
+      --specular: rgba(210, 232, 224, 0.07);
+      --ink: #eae4d8;
+      --ink-2: #b5babf;
+      --ink-3: #7e8994;
+      --accent: #8cb4a8;
+      --accent-2: #a0c5b9;
+      --accent-fg: #0e1216;
+      --accent-soft: rgba(140, 180, 168, 0.14);
+      --cinnabar: #de7160;
+      --cinnabar-bg: rgba(222, 113, 96, 0.12);
+      --cinnabar-border: rgba(222, 113, 96, 0.40);
+      --jade: #72bd9d;
+      --jade-bg: rgba(114, 189, 157, 0.12);
+      --jade-border: rgba(114, 189, 157, 0.40);
+      --gold: #d9b066;
+      --gold-bg: rgba(217, 176, 102, 0.13);
+      --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-dock: 0 18px 42px -6px rgba(0, 0, 0, 0.58);
+      --glass-bg: rgba(17, 21, 27, 0.84);
+      --mist-a: rgba(112, 156, 146, 0.09);
+      --mist-b: rgba(74, 112, 106, 0.08);
+      --grain-op: 0.16;
+      --ring-track: rgba(142, 172, 162, 0.16);
+    }
+
+    /* 统一开启衬线等宽齐高数字（避免 Cormorant 默认小写旧式数字偏矮） */
+    .dial-pct, .metric-val, .ed-tab .cnt, .quad-num, .ch-frac, .topbar-sub, .q-orig-id, .grid-cell, .score-seal .big {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
     }
 
     * {
@@ -143,11 +201,12 @@
       color: var(--ink);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.28s ease, color 0.28s ease;
       overscroll-behavior-y: none;
     }
 
-    /* ===== 宋韵氛围背景层（纯内联，零外链） ===== */
+    /* ===== 宋画意境底纸层 ===== */
     .sy-backdrop {
       position: fixed;
       inset: 0;
@@ -159,16 +218,32 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 88% 8%, var(--mist-color) 0%, transparent 46%),
-        radial-gradient(ellipse at 18% 92%, var(--mist-color) 0%, transparent 55%);
-      transition: background 0.6s ease;
+        radial-gradient(ellipse 68% 44% at 86% 6%, var(--mist-a) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 48% at 14% 94%, var(--mist-b) 0%, transparent 64%);
+      transition: background 0.5s ease;
     }
     .sy-grain {
       position: absolute;
       inset: 0;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      opacity: var(--grain-op);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
       background-repeat: repeat;
+    }
+    .sy-branch {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      width: 220px;
+      height: 175px;
+      color: var(--ink);
+      opacity: 0.13;
+      transform-origin: top right;
+      animation: gentleSway 18s ease-in-out infinite;
+    }
+    html[data-theme="yemo"] .sy-branch { opacity: 0.10; }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-1.1deg); }
     }
     .sy-mountain {
       position: absolute;
@@ -176,24 +251,15 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 165px;
-      opacity: 0.55;
+      height: 170px;
+      color: var(--ink);
     }
-    .sy-branch {
-      position: absolute;
-      top: -6px;
-      right: -10px;
-      width: 195px;
-      height: 150px;
-      opacity: 0.20;
-    }
-    html[data-theme="yemo"] .sy-branch { opacity: 0.14; }
 
-    /* ===== 页面容器 ===== */
+    /* ===== 主画心容器 ===== */
     .app {
       position: relative;
       z-index: 2;
-      max-width: 640px;
+      max-width: 580px;
       margin: 0 auto;
       min-height: 100vh;
       display: flex;
@@ -205,20 +271,18 @@
       flex-direction: column;
       flex: 1;
     }
-    .view.active {
-      display: flex;
-    }
+    .view.active { display: flex; }
 
-    /* ===== 顶部导航栏 ===== */
+    /* ===== 极简清透刊眉（Topbar） ===== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      padding: calc(10px + var(--safe-top)) 14px 10px;
-      background: var(--topbar-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      padding: calc(11px + var(--safe-top)) 16px 11px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(110%);
+      -webkit-backdrop-filter: blur(18px) saturate(110%);
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -227,7 +291,7 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
       flex: 1;
     }
@@ -238,35 +302,53 @@
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
+    }
+    .brand-eyebrow {
+      font-family: var(--num-serif);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      line-height: 1;
     }
     .topbar-title {
       font-family: var(--serif);
       font-size: 14.5px;
       font-weight: 600;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .topbar-sub {
-      font-size: 12px;
+      font-family: var(--num-serif);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
       color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .icon-btn {
-      height: 32px;
-      min-width: 32px;
-      padding: 0 9px;
+    .theme-whisper {
+      font-family: var(--serif);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .pill-btn {
+      height: 31px;
+      padding: 0 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
       color: var(--ink-2);
       font-size: 12.5px;
-      font-family: var(--sans);
+      font-family: var(--serif);
+      letter-spacing: 0.5px;
       white-space: nowrap;
       flex-shrink: 0;
       display: inline-flex;
@@ -274,25 +356,26 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+      transition: all 0.2s var(--ease-luxury);
     }
-    .icon-btn:active { transform: scale(0.96); }
-    .icon-btn.active {
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.active {
       border-color: var(--accent);
-      color: var(--accent);
       background: var(--accent-soft);
+      color: var(--accent);
       font-weight: 600;
     }
 
-    /* 朱砂「宋」小印按钮 */
+    /* 朱砂石印「宋」按钮（仿实体印泥微斑驳质感） */
     .seal-btn {
-      width: 32px;
-      height: 32px;
+      position: relative;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 226, 214, 0.35);
-      background: linear-gradient(155deg, #b53d2e 0%, #8b251c 100%);
-      color: #f9f2e4;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 224, 210, 0.32);
+      background: linear-gradient(150deg, #b83f2e 0%, #8e241b 100%);
+      color: #fbf4e6;
       font-family: var(--serif);
       font-size: 14px;
       font-weight: 600;
@@ -301,308 +384,434 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(130, 32, 24, 0.24), inset 0 0 0 1.5px rgba(255, 232, 218, 0.22);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 10px rgba(132, 32, 24, 0.26), inset 0 0 0 1.5px rgba(255, 232, 218, 0.22);
+      transition: transform 0.2s var(--ease-luxury), box-shadow 0.2s ease;
     }
-    .seal-btn:active { transform: scale(0.93); }
+    .seal-btn:active { transform: scale(0.92); }
 
-    /* ===== 卷首首页 (Home) ===== */
+    /* ===== 卷首首页（Editorial Magazine Layout） ===== */
     .home-body {
-      padding: 16px 15px calc(36px + var(--safe-bottom));
+      padding: 18px 16px calc(44px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 22px;
     }
 
-    /* 宋版书封 Hero 卡 */
-    .book-cover {
+    /* 宋版线装书封 Hero */
+    .folio-hero {
       position: relative;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px 18px;
-      box-shadow: var(--shadow);
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
       overflow: hidden;
     }
-    .book-cover::before {
+    /* 古籍四周双栏细框 */
+    .folio-hero::before {
       content: "";
       position: absolute;
-      inset: 6px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      opacity: 0.45;
+      inset: 7px;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      opacity: 0.55;
       pointer-events: none;
     }
-    .cover-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+    .folio-top {
       position: relative;
       z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
-    .cover-kicker {
+    .folio-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .folio-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--serif);
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 2.5px;
       color: var(--cinnabar);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    .cover-title {
+    .folio-kicker::before {
+      content: "";
+      width: 16px;
+      height: 1px;
+      background: var(--cinnabar);
+      opacity: 0.7;
+    }
+    .folio-title {
       font-family: var(--serif);
       font-size: 22px;
       font-weight: 700;
-      letter-spacing: 1.5px;
-      line-height: 1.35;
+      letter-spacing: 1.8px;
+      line-height: 1.38;
       color: var(--ink);
     }
-    .cover-sub {
-      margin-top: 6px;
-      font-size: 12.5px;
+    .folio-subtitle {
+      margin-top: 7px;
+      font-size: 12px;
       color: var(--ink-3);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
+      line-height: 1.5;
     }
-    .cover-stamp {
+
+    /* 宋瓷同心进度环 + 朱砂落款 */
+    .folio-dial-wrap {
+      position: relative;
       flex-shrink: 0;
-      width: 34px;
-      padding: 6px 0;
-      border: 1.5px solid var(--cinnabar);
-      border-radius: 4px;
-      color: var(--cinnabar);
-      font-family: var(--serif);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      text-align: center;
-      writing-mode: vertical-rl;
+      width: 82px;
+      height: 82px;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.88;
-      background: var(--cinnabar-bg);
+    }
+    .folio-dial-svg {
+      width: 82px;
+      height: 82px;
+      transform: rotate(-90deg);
+    }
+    .dial-outer {
+      fill: none;
+      stroke: var(--hairline);
+      stroke-width: 1;
+      stroke-dasharray: 2 3;
+    }
+    .dial-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 3.2;
+    }
+    .dial-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s var(--ease-luxury);
+    }
+    .dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .dial-pct {
+      font-family: var(--num-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .dial-pct small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+    .dial-lbl {
+      margin-top: 2px;
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--ink-3);
     }
 
-    /* 统计四宫格 */
-    .stats-row {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
+    /* 刊物细线数据栏（Editorial Metric Rail，无灰盒堆砌） */
+    .metric-rail {
+      position: relative;
+      z-index: 1;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid var(--hairline);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      position: relative;
-      z-index: 1;
     }
-    .stat-cell {
+    .metric-col {
       text-align: center;
-      padding: 6px 2px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-soft);
+      position: relative;
+      padding: 2px 4px;
     }
-    .stat-num {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 700;
+    .metric-col + .metric-col::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18%;
+      bottom: 18%;
+      width: 1px;
+      background: var(--hairline);
+    }
+    .metric-val {
+      font-family: var(--num-serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.1;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
     }
-    .stat-num.jade { color: var(--jade); }
-    .stat-num.cinnabar { color: var(--cinnabar); }
-    .stat-num.gold { color: var(--gold); }
-    .stat-lbl {
-      margin-top: 3px;
+    .metric-val.jade { color: var(--jade); }
+    .metric-val.cinnabar { color: var(--cinnabar); }
+    .metric-val.gold { color: var(--gold); }
+    .metric-lbl {
+      margin-top: 4px;
+      font-family: var(--serif);
       font-size: 11px;
+      letter-spacing: 0.8px;
       color: var(--ink-3);
     }
 
-    /* 总进度细条 */
-    .progress-bar-wrap {
-      margin-top: 12px;
+    /* 刊物下划线题型筛选栏（去重盒子，回归杂志秩序） */
+    .editorial-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--hairline);
+      margin-top: -4px;
+    }
+    .ed-tab {
       position: relative;
-      z-index: 1;
-    }
-    .progress-bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
+      border: none;
+      background: transparent;
+      padding: 9px 4px 11px;
       color: var(--ink-3);
-      margin-bottom: 5px;
-    }
-    .progress-track {
-      height: 5px;
-      border-radius: 99px;
-      background: var(--bg-soft);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent), var(--jade));
-      transition: width 0.4s ease;
-    }
-
-    /* 快捷刷题模式网格 */
-    .section-head {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      letter-spacing: 0.6px;
+      cursor: pointer;
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      padding: 2px 2px 0;
+      justify-content: center;
+      gap: 4px;
+      transition: color 0.22s ease;
     }
-    .section-title {
-      font-family: var(--serif);
-      font-size: 15.5px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 7px;
+    .ed-tab .cnt {
+      font-family: var(--num-serif);
+      font-size: 13px;
+      opacity: 0.72;
     }
-    .section-title::before {
+    .ed-tab::after {
       content: "";
-      width: 3px;
-      height: 14px;
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: -1px;
+      height: 2px;
       border-radius: 2px;
       background: var(--cinnabar);
+      transform: scaleX(0);
+      transition: transform 0.28s var(--ease-luxury);
     }
-    .section-note {
-      font-size: 11.5px;
-      color: var(--ink-3);
+    .ed-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .ed-tab.active .cnt { color: var(--cinnabar); opacity: 1; }
+    .ed-tab.active::after { transform: scaleX(1); }
+
+    /* 演练入口组合：主镇纸卡 + 一体化素笺四宫格 + 卷轴背题 */
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .quick-grid {
+    /* 主按钮：松烟玉瓷质感镇纸卡 */
+    .cta-monolith {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: var(--accent-fg);
+      border-radius: 15px;
+      padding: 17px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 26px -10px rgba(32, 52, 48, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      transition: transform 0.2s var(--ease-luxury), box-shadow 0.25s ease;
+    }
+    .cta-monolith::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+    .cta-monolith:active { transform: scale(0.985); }
+    .cta-eyebrow {
+      font-family: var(--num-serif);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-bottom: 3px;
+    }
+    .cta-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+    }
+    .cta-desc {
+      margin-top: 3px;
+      font-size: 12px;
+      opacity: 0.80;
+    }
+    .cta-arrow-circle {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+
+    /* 一体化四宫格素笺盘（无碎卡片，用十字细丝线划分） */
+    .quad-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
     }
-    .quick-card {
+    .quad-cell {
       position: relative;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+      border: none;
+      background: transparent;
+      padding: 15px 15px 14px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      gap: 6px;
+      transition: background 0.2s ease;
     }
-    .quick-card:active { transform: scale(0.975); }
-    .quick-card.primary {
-      grid-column: 1 / -1;
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-fg);
-      flex-direction: row;
+    .quad-cell:active { background: var(--bg-wash-hover); }
+    .quad-cell:nth-child(odd) { border-right: 1px solid var(--hairline); }
+    .quad-cell:nth-child(1), .quad-cell:nth-child(2) { border-bottom: 1px solid var(--hairline); }
+    .quad-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 16px;
     }
-    .quick-card.primary .qc-title { color: var(--accent-fg); font-size: 16.5px; }
-    .quick-card.primary .qc-desc { color: var(--accent-fg); opacity: 0.82; }
-    .qc-badge {
-      position: absolute;
-      top: 10px;
-      right: 11px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 99px;
-      background: var(--bg-soft);
-      color: var(--ink-2);
-      font-variant-numeric: tabular-nums;
+    .quad-ico {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      opacity: 0.88;
     }
-    .qc-badge.cinnabar { background: var(--cinnabar-bg); color: var(--cinnabar); }
-    .qc-badge.gold { background: var(--gold-bg); color: var(--gold); }
-    .qc-title {
-      font-family: var(--serif);
+    .quad-ico.cinnabar { color: var(--cinnabar); }
+    .quad-ico.gold { color: var(--gold); }
+    .quad-num {
+      font-family: var(--num-serif);
       font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+    .quad-num.cinnabar { color: var(--cinnabar); }
+    .quad-num.gold { color: var(--gold); }
+    .quad-title {
+      font-family: var(--serif);
+      font-size: 14.5px;
       font-weight: 600;
       letter-spacing: 0.8px;
       color: var(--ink);
     }
-    .qc-desc {
-      font-size: 12px;
+    .quad-desc {
+      font-size: 11.5px;
       color: var(--ink-3);
       line-height: 1.4;
     }
-    .qc-arrow {
-      font-family: var(--serif);
-      font-size: 18px;
-      opacity: 0.9;
-    }
 
-    /* 题型胶囊筛选栏 */
-    .type-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      background: var(--bg-soft);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+    /* 卷轴背题通栏 */
+    .recite-strip {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 13px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
-    .type-tab {
-      border: none;
-      background: transparent;
+    .recite-strip:active { background: var(--bg-wash-hover); transform: scale(0.99); }
+    .recite-seal {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
       color: var(--ink-2);
       font-family: var(--serif);
       font-size: 13px;
-      padding: 8px 4px;
-      border-radius: 9px;
-      cursor: pointer;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 1px;
-      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      justify-content: center;
     }
-    .type-tab span.cnt {
-      font-family: var(--sans);
-      font-size: 11px;
-      opacity: 0.7;
-      font-variant-numeric: tabular-nums;
-    }
-    .type-tab.active {
-      background: var(--bg-solid);
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-    .type-tab.active span.cnt { color: var(--cinnabar); opacity: 1; }
 
-    /* 搜题框 */
-    .search-box {
+    /* 极简检索条 */
+    .search-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
+    .search-ico {
+      position: absolute;
+      left: 14px;
+      width: 15px;
+      height: 15px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
     .search-input {
       width: 100%;
-      height: 40px;
-      padding: 0 38px 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+      height: 42px;
+      padding: 0 38px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-family: var(--sans);
       outline: none;
-      transition: border-color 0.2s;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .search-input:focus { border-color: var(--accent); }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
     .search-input::placeholder { color: var(--ink-3); }
     .search-clear {
       position: absolute;
-      right: 8px;
-      width: 26px;
-      height: 26px;
+      right: 9px;
+      width: 24px;
+      height: 24px;
       border: none;
       border-radius: 50%;
-      background: var(--bg-soft);
+      background: var(--bg-wash);
       color: var(--ink-3);
       font-size: 14px;
       cursor: pointer;
@@ -614,200 +823,275 @@
     .search-results {
       display: none;
       flex-direction: column;
-      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: -10px;
     }
     .search-results.show { display: flex; }
     .search-item {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
+      padding: 12px 15px;
       cursor: pointer;
       text-align: left;
+      border-bottom: 1px solid var(--hairline);
+      transition: background 0.15s;
     }
-    .search-item:active { background: var(--bg-hover); }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:active { background: var(--bg-wash-hover); }
     .search-item-meta {
-      font-size: 11.5px;
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 0.6px;
       color: var(--cinnabar);
       margin-bottom: 4px;
       display: flex;
-      gap: 8px;
+      gap: 10px;
     }
     .search-item-stem {
+      font-family: var(--serif);
       font-size: 13.5px;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.55;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    /* 八章目录列表 */
-    .chapter-list {
+    /* 章节分栏眉题 */
+    .section-head {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 2px;
+      margin-bottom: -10px;
     }
-    .chapter-card {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+    .section-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: "❖";
+      font-size: 10px;
+      color: var(--cinnabar);
+    }
+    .section-note {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.5px;
+    }
+
+    /* 宋版线装长卷目录（一体化素笺长卷，极细丝线分章） */
+    .index-scroll {
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
+    }
+    .ch-row {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 14px;
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--hairline);
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.2s ease;
+      transition: background 0.18s ease;
     }
-    .chapter-card:active { transform: scale(0.985); }
-    .ch-num {
+    .ch-row:last-child { border-bottom: none; }
+    .ch-row:active { background: var(--bg-wash-hover); }
+    .ch-glyph {
       flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      border: 1px solid var(--cinnabar-border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       background: var(--cinnabar-bg);
       color: var(--cinnabar);
       font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .ch-main {
+    .ch-info {
       flex: 1;
       min-width: 0;
     }
-    .ch-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
     .ch-name {
       font-family: var(--serif);
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
+      letter-spacing: 0.5px;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .ch-count {
-      flex-shrink: 0;
-      font-size: 12px;
-      color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
-    }
-    .ch-sub {
+    .ch-meta {
       margin-top: 3px;
       font-size: 11.5px;
       color: var(--ink-3);
+      letter-spacing: 0.3px;
     }
-    .ch-bar {
-      margin-top: 7px;
-      height: 3.5px;
+    .ch-right {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .ch-frac {
+      font-family: var(--num-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-2);
+      line-height: 1;
+    }
+    .ch-mini-bar {
+      width: 44px;
+      height: 2.5px;
       border-radius: 99px;
-      background: var(--bg-soft);
+      background: var(--ring-track);
       overflow: hidden;
     }
-    .ch-bar-fill {
+    .ch-mini-fill {
       height: 100%;
       background: var(--jade);
       border-radius: 99px;
-      transition: width 0.3s ease;
+      transition: width 0.35s var(--ease-luxury);
     }
 
-    /* ===== 刷题页 (Practice) ===== */
+    .colophon {
+      text-align: center;
+      padding: 6px 0 4px;
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--ink-3);
+      opacity: 0.7;
+    }
+
+    /* ===== 沉浸书斋刷题页 (Practice) ===== */
     .practice-progress-bar {
-      height: 2.5px;
-      background: var(--bg-soft);
+      height: 2px;
+      background: var(--hairline);
       width: 100%;
     }
     .practice-progress-fill {
       height: 100%;
       background: linear-gradient(90deg, var(--cinnabar), var(--accent));
-      transition: width 0.25s ease;
+      transition: width 0.35s var(--ease-luxury);
     }
 
     .practice-stage {
       flex: 1;
-      padding: 14px 15px calc(92px + var(--safe-bottom));
+      padding: 18px 16px calc(108px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       touch-action: pan-y;
     }
 
-    /* 题卡容器 */
+    /* 素笺主阅读题卡 */
     .q-card {
-      background: var(--bg-elev);
+      position: relative;
+      background: var(--bg-card);
       color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px 18px;
-      box-shadow: var(--shadow);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 22px 19px 22px;
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
+    }
+    .q-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--hairline);
+      border-radius: 13px;
+      opacity: 0.36;
+      pointer-events: none;
     }
     .q-card.animate-in {
-      animation: fadeSlide 0.2s ease;
+      animation: pageTurn 0.32s var(--ease-luxury);
     }
-    @keyframes fadeSlide {
-      from { opacity: 0.45; transform: translateY(5px); }
+    @keyframes pageTurn {
+      from { opacity: 0.35; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
 
+    /* 古籍版口式眉批栏 */
     .q-meta {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
     }
     .q-tags {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .q-type-pill {
       font-family: var(--serif);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.8px;
-      padding: 2px 8px;
-      border-radius: 5px;
+      letter-spacing: 1.2px;
+      padding: 2.5px 8px;
+      border-radius: 4px;
       border: 1px solid var(--cinnabar-border);
       background: var(--cinnabar-bg);
       color: var(--cinnabar);
     }
     .q-type-pill.fill {
-      border-color: var(--accent);
+      border-color: rgba(47, 73, 68, 0.32);
       background: var(--accent-soft);
       color: var(--accent);
     }
     .q-type-pill.short {
-      border-color: rgba(165, 122, 50, 0.36);
+      border-color: rgba(158, 116, 43, 0.34);
       background: var(--gold-bg);
       color: var(--gold);
     }
     .q-ch-pill {
+      font-family: var(--serif);
       font-size: 12px;
       color: var(--ink-3);
+      letter-spacing: 0.5px;
     }
     .q-orig-id {
-      font-size: 11.5px;
+      font-family: var(--num-serif);
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 500;
       color: var(--ink-3);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
     }
 
     .q-stem {
+      position: relative;
+      z-index: 1;
       font-family: var(--serif);
       font-size: var(--fs-stem);
       line-height: var(--lh-stem);
@@ -817,14 +1101,14 @@
     }
     .q-blank-slot {
       display: inline-block;
-      min-width: 72px;
-      padding: 0 8px 1px;
+      min-width: 76px;
+      padding: 0 9px 1px;
       margin: 0 3px;
       border-bottom: 1.5px solid var(--cinnabar);
       color: var(--cinnabar);
       font-weight: 600;
       text-align: center;
-      transition: all 0.25s ease;
+      transition: all 0.28s var(--ease-luxury);
     }
     .q-blank-slot.revealed {
       background: var(--jade-bg);
@@ -832,62 +1116,62 @@
       color: var(--jade);
       border-radius: 4px 4px 0 0;
     }
-    sub, sup {
-      font-size: 0.72em;
-      line-height: 0;
-    }
+    sub, sup { font-size: 0.72em; line-height: 0; }
 
-    /* 选择题选项列表 */
+    /* 选项列表（优雅触控与微动效） */
     .options-list {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .opt-btn {
       width: 100%;
-      min-height: 52px;
-      padding: 12px 13px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      min-height: 54px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--hairline);
       background: var(--bg-solid);
       color: var(--ink);
       text-align: left;
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 12px;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+      box-shadow: inset 0 1px 0 var(--specular);
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.16s var(--ease-luxury);
     }
-    .opt-btn:active { transform: scale(0.988); }
+    .opt-btn:active { transform: scale(0.986); }
     .opt-key {
       flex-shrink: 0;
       width: 26px;
       height: 26px;
       margin-top: 1px;
-      border-radius: 7px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-soft);
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      background: transparent;
       color: var(--ink-2);
-      font-family: var(--serif);
-      font-size: 13.5px;
-      font-weight: 700;
+      font-family: var(--num-serif);
+      font-size: 14.5px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.18s ease;
+      transition: all 0.22s var(--ease-luxury);
     }
     .opt-text {
       flex: 1;
       font-size: var(--fs-opt);
-      line-height: 1.58;
+      line-height: 1.62;
       color: var(--ink);
       word-break: break-word;
     }
     .opt-mark {
       flex-shrink: 0;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .opt-btn.selected {
@@ -912,6 +1196,7 @@
     .opt-btn.wrong {
       border-color: var(--cinnabar-border);
       background: var(--cinnabar-bg);
+      animation: gentleShake 0.26s ease;
     }
     .opt-btn.wrong .opt-key {
       background: var(--cinnabar);
@@ -920,8 +1205,10 @@
     }
     .opt-btn.wrong .opt-mark { color: var(--cinnabar); }
 
-    /* 填空题输入区 */
+    /* 填空与简答交互区 */
     .fill-box {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -933,35 +1220,39 @@
     .fill-input {
       flex: 1;
       height: 44px;
-      padding: 0 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--hairline-strong);
       background: var(--bg-solid);
       color: var(--ink);
       font-size: 15px;
       font-family: var(--sans);
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .fill-input:focus { border-color: var(--accent); }
+    .fill-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
     .action-btn {
       height: 44px;
-      padding: 0 16px;
-      border-radius: 10px;
+      padding: 0 18px;
+      border-radius: 11px;
       border: 1px solid var(--accent);
       background: var(--accent);
       color: var(--accent-fg);
       font-family: var(--serif);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       cursor: pointer;
       white-space: nowrap;
-      transition: opacity 0.2s, transform 0.15s;
+      transition: opacity 0.2s, transform 0.16s var(--ease-luxury);
     }
-    .action-btn:active { transform: scale(0.97); }
+    .action-btn:active { transform: scale(0.975); }
     .action-btn.ghost {
-      background: var(--bg-soft);
-      border-color: var(--border-strong);
+      background: var(--bg-wash);
+      border-color: var(--hairline-strong);
       color: var(--ink);
     }
     .action-btn.jade {
@@ -976,17 +1267,16 @@
     }
     .action-btn.full { width: 100%; }
 
-    /* 简答题草稿 & 要点卡片 */
     .short-scratch {
       width: 100%;
-      min-height: 76px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px dashed var(--border-strong);
+      min-height: 82px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--hairline-strong);
       background: var(--bg-solid);
       color: var(--ink);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       font-family: var(--sans);
       resize: vertical;
       outline: none;
@@ -997,18 +1287,19 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .point-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
       background: var(--bg-solid);
+      color: var(--ink);
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background-color 0.2s;
     }
     .point-item.checked {
       border-color: var(--jade-border);
@@ -1016,14 +1307,14 @@
     }
     .point-check {
       flex-shrink: 0;
-      width: 22px;
-      height: 22px;
+      width: 23px;
+      height: 23px;
       margin-top: 1px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-strong);
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
       font-family: var(--serif);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--ink-3);
       display: flex;
       align-items: center;
@@ -1037,26 +1328,42 @@
     .point-text {
       flex: 1;
       font-size: var(--fs-body);
-      line-height: 1.68;
+      line-height: 1.72;
       color: var(--ink);
       white-space: pre-line;
     }
 
-    /* 答案与解析区 */
+    /* 古籍朱批分隔线与解析区 */
     .reveal-box {
-      border-top: 1px dashed var(--border);
-      padding-top: 14px;
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      animation: fadeSlide 0.22s ease;
+      gap: 13px;
+      animation: pageTurn 0.26s var(--ease-luxury);
     }
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-3);
+      font-size: 10px;
+      opacity: 0.65;
+    }
+    .ornament-rule::before, .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--hairline);
+    }
+
     .verdict-banner {
-      padding: 10px 13px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 11px;
       font-family: var(--serif);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1073,194 +1380,207 @@
       color: var(--cinnabar);
     }
     .verdict-banner.neutral {
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
+      background: var(--bg-wash);
+      border: 1px solid var(--hairline);
       color: var(--ink);
     }
     .redo-link {
       border: none;
       background: transparent;
       color: inherit;
+      font-family: var(--serif);
       font-size: 12.5px;
       text-decoration: underline;
+      text-underline-offset: 3px;
       cursor: pointer;
       opacity: 0.85;
     }
 
-    .ans-block {
-      padding: 12px 14px;
+    .note-block {
+      padding: 13px 15px;
       border-radius: 11px;
-      background: var(--bg-soft);
-      border-left: 3px solid var(--cinnabar);
+      background: var(--bg-wash);
+      border-left: 2.5px solid var(--accent);
     }
-    .ans-label {
+    .note-block.cinnabar {
+      border-left-color: var(--cinnabar);
+    }
+    .note-label {
       font-family: var(--serif);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--cinnabar);
-      margin-bottom: 5px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 6px;
     }
-    .ans-content {
+    .note-block.cinnabar .note-label { color: var(--cinnabar); }
+    .note-content {
+      font-size: var(--fs-body);
+      color: var(--ink-2);
+      line-height: 1.8;
+    }
+    .note-content.strong {
+      font-family: var(--serif);
       font-size: var(--fs-opt);
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.65;
-    }
-
-    .exp-block {
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: var(--bg-soft);
-      border-left: 3px solid var(--accent);
-    }
-    .exp-label {
-      font-family: var(--serif);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--accent);
-      margin-bottom: 5px;
-    }
-    .exp-content {
-      font-size: var(--fs-body);
-      color: var(--ink-2);
-      line-height: 1.75;
     }
 
     .self-eval-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 2px;
     }
 
     .swipe-hint {
       text-align: center;
-      font-size: 11.5px;
-      color: var(--ink-3);
-      opacity: 0.72;
-      letter-spacing: 0.8px;
       font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--ink-3);
+      opacity: 0.65;
     }
 
-    /* ===== 底部固定翻题栏 ===== */
-    .bottom-dock {
+    /* ===== 底部悬浮玉瓷胶囊导航岛（Floating Glass Pill Dock） ===== */
+    .bottom-dock-wrap {
       position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 0;
-      width: 100%;
-      max-width: 640px;
+      left: 0;
+      right: 0;
+      bottom: calc(12px + var(--safe-bottom));
       z-index: 30;
-      padding: 10px 14px calc(10px + var(--safe-bottom));
-      background: var(--topbar-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
       display: none;
-      align-items: center;
-      gap: 9px;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
     }
-    .bottom-dock.show { display: flex; }
+    .bottom-dock-wrap.show { display: flex; }
+    .bottom-dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 548px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(120%);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-dock), inset 0 1px 0 var(--specular);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .dock-nav {
       flex: 1;
-      height: 44px;
-      border-radius: 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elev);
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
       color: var(--ink);
       font-family: var(--serif);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: transform 0.14s, opacity 0.2s, background 0.2s;
+      transition: transform 0.15s var(--ease-luxury), opacity 0.2s, background 0.2s;
     }
-    .dock-nav:active { transform: scale(0.97); }
-    .dock-nav:disabled { opacity: 0.36; cursor: default; }
+    .dock-nav:active { transform: scale(0.96); background: var(--bg-wash); }
+    .dock-nav:disabled { opacity: 0.32; cursor: default; }
     .dock-nav.next {
       background: var(--accent);
-      border-color: var(--accent);
       color: var(--accent-fg);
+      box-shadow: 0 4px 14px -4px rgba(32, 52, 48, 0.35);
     }
+    .dock-nav.next:active { opacity: 0.92; }
     .dock-tool {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
       color: var(--ink-2);
       font-size: 17px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.18s ease;
+      transition: all 0.2s var(--ease-luxury);
     }
     .dock-tool.starred {
       color: var(--gold);
-      border-color: rgba(165, 122, 50, 0.42);
+      border-color: rgba(158, 116, 43, 0.42);
       background: var(--gold-bg);
     }
 
-    /* ===== 模拟测验结果页 ===== */
+    /* ===== 模拟测验「宋式朱批榜帖」成绩单 ===== */
     .exam-result-card {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px 18px;
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 28px 20px 22px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--specular);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+    }
+    .exam-result-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      opacity: 0.5;
+      pointer-events: none;
     }
     .score-seal {
-      width: 96px;
-      height: 96px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
-      border: 2.5px solid var(--cinnabar);
+      border: 2px solid var(--cinnabar);
       background: var(--cinnabar-bg);
       color: var(--cinnabar);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: var(--serif);
-      box-shadow: inset 0 0 0 3px var(--bg-solid);
+      box-shadow: inset 0 0 0 4px var(--bg-solid), inset 0 0 0 5px var(--cinnabar-border);
     }
     .score-seal .big {
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1;
+      font-family: var(--num-serif);
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 0.95;
     }
     .score-seal .unit {
-      font-size: 11.5px;
-      margin-top: 3px;
-      letter-spacing: 1px;
+      font-family: var(--serif);
+      font-size: 11px;
+      margin-top: 4px;
+      letter-spacing: 2px;
     }
-    .exam-summary-grid {
+    .exam-metric-rail {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 6px;
+      padding: 12px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    /* ===== 底部抽屉（答题卡 & 宋韵设置面板） ===== */
+    /* ===== 底部抽屉（答题卡 & 宋韵画境设置） ===== */
     .modal-mask {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 16, 18, 0.45);
-      backdrop-filter: blur(3px);
+      background: rgba(14, 16, 18, 0.44);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1268,64 +1588,72 @@
     .modal-mask.open { display: flex; }
     .sheet {
       width: 100%;
-      max-width: 640px;
-      max-height: 78vh;
+      max-width: 580px;
+      max-height: 80vh;
       background: var(--bg-solid);
       color: var(--ink);
-      border-top: 1px solid var(--border-strong);
-      border-radius: 20px 20px 0 0;
-      padding: 16px 16px calc(20px + var(--safe-bottom));
+      border-top: 1px solid var(--hairline-strong);
+      border-radius: 22px 22px 0 0;
+      padding: 12px 18px calc(22px + var(--safe-bottom));
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.18);
-      animation: sheetUp 0.22s ease;
+      gap: 16px;
+      box-shadow: 0 -16px 44px rgba(0, 0, 0, 0.22);
+      animation: sheetUp 0.28s var(--ease-luxury);
+    }
+    .sheet-handle {
+      width: 34px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: var(--hairline-strong);
+      margin: 0 auto -4px;
+      opacity: 0.7;
     }
     @keyframes sheetUp {
-      from { transform: translateY(40px); opacity: 0.6; }
+      from { transform: translateY(48px); opacity: 0.5; }
       to { transform: translateY(0); opacity: 1; }
     }
     .sheet-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
     }
     .sheet-title {
       font-family: var(--serif);
       font-size: 16px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       color: var(--ink);
     }
     .sheet-close {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
+      border: 1px solid var(--hairline);
+      background: var(--bg-wash);
       color: var(--ink-2);
       font-size: 16px;
       cursor: pointer;
     }
 
-    /* 答题卡格子 */
     .sheet-legend {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      font-family: var(--serif);
       font-size: 12px;
       color: var(--ink-3);
       flex-wrap: wrap;
     }
     .legend-dot {
       display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      margin-right: 4px;
-      vertical-align: -1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: -0.5px;
     }
     .sheet-grid {
       overflow-y: auto;
@@ -1339,17 +1667,20 @@
     }
     .grid-cell {
       height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+      border-radius: 9px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
       color: var(--ink-2);
-      font-size: 13px;
-      font-variant-numeric: tabular-nums;
+      font-family: var(--num-serif);
+      font-size: 15px;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.14s;
     }
+    .grid-cell:active { transform: scale(0.92); }
     .grid-cell.correct {
       background: var(--jade-bg);
       border-color: var(--jade-border);
@@ -1375,45 +1706,51 @@
       color: var(--ink);
     }
 
-    /* 设置项 */
+    /* 四境主题选择卡 */
     .pref-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .pref-label {
       font-family: var(--serif);
-      font-size: 13.5px;
-      color: var(--ink-2);
-      letter-spacing: 0.8px;
+      font-size: 13px;
+      letter-spacing: 1.2px;
+      color: var(--ink-3);
     }
     .theme-picks {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
     .theme-pick {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 8px;
+      border: 1px solid var(--hairline);
+      border-radius: 13px;
+      padding: 11px 4px;
       cursor: pointer;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      background: var(--bg-elev);
+      gap: 6px;
+      background: var(--bg-card);
       color: var(--ink);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
     }
-    .theme-pick.active { border-color: var(--cinnabar); box-shadow: 0 0 0 2px var(--cinnabar-bg); }
+    .theme-pick:active { transform: scale(0.96); }
+    .theme-pick.active {
+      border-color: var(--cinnabar);
+      box-shadow: 0 0 0 2px var(--cinnabar-bg);
+    }
     .theme-swatch {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      border: 1px solid rgba(128, 128, 128, 0.35);
+      border: 1px solid rgba(128, 128, 128, 0.32);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
     }
-    .theme-name { font-family: var(--serif); font-size: 14px; font-weight: 600; }
-    .theme-desc { font-size: 11px; color: var(--ink-3); }
+    .theme-name { font-family: var(--serif); font-size: 13.5px; font-weight: 600; }
+    .theme-desc { font-size: 10.5px; color: var(--ink-3); }
 
     .seg-row {
       display: grid;
@@ -1423,9 +1760,10 @@
     .seg-btn {
       height: 38px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
       color: var(--ink-2);
+      font-family: var(--serif);
       font-size: 13.5px;
       cursor: pointer;
     }
@@ -1440,10 +1778,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-card);
       font-size: 13.5px;
       color: var(--ink);
     }
@@ -1452,7 +1790,7 @@
       width: 42px;
       height: 24px;
       border-radius: 99px;
-      background: var(--border-strong);
+      background: var(--hairline-strong);
       border: none;
       cursor: pointer;
       transition: background 0.2s;
@@ -1466,7 +1804,8 @@
       height: 18px;
       border-radius: 50%;
       background: #fff;
-      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.22s var(--ease-luxury);
     }
     .switch.on { background: var(--jade); }
     .switch.on::after { transform: translateX(18px); }
@@ -1474,27 +1813,27 @@
     .danger-row {
       display: flex;
       gap: 10px;
-      padding-top: 4px;
     }
 
-    /* Toast 轻提示 */
+    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(74px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(12px);
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(10px);
       z-index: 90;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 99px;
       background: var(--ink);
       color: var(--bg);
       font-size: 13px;
       font-family: var(--serif);
-      letter-spacing: 0.6px;
+      letter-spacing: 1px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-luxury);
       white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
     .toast.show {
       opacity: 0.94;
@@ -1503,161 +1842,193 @@
   </style>
 </head>
 <body>
-  <!-- 宋韵背景氛围层（宣纸肌理 + 极淡远山与疏枝，纯内联 SVG） -->
+  <!-- 宋画意境背景层 -->
   <div class="sy-backdrop" aria-hidden="true">
     <div class="sy-aura"></div>
     <div class="sy-grain"></div>
-    <svg class="sy-branch" viewBox="0 0 220 170" fill="none">
-      <path d="M225 18 C182 32, 148 54, 108 78 C78 96, 52 108, 28 122" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.55"/>
-      <path d="M164 46 C152 68, 140 88, 122 108" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
-      <path d="M126 68 C108 58, 92 54, 74 56" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
-      <circle cx="96" cy="54" r="3.6" fill="currentColor" opacity="0.42"/>
-      <circle cx="80" cy="56" r="2.8" fill="currentColor" opacity="0.35"/>
-      <circle cx="136" cy="92" r="3.2" fill="currentColor" opacity="0.38"/>
-      <circle cx="118" cy="108" r="2.6" fill="currentColor" opacity="0.32"/>
-      <circle cx="52" cy="110" r="3.0" fill="currentColor" opacity="0.34"/>
-      <circle cx="34" cy="120" r="2.3" fill="currentColor" opacity="0.28"/>
+    <svg class="sy-branch" viewBox="0 0 240 190" fill="none">
+      <path d="M245 14 C198 30, 158 58, 114 86 C82 106, 52 122, 22 138" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+      <path d="M174 48 C158 76, 144 98, 122 122" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.5"/>
+      <path d="M132 74 C112 62, 92 58, 70 60" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.48"/>
+      <circle cx="96" cy="58" r="3.4" fill="currentColor" opacity="0.46"/>
+      <circle cx="76" cy="61" r="2.5" fill="currentColor" opacity="0.38"/>
+      <circle cx="140" cy="102" r="3.0" fill="currentColor" opacity="0.42"/>
+      <circle cx="120" cy="122" r="2.4" fill="currentColor" opacity="0.35"/>
+      <circle cx="52" cy="122" r="2.8" fill="currentColor" opacity="0.36"/>
+      <circle cx="30" cy="134" r="2.1" fill="currentColor" opacity="0.30"/>
     </svg>
     <svg class="sy-mountain" viewBox="0 0 800 180" preserveAspectRatio="none" fill="none">
-      <path d="M0 142 Q120 82 260 118 T540 102 T800 128 L800 180 L0 180 Z" fill="currentColor" opacity="0.045"/>
-      <path d="M0 158 Q180 112 360 138 T700 124 L800 145 L800 180 L0 180 Z" fill="currentColor" opacity="0.06"/>
+      <path d="M0 144 Q140 84 290 120 T570 100 T800 128 L800 180 L0 180 Z" fill="currentColor" opacity="0.032"/>
+      <path d="M0 160 Q200 116 390 140 T720 126 L800 146 L800 180 L0 180 Z" fill="currentColor" opacity="0.048"/>
     </svg>
   </div>
 
   <div class="app">
-    <!-- ==================== 视图一：卷首目录 ==================== -->
+    <!-- ==================== 视图一：卷首画册首页 ==================== -->
     <section id="view-home" class="view active">
       <header class="topbar">
         <div class="topbar-left">
-          <span class="topbar-title">宋韵 · 传感习题册</span>
+          <div>
+            <div class="topbar-title">宋韵 · 传感习题册</div>
+            <div class="brand-eyebrow">Vol. IV · Editorial Quiz</div>
+          </div>
         </div>
         <div class="topbar-right">
-          <span class="topbar-sub" id="home-theme-label">宣纸素境</span>
+          <span class="theme-whisper" id="home-theme-label">宣纸素境</span>
           <button class="seal-btn" id="btn-pref-home" title="画境与字号设置">宋</button>
         </div>
       </header>
 
       <main class="home-body">
-        <!-- 书封总览 -->
-        <div class="book-cover">
-          <div class="cover-top">
-            <div>
-              <div class="cover-kicker">第四版 · 复习自测题库</div>
-              <h1 class="cover-title">传感器与检测技术基础</h1>
-              <div class="cover-sub">选择 100 · 填空 40 · 简答 15 · 共 155 题含解析</div>
+        <!-- 宋版书封 Hero -->
+        <section class="folio-hero">
+          <div class="folio-top">
+            <div class="folio-text">
+              <div class="folio-kicker">第四版 · 复习自测</div>
+              <h1 class="folio-title">传感器与检测技术基础</h1>
+              <div class="folio-subtitle">选择 100 · 填空 40 · 简答 15<br/>全卷共 155 题，逐题附标准答案与解析</div>
             </div>
-            <div class="cover-stamp">自测</div>
-          </div>
-
-          <div class="stats-row">
-            <div class="stat-cell">
-              <div class="stat-num" id="st-done">0</div>
-              <div class="stat-lbl">已刷题</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-num jade" id="st-acc">--</div>
-              <div class="stat-lbl">正确率</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-num cinnabar" id="st-wrong">0</div>
-              <div class="stat-lbl">错题本</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-num gold" id="st-star">0</div>
-              <div class="stat-lbl">收藏夹</div>
+            <div class="folio-dial-wrap" aria-label="全卷掌握率">
+              <svg class="folio-dial-svg" viewBox="0 0 82 82">
+                <circle class="dial-outer" cx="41" cy="41" r="38" />
+                <circle class="dial-track" cx="41" cy="41" r="32" />
+                <circle class="dial-fill" id="st-ring" cx="41" cy="41" r="32" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+              </svg>
+              <div class="dial-center">
+                <div class="dial-pct"><span id="st-pct-num">0</span><small>%</small></div>
+                <div class="dial-lbl">已掌握</div>
+              </div>
             </div>
           </div>
 
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-meta">
-              <span>全卷掌握进度</span>
-              <span id="st-pct">0 / 155 (0%)</span>
+          <div class="metric-rail">
+            <div class="metric-col">
+              <div class="metric-val" id="st-done">0</div>
+              <div class="metric-lbl">已刷题</div>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="st-bar" style="width: 0%"></div>
+            <div class="metric-col">
+              <div class="metric-val jade" id="st-acc">—</div>
+              <div class="metric-lbl">正确率</div>
+            </div>
+            <div class="metric-col">
+              <div class="metric-val cinnabar" id="st-wrong">0</div>
+              <div class="metric-lbl">错题本</div>
+            </div>
+            <div class="metric-col">
+              <div class="metric-val gold" id="st-star">0</div>
+              <div class="metric-lbl">收藏夹</div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- 题型切换 -->
-        <div class="type-tabs" id="type-tabs">
-          <button class="type-tab active" data-type="all"><span>全部题型</span><span class="cnt">155</span></button>
-          <button class="type-tab" data-type="mcq"><span>选择题</span><span class="cnt">100</span></button>
-          <button class="type-tab" data-type="fill"><span>填空题</span><span class="cnt">40</span></button>
-          <button class="type-tab" data-type="short"><span>简答题</span><span class="cnt">15</span></button>
-        </div>
+        <!-- 刊物下划线题型筛选 -->
+        <nav class="editorial-tabs" id="type-tabs" aria-label="题型筛选">
+          <button class="ed-tab active" data-type="all"><span>全部</span><span class="cnt">155</span></button>
+          <button class="ed-tab" data-type="mcq"><span>选择</span><span class="cnt">100</span></button>
+          <button class="ed-tab" data-type="fill"><span>填空</span><span class="cnt">40</span></button>
+          <button class="ed-tab" data-type="short"><span>简答</span><span class="cnt">15</span></button>
+        </nav>
 
-        <!-- 快捷刷题入口 -->
-        <div class="quick-grid">
-          <button class="quick-card primary" id="btn-start-seq">
+        <!-- 演练模式区 -->
+        <div class="action-stack">
+          <button class="cta-monolith" id="btn-start-seq">
             <div>
-              <div class="qc-title" id="btn-seq-title">顺序刷题</div>
-              <div class="qc-desc" id="btn-seq-desc">从第 1 题开始，自动记忆进度</div>
+              <div class="cta-eyebrow">Continue Reading</div>
+              <div class="cta-title" id="btn-seq-title">顺序刷题 · 全部题型</div>
+              <div class="cta-desc" id="btn-seq-desc">共 155 题，自动记录断点与作答</div>
             </div>
-            <span class="qc-arrow">→</span>
+            <span class="cta-arrow-circle">→</span>
           </button>
 
-          <button class="quick-card" id="btn-start-random">
-            <div class="qc-title">随机乱序</div>
-            <div class="qc-desc">打乱题序，检验真掌握</div>
-          </button>
+          <div class="quad-panel">
+            <button class="quad-cell" id="btn-start-random">
+              <div class="quad-top">
+                <svg class="quad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>
+                </svg>
+                <span class="quad-num">乱</span>
+              </div>
+              <div class="quad-title">随机乱序</div>
+              <div class="quad-desc">打乱题序，检验真掌握</div>
+            </button>
 
-          <button class="quick-card" id="btn-start-exam">
-            <span class="qc-badge">20题</span>
-            <div class="qc-title">模拟小测</div>
-            <div class="qc-desc">随机抽卷，交卷朱批评分</div>
-          </button>
+            <button class="quad-cell" id="btn-start-exam">
+              <div class="quad-top">
+                <svg class="quad-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>
+                </svg>
+                <span class="quad-num">20题</span>
+              </div>
+              <div class="quad-title">模拟小测</div>
+              <div class="quad-desc">随机抽卷，交卷朱批评分</div>
+            </button>
 
-          <button class="quick-card" id="btn-start-wrong">
-            <span class="qc-badge cinnabar" id="badge-wrong">0</span>
-            <div class="qc-title">错题重刷</div>
-            <div class="qc-desc">攻克薄弱，做对即可移出</div>
-          </button>
+            <button class="quad-cell" id="btn-start-wrong">
+              <div class="quad-top">
+                <svg class="quad-ico cinnabar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                </svg>
+                <span class="quad-num cinnabar" id="badge-wrong">0</span>
+              </div>
+              <div class="quad-title">错题重刷</div>
+              <div class="quad-desc">攻克薄弱，答对即移出</div>
+            </button>
 
-          <button class="quick-card" id="btn-start-star">
-            <span class="qc-badge gold" id="badge-star">0</span>
-            <div class="qc-title">星标收藏</div>
-            <div class="qc-desc">高频考点随时回看</div>
-          </button>
+            <button class="quad-cell" id="btn-start-star">
+              <div class="quad-top">
+                <svg class="quad-ico gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="quad-num gold" id="badge-star">0</span>
+              </div>
+              <div class="quad-title">星标收藏</div>
+              <div class="quad-desc">高频考点随时回看</div>
+            </button>
+          </div>
 
-          <button class="quick-card" id="btn-start-recite" style="grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between;">
+          <button class="recite-strip" id="btn-start-recite">
             <div>
-              <div class="qc-title">考前背题模式</div>
-              <div class="qc-desc">直接展开答案与解析，快速过一遍核心考点</div>
+              <div class="quad-title">考前背题速览</div>
+              <div class="quad-desc">直接展开答案与解析，静心通览全卷考点</div>
             </div>
-            <span class="qc-arrow" style="color: var(--ink-3);">閱</span>
+            <span class="recite-seal">閱</span>
           </button>
         </div>
 
         <!-- 关键词搜题 -->
-        <div class="search-box">
-          <input type="search" id="search-input" class="search-input" placeholder="搜题查考点：如 迟滞 / 压电 / 差动 / 霍尔 / 光生伏特…" />
+        <div class="search-wrap">
+          <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="检索考点：迟滞 · 压电 · 差动 · 霍尔" />
           <button class="search-clear" id="search-clear" title="清空">×</button>
         </div>
         <div class="search-results" id="search-results"></div>
 
         <!-- 分章目录 -->
         <div class="section-head">
-          <div class="section-title">分章演练</div>
-          <div class="section-note" id="chapter-filter-note">当前显示：全部题型</div>
+          <div class="section-title">分章目录</div>
+          <div class="section-note" id="chapter-filter-note">全部题型</div>
         </div>
-        <div class="chapter-list" id="chapter-list"></div>
+        <div class="index-scroll" id="chapter-list"></div>
+
+        <div class="colophon">静 案 温 书 · 格 物 致 知</div>
       </main>
     </section>
 
-    <!-- ==================== 视图二：沉浸刷题页 ==================== -->
+    <!-- ==================== 视图二：沉浸书斋刷题页 ==================== -->
     <section id="view-practice" class="view">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-btn" id="btn-back-home">← 卷首</button>
+          <button class="pill-btn" id="btn-back-home">← 卷首</button>
           <div>
             <div class="topbar-title" id="prac-title">顺序刷题</div>
-            <div class="topbar-sub" id="prac-counter">1 / 155</div>
+            <div class="topbar-sub" id="prac-counter">01 / 155</div>
           </div>
         </div>
         <div class="topbar-right">
-          <button class="icon-btn" id="btn-toggle-recite">背题</button>
-          <button class="icon-btn" id="btn-open-sheet">题卡</button>
+          <button class="pill-btn" id="btn-toggle-recite">背题</button>
+          <button class="pill-btn" id="btn-open-sheet">题卡</button>
           <button class="seal-btn" id="btn-pref-prac" title="画境与字号设置">宋</button>
         </div>
       </header>
@@ -1665,22 +2036,23 @@
         <div class="practice-progress-fill" id="prac-progress" style="width: 0%"></div>
       </div>
 
-      <main class="practice-stage" id="practice-stage">
-        <!-- 题目卡片动态渲染 -->
-      </main>
+      <main class="practice-stage" id="practice-stage"></main>
     </section>
   </div>
 
-  <!-- 底部固定操作栏（刷题页显示） -->
-  <div class="bottom-dock" id="bottom-dock">
-    <button class="dock-nav" id="btn-prev">‹ 上一题</button>
-    <button class="dock-tool" id="btn-star" title="收藏此题">☆</button>
-    <button class="dock-nav next" id="btn-next">下一题 ›</button>
+  <!-- 悬浮玉瓷胶囊导航岛 -->
+  <div class="bottom-dock-wrap" id="bottom-dock">
+    <div class="bottom-dock">
+      <button class="dock-nav" id="btn-prev">‹ 上一题</button>
+      <button class="dock-tool" id="btn-star" title="收藏此题">☆</button>
+      <button class="dock-nav next" id="btn-next">下一题 ›</button>
+    </div>
   </div>
 
   <!-- ==================== 抽屉：答题卡 ==================== -->
   <div class="modal-mask" id="modal-sheet">
     <div class="sheet">
+      <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div class="sheet-title" id="sheet-title">答题卡</div>
         <button class="sheet-close" id="btn-close-sheet">×</button>
@@ -1688,36 +2060,42 @@
       <div class="sheet-legend" id="sheet-legend">
         <span><i class="legend-dot" style="background: var(--jade)"></i>已掌握</span>
         <span><i class="legend-dot" style="background: var(--cinnabar)"></i>错题</span>
-        <span><i class="legend-dot" style="background: var(--bg-soft); border: 1px solid var(--border-strong)"></i>未做</span>
+        <span><i class="legend-dot" style="background: var(--bg-wash); border: 1px solid var(--hairline-strong)"></i>未做</span>
       </div>
       <div class="sheet-grid" id="sheet-grid"></div>
       <div id="sheet-footer" style="display: flex; gap: 10px;"></div>
     </div>
   </div>
 
-  <!-- ==================== 抽屉：宋韵画境与设置 ==================== -->
+  <!-- ==================== 抽屉：宋韵四境与阅卷设置 ==================== -->
   <div class="modal-mask" id="modal-pref">
     <div class="sheet">
+      <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div class="sheet-title">宋韵画境 · 阅卷设置</div>
         <button class="sheet-close" id="btn-close-pref">×</button>
       </div>
 
       <div class="pref-group">
-        <div class="pref-label">择一画境</div>
+        <div class="pref-label">择一宋瓷画境</div>
         <div class="theme-picks" id="theme-picks">
           <button class="theme-pick" data-pick="xuanzhi">
-            <span class="theme-swatch" style="background: #f1ece0;"></span>
+            <span class="theme-swatch" style="background: #f3efe5;"></span>
             <span class="theme-name">宣纸</span>
             <span class="theme-desc">素笺淡墨</span>
           </button>
+          <button class="theme-pick" data-pick="tianqing">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #e9efec, #b9cdc6);"></span>
+            <span class="theme-name">天青</span>
+            <span class="theme-desc">汝窑瓷釉</span>
+          </button>
           <button class="theme-pick" data-pick="jingui">
-            <span class="theme-swatch" style="background: linear-gradient(135deg, #f4efe3, #e6d2a4);"></span>
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #f5efe2, #e4ce9c);"></span>
             <span class="theme-name">金桂</span>
             <span class="theme-desc">秋绢暖香</span>
           </button>
           <button class="theme-pick" data-pick="yemo">
-            <span class="theme-swatch" style="background: #141920;"></span>
+            <span class="theme-swatch" style="background: #131820;"></span>
             <span class="theme-name">夜墨</span>
             <span class="theme-desc">护眼夜读</span>
           </button>
@@ -1757,24 +2135,24 @@
 
       const STORAGE_KEY = 'sensor_quiz_songyun_v1';
       const THEME_META = {
-        xuanzhi: { label: '宣纸素境', color: '#f1ece0' },
-        jingui:  { label: '金桂暗香', color: '#f4efe3' },
-        yemo:    { label: '夜墨淡岚', color: '#0f1317' },
+        xuanzhi:  { label: '宣纸素境', color: '#f3efe5' },
+        tianqing: { label: '汝窑天青', color: '#e9efec' },
+        jingui:   { label: '金桂暗香', color: '#f5efe2' },
+        yemo:     { label: '夜墨淡岚', color: '#0e1116' },
       };
       const TYPE_NAME = { mcq: '选择题', fill: '填空题', short: '简答题', all: '全部题型' };
       const CN_POINTS = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾'];
+      const RING_CIRC = 2 * Math.PI * 32; // 201.06
 
       const Q_MAP = new Map(QUIZ_BANK.questions.map(q => [q.id, q]));
       const CH_MAP = new Map(QUIZ_BANK.chapters.map(c => [c.id, c]));
 
-      /* ===== 持久化状态 ===== */
       function loadState() {
         const fallback = {
           theme: 'xuanzhi',
           font: 'md',
           autoNext: false,
           filterType: 'all',
-          // records[qid] = { status: 'correct'|'wrong', choice?: 'A', userInput?: string, ts: number }
           records: {},
           wrongIds: [],
           starIds: [],
@@ -1791,32 +2169,30 @@
       }
 
       const state = loadState();
+      if (!THEME_META[state.theme]) state.theme = 'xuanzhi';
       function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
       }
 
-      /* ===== 当前刷题会话状态 ===== */
       let session = {
-        mode: 'seq',         // 'seq' | 'random' | 'chapter' | 'wrong' | 'star' | 'recite' | 'exam' | 'search'
+        mode: 'seq',
         title: '顺序刷题',
-        list: [],            // question objects
+        list: [],
         index: 0,
         reciteMode: false,
-        freshSession: false, // 错题重刷/随机乱序模式：本轮独立作答，不直接透出历史旧答
-        sessionChoices: {},  // qid -> chosen key (for freshSession)
-        // 模拟测验专用
+        freshSession: false,
+        sessionChoices: {},
         examSubmitted: false,
-        examAnswers: {},     // qid -> chosen key
+        examAnswers: {},
         examStartTs: 0,
-        // 填空/简答单题临时状态
-        revealed: {},        // qid -> true
-        fillChecked: {},     // qid -> { ok: boolean, input: string }
-        checkedPoints: {},   // qid -> Set of point indices
-        scratchText: {},     // qid -> string
+        revealed: {},
+        fillChecked: {},
+        checkedPoints: {},
+        scratchText: {},
         autoNextTimer: null,
+        _lastRenderedId: null,
       };
 
-      /* ===== 工具函数 ===== */
       const $ = (sel) => document.querySelector(sel);
       const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -1829,6 +2205,8 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
       }
 
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -1837,7 +2215,6 @@
           .replace(/"/g, '&quot;');
       }
 
-      // 精致印刷级物理/公式下标排版（安全无误伤）
       function formatFormula(raw) {
         let s = escapeHtml(raw);
         const subs = [
@@ -1886,14 +2263,12 @@
         const stdNoParen = normalizeAnswer(stdRaw);
         const stdFull = String(stdRaw || '').toLowerCase().replace(/[\s·,，、。;；:：\-_（）()]/g, '');
         if (u === stdNoParen || u === stdFull) return true;
-        // 提取括号中的可接受别名，例如 "有源（自发电型）" / "运算放大器（或二极管双T形）"
         const parenMatches = Array.from(String(stdRaw).matchAll(/[（(]([^）)]+)[）)]/g))
           .map(m => m[1].replace(/^(即|或|通常为)/, '').trim());
         for (const alt of parenMatches) {
           const na = normalizeAnswer(alt);
           if (na && (u === na || (na.length >= 2 && u.includes(na)))) return true;
         }
-        // 含公式说明如 "Δx，即 S = Δy/Δx" -> 取逗号前主答案
         const mainPart = String(stdRaw).split(/[，,]/)[0];
         if (mainPart && normalizeAnswer(mainPart) === u) return true;
         return false;
@@ -1916,7 +2291,6 @@
         return a;
       }
 
-      /* ===== 主题与字号同步 ===== */
       function applyPrefs() {
         document.documentElement.setAttribute('data-theme', state.theme);
         document.documentElement.setAttribute('data-font', state.font);
@@ -1935,12 +2309,11 @@
         sw.setAttribute('aria-checked', String(!!state.autoNext));
       }
 
-      /* ===== 渲染首页 ===== */
       function renderHome() {
         const allQs = QUIZ_BANK.questions;
         const doneIds = Object.keys(state.records);
         const correctCnt = doneIds.filter(id => state.records[id].status === 'correct').length;
-        const acc = doneIds.length ? Math.round((correctCnt / doneIds.length) * 100) + '%' : '--';
+        const acc = doneIds.length ? Math.round((correctCnt / doneIds.length) * 100) + '%' : '—';
         const pct = Math.round((correctCnt / allQs.length) * 100);
 
         $('#st-done').textContent = doneIds.length;
@@ -1949,29 +2322,28 @@
         $('#st-star').textContent = state.starIds.length;
         $('#badge-wrong').textContent = state.wrongIds.length;
         $('#badge-star').textContent = state.starIds.length;
-        $('#st-pct').textContent = `${correctCnt} / ${allQs.length} (${pct}%)`;
-        $('#st-bar').style.width = `${pct}%`;
+        $('#st-pct-num').textContent = pct;
 
-        // 题型 Tab 高亮
-        $$('#type-tabs .type-tab').forEach(btn => {
+        const offset = RING_CIRC * (1 - correctCnt / allQs.length);
+        $('#st-ring').style.strokeDashoffset = offset.toFixed(2);
+
+        $$('#type-tabs .ed-tab').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.type === state.filterType);
         });
 
-        // 顺序刷题按钮文案（接续上次断点）
         const curList = getFilteredQuestions(state.filterType);
         const resumeIdx = (state.lastSeq && state.lastSeq.filterType === state.filterType)
           ? Math.min(state.lastSeq.index || 0, Math.max(0, curList.length - 1))
           : 0;
         if (resumeIdx > 0) {
-          $('#btn-seq-title').textContent = `继续刷题 · ${TYPE_NAME[state.filterType]}`;
-          $('#btn-seq-desc').textContent = `接续上次进度：第 ${resumeIdx + 1} / ${curList.length} 题`;
+          $('#btn-seq-title').textContent = `继续演练 · ${TYPE_NAME[state.filterType]}`;
+          $('#btn-seq-desc').textContent = `接续上次断点：第 ${resumeIdx + 1} / ${curList.length} 题`;
         } else {
-          $('#btn-seq-title').textContent = `开始顺序刷题 · ${TYPE_NAME[state.filterType]}`;
-          $('#btn-seq-desc').textContent = `共 ${curList.length} 题，自动记录作答进度`;
+          $('#btn-seq-title').textContent = `顺序刷题 · ${TYPE_NAME[state.filterType]}`;
+          $('#btn-seq-desc').textContent = `共 ${curList.length} 题，自动记录作答与进度`;
         }
 
-        // 章节目录
-        $('#chapter-filter-note').textContent = `当前筛选：${TYPE_NAME[state.filterType]}`;
+        $('#chapter-filter-note').textContent = TYPE_NAME[state.filterType];
         const listEl = $('#chapter-list');
         listEl.innerHTML = QUIZ_BANK.chapters.map(ch => {
           const chAll = getFilteredQuestions(state.filterType, ch.id);
@@ -1981,23 +2353,23 @@
           const chMastered = chAll.filter(q => state.records[q.id] && state.records[q.id].status === 'correct').length;
           const chPct = chAll.length ? Math.round((chMastered / chAll.length) * 100) : 0;
           return `
-            <div class="chapter-card" data-chapter="${ch.id}">
-              <div class="ch-num">${ch.num}</div>
-              <div class="ch-main">
-                <div class="ch-top">
-                  <div class="ch-name">${ch.label} ${ch.name}</div>
-                  <div class="ch-count">${chMastered}/${chAll.length} 题</div>
-                </div>
-                <div class="ch-sub">选择 ${chMcq} · 填空 ${chFill} · 简答 ${chShort}</div>
-                <div class="ch-bar"><div class="ch-bar-fill" style="width:${chPct}%"></div></div>
+            <div class="ch-row" data-chapter="${ch.id}">
+              <div class="ch-glyph">${ch.num}</div>
+              <div class="ch-info">
+                <div class="ch-name">${ch.label} · ${ch.name}</div>
+                <div class="ch-meta">选择 ${chMcq} · 填空 ${chFill} · 简答 ${chShort}</div>
+              </div>
+              <div class="ch-right">
+                <span class="ch-frac">${chMastered}/${chAll.length}</span>
+                <div class="ch-mini-bar"><div class="ch-mini-fill" style="width:${chPct}%"></div></div>
               </div>
             </div>
           `;
         }).join('');
 
-        $$('#chapter-list .chapter-card').forEach(card => {
-          card.addEventListener('click', () => {
-            const cid = Number(card.dataset.chapter);
+        $$('#chapter-list .ch-row').forEach(row => {
+          row.addEventListener('click', () => {
+            const cid = Number(row.dataset.chapter);
             const ch = CH_MAP.get(cid);
             const qs = getFilteredQuestions(state.filterType, cid);
             if (!qs.length) { showToast('本章暂无该题型题目'); return; }
@@ -2012,7 +2384,6 @@
         });
       }
 
-      /* ===== 视图切换 ===== */
       function showView(name) {
         $('#view-home').classList.toggle('active', name === 'home');
         $('#view-practice').classList.toggle('active', name === 'practice');
@@ -2024,7 +2395,6 @@
         window.scrollTo(0, 0);
       }
 
-      /* ===== 启动刷题会话 ===== */
       function startSession(opts) {
         clearTimeout(session.autoNextTimer);
         session = {
@@ -2043,20 +2413,19 @@
           checkedPoints: {},
           scratchText: {},
           autoNextTimer: null,
+          _lastRenderedId: null,
         };
         showView('practice');
         renderQuestion();
       }
 
-      /* ===== 记录答对/答错与错题本 ===== */
       function markRecord(qid, isCorrect, extra) {
         state.records[qid] = Object.assign({ status: isCorrect ? 'correct' : 'wrong', ts: Date.now() }, extra || {});
         const wi = state.wrongIds.indexOf(qid);
         if (!isCorrect) {
           if (wi === -1) state.wrongIds.push(qid);
-        } else {
-          // 在错题重刷模式下答对自动提示可移出，普通模式答对也自动移出错题本
-          if (wi !== -1) state.wrongIds.splice(wi, 1);
+        } else if (wi !== -1) {
+          state.wrongIds.splice(wi, 1);
         }
         saveState();
       }
@@ -2074,7 +2443,6 @@
         syncDock();
       }
 
-      /* ===== 渲染当前题目 ===== */
       function renderQuestion() {
         clearTimeout(session.autoNextTimer);
         if (session.mode === 'exam' && session.examSubmitted && session.index >= session.list.length) {
@@ -2090,9 +2458,8 @@
           saveState();
         }
 
-        // 顶栏信息
         $('#prac-title').textContent = session.title;
-        $('#prac-counter').textContent = `${session.index + 1} / ${session.list.length}`;
+        $('#prac-counter').textContent = `${pad2(session.index + 1)} / ${pad2(session.list.length)}`;
         $('#prac-progress').style.width = `${((session.index + 1) / session.list.length) * 100}%`;
 
         const reciteBtn = $('#btn-toggle-recite');
@@ -2105,18 +2472,13 @@
 
         const ch = CH_MAP.get(q.chapter);
         const typeCls = q.type === 'mcq' ? '' : q.type;
-        const origLabel = q.type === 'mcq' ? `选择 #${q.num}` : q.type === 'fill' ? `填空 #${q.num}` : `简答 #${q.num}`;
+        const origLabel = `No. ${pad2(q.num)}`;
 
         let bodyHtml = '';
-        if (q.type === 'mcq') {
-          bodyHtml = renderMcqBody(q);
-        } else if (q.type === 'fill') {
-          bodyHtml = renderFillBody(q);
-        } else {
-          bodyHtml = renderShortBody(q);
-        }
+        if (q.type === 'mcq') bodyHtml = renderMcqBody(q);
+        else if (q.type === 'fill') bodyHtml = renderFillBody(q);
+        else bodyHtml = renderShortBody(q);
 
-        // 题干（填空题把 ____ 渲染为雅致空位）
         let stemHtml = formatFormula(q.stem);
         if (q.type === 'fill') {
           const isRev = session.reciteMode || !!session.revealed[q.id] || !!session.fillChecked[q.id];
@@ -2128,6 +2490,7 @@
         const stage = $('#practice-stage');
         const isNewCard = session._lastRenderedId !== q.id;
         session._lastRenderedId = q.id;
+
         stage.innerHTML = `
           <article class="q-card${isNewCard ? ' animate-in' : ''}">
             <div class="q-meta">
@@ -2140,7 +2503,7 @@
             <div class="q-stem">${stemHtml}</div>
             ${bodyHtml}
           </article>
-          <div class="swipe-hint">左右轻滑可切换上下题</div>
+          <div class="swipe-hint">左右轻滑翻页</div>
         `;
 
         bindQuestionEvents(q);
@@ -2148,7 +2511,6 @@
         if (isNewCard) window.scrollTo({ top: 0, behavior: 'instant' });
       }
 
-      /* ----- 选择题渲染 ----- */
       function renderMcqBody(q) {
         const isExamLive = session.mode === 'exam' && !session.examSubmitted;
         const isExamDone = session.mode === 'exam' && session.examSubmitted;
@@ -2190,7 +2552,7 @@
           const isLast = session.index === session.list.length - 1;
           footerHtml = isLast ? `
             <button class="action-btn full" id="btn-submit-exam">
-              交卷批阅（已答 ${answeredCnt} / ${session.list.length} 题）
+              交卷朱批（已答 ${answeredCnt} / ${session.list.length} 题）
             </button>
           ` : '';
         } else if (showResult) {
@@ -2199,23 +2561,24 @@
             const ok = chosen === q.answer;
             bannerHtml = `
               <div class="verdict-banner ${ok ? 'correct' : 'wrong'}">
-                <span>${ok ? '作答正确 · 答案 ' + q.answer : '作答有误 · 你选 ' + chosen + '，正确答案 ' + q.answer}</span>
+                <span>${ok ? '作答正确 · 正解 ' + q.answer : '作答有误 · 选 ' + chosen + '，正解 ' + q.answer}</span>
                 ${!isExamDone ? '<button class="redo-link" id="btn-redo">重做</button>' : ''}
               </div>
             `;
           } else {
             bannerHtml = `
               <div class="verdict-banner neutral">
-                <span>背题模式 · 正确答案：${q.answer}</span>
+                <span>背题速览 · 正确答案 ${q.answer}</span>
               </div>
             `;
           }
           footerHtml = `
             <div class="reveal-box">
+              <div class="ornament-rule">❖</div>
               ${bannerHtml}
-              <div class="exp-block">
-                <div class="exp-label">【解析】</div>
-                <div class="exp-content">${formatFormula(q.explanation)}</div>
+              <div class="note-block">
+                <div class="note-label">解 析</div>
+                <div class="note-content">${formatFormula(q.explanation)}</div>
               </div>
             </div>
           `;
@@ -2224,7 +2587,6 @@
         return `<div class="options-list">${optsHtml}</div>${footerHtml}`;
       }
 
-      /* ----- 填空题渲染 ----- */
       function renderFillBody(q) {
         const fc = session.fillChecked[q.id];
         const isRev = session.reciteMode || !!session.revealed[q.id] || !!fc;
@@ -2235,10 +2597,10 @@
           return `
             <div class="fill-box">
               <div class="fill-input-row">
-                <input type="text" id="fill-input" class="fill-input" value="${val}" placeholder="输入答案核对（或直接点下方揭晓）" autocomplete="off" />
+                <input type="text" id="fill-input" class="fill-input" value="${val}" placeholder="键入答案核对，或直接揭晓" autocomplete="off" />
                 <button class="action-btn" id="btn-check-fill">核对</button>
               </div>
-              <button class="action-btn ghost full" id="btn-reveal-fill">默想好了 · 揭晓答案与解析</button>
+              <button class="action-btn ghost full" id="btn-reveal-fill">默想毕 · 揭晓答案与解析</button>
             </div>
           `;
         }
@@ -2247,14 +2609,14 @@
         if (fc) {
           bannerHtml = `
             <div class="verdict-banner ${fc.ok ? 'correct' : 'wrong'}">
-              <span>${fc.ok ? '核对正确 ✓' : '与标准表述有差异，请对照自查'}</span>
+              <span>${fc.ok ? '核对无误 ✓' : '与标准表述略有出入，请自查'}</span>
               <button class="redo-link" id="btn-redo-fill">重填</button>
             </div>
           `;
         } else if (rec) {
           bannerHtml = `
             <div class="verdict-banner ${rec.status === 'correct' ? 'correct' : 'wrong'}">
-              <span>${rec.status === 'correct' ? '已标为掌握 ✓' : '已记入错题本'}</span>
+              <span>${rec.status === 'correct' ? '已标为掌握 ✓' : '已收入错题本'}</span>
               <button class="redo-link" id="btn-redo-fill">再练一次</button>
             </div>
           `;
@@ -2262,14 +2624,15 @@
 
         return `
           <div class="reveal-box">
+            <div class="ornament-rule">❖</div>
             ${bannerHtml}
-            <div class="ans-block">
-              <div class="ans-label">【标准答案】</div>
-              <div class="ans-content">${formatFormula(q.answer)}</div>
+            <div class="note-block cinnabar">
+              <div class="note-label">标 准 答 案</div>
+              <div class="note-content strong">${formatFormula(q.answer)}</div>
             </div>
-            <div class="exp-block">
-              <div class="exp-label">【解析】</div>
-              <div class="exp-content">${formatFormula(q.explanation)}</div>
+            <div class="note-block">
+              <div class="note-label">解 析</div>
+              <div class="note-content">${formatFormula(q.explanation)}</div>
             </div>
             ${!session.reciteMode ? `
               <div class="self-eval-row">
@@ -2281,7 +2644,6 @@
         `;
       }
 
-      /* ----- 简答题渲染 ----- */
       function renderShortBody(q) {
         const isRev = session.reciteMode || !!session.revealed[q.id];
         const rec = state.records[q.id];
@@ -2290,7 +2652,7 @@
         if (!isRev) {
           return `
             <div class="fill-box">
-              <textarea id="short-scratch" class="short-scratch" placeholder="可先在心中默背要点，或在此随手记下关键词…">${draft}</textarea>
+              <textarea id="short-scratch" class="short-scratch" placeholder="可先在心中默背评分要点，或在此随手摘记关键词…">${draft}</textarea>
               <button class="action-btn full" id="btn-reveal-short">揭晓评分要点（共 ${q.points.length} 点）</button>
             </div>
           `;
@@ -2310,21 +2672,22 @@
 
         const statusBanner = rec ? `
           <div class="verdict-banner ${rec.status === 'correct' ? 'correct' : 'wrong'}">
-            <span>${rec.status === 'correct' ? '已标为掌握 ✓' : '已记入错题本'}</span>
+            <span>${rec.status === 'correct' ? '已标为掌握 ✓' : '已收入错题本'}</span>
             <button class="redo-link" id="btn-redo-short">收起自测</button>
           </div>
         ` : '';
 
         return `
           <div class="reveal-box">
+            <div class="ornament-rule">❖</div>
             ${statusBanner}
             <div>
-              <div class="ans-label">【答案要点】（轻点条目可自检背诵情况：${checkedSet.size}/${q.points.length}）</div>
+              <div class="note-label" style="color: var(--cinnabar);">评 分 要 点 · 轻点逐条自检（${checkedSet.size}/${q.points.length}）</div>
               <div class="points-list">${pointsHtml}</div>
             </div>
-            <div class="exp-block">
-              <div class="exp-label">【解析补充】</div>
-              <div class="exp-content">${formatFormula(q.explanation)}</div>
+            <div class="note-block">
+              <div class="note-label">解 析 补 充</div>
+              <div class="note-content">${formatFormula(q.explanation)}</div>
             </div>
             ${!session.reciteMode ? `
               <div class="self-eval-row">
@@ -2336,9 +2699,7 @@
         `;
       }
 
-      /* ----- 绑定单题交互事件 ----- */
       function bindQuestionEvents(q) {
-        // 选择题选项
         if (q.type === 'mcq') {
           const isExamLive = session.mode === 'exam' && !session.examSubmitted;
           const isExamDone = session.mode === 'exam' && session.examSubmitted;
@@ -2390,12 +2751,9 @@
             });
           }
           const subExamBtn = $('#btn-submit-exam');
-          if (subExamBtn) {
-            subExamBtn.addEventListener('click', submitExam);
-          }
+          if (subExamBtn) subExamBtn.addEventListener('click', submitExam);
         }
 
-        // 填空题事件
         if (q.type === 'fill') {
           const inp = $('#fill-input');
           if (inp) {
@@ -2408,11 +2766,7 @@
           if (chkBtn) {
             chkBtn.addEventListener('click', () => {
               const val = (inp ? inp.value : '').trim();
-              if (!val) {
-                session.revealed[q.id] = true;
-                renderQuestion();
-                return;
-              }
+              if (!val) { session.revealed[q.id] = true; renderQuestion(); return; }
               const ok = checkFillMatch(val, q.answer);
               session.fillChecked[q.id] = { ok, input: val };
               session.revealed[q.id] = true;
@@ -2438,12 +2792,9 @@
           }
         }
 
-        // 简答题事件
         if (q.type === 'short') {
           const ta = $('#short-scratch');
-          if (ta) {
-            ta.addEventListener('input', () => { session.scratchText[q.id] = ta.value; });
-          }
+          if (ta) ta.addEventListener('input', () => { session.scratchText[q.id] = ta.value; });
           const revShort = $('#btn-reveal-short');
           if (revShort) {
             revShort.addEventListener('click', () => {
@@ -2470,18 +2821,13 @@
           });
         }
 
-        // 填空/简答 自评按钮
         const okBtn = $('#btn-eval-ok');
         if (okBtn) {
           okBtn.addEventListener('click', () => {
             markRecord(q.id, true);
             showToast('已标记掌握 ✓');
-            if (session.index < session.list.length - 1) {
-              session.index++;
-              renderQuestion();
-            } else {
-              renderQuestion();
-            }
+            if (session.index < session.list.length - 1) session.index++;
+            renderQuestion();
           });
         }
         const badBtn = $('#btn-eval-bad');
@@ -2489,26 +2835,17 @@
           badBtn.addEventListener('click', () => {
             markRecord(q.id, false);
             showToast('已收入错题本');
-            if (session.index < session.list.length - 1) {
-              session.index++;
-              renderQuestion();
-            } else {
-              renderQuestion();
-            }
+            if (session.index < session.list.length - 1) session.index++;
+            renderQuestion();
           });
         }
       }
 
-      /* ===== 模拟测验交卷与成绩单 ===== */
       function submitExam() {
         session.examSubmitted = true;
         session.list.forEach(q => {
           const pick = session.examAnswers[q.id];
-          if (pick) {
-            markRecord(q.id, pick === q.answer, { choice: pick });
-          } else {
-            markRecord(q.id, false, { choice: '' });
-          }
+          markRecord(q.id, !!pick && pick === q.answer, { choice: pick || '' });
         });
         session.index = session.list.length;
         renderExamSummary();
@@ -2517,18 +2854,18 @@
       function renderExamSummary() {
         const total = session.list.length;
         let correct = 0;
-        let wrongQs = [];
+        const wrongQs = [];
         session.list.forEach(q => {
           if (session.examAnswers[q.id] === q.answer) correct++;
           else wrongQs.push(q);
         });
         const score = Math.round((correct / total) * 100);
         const sec = Math.max(1, Math.round((Date.now() - session.examStartTs) / 1000));
-        const timeStr = sec >= 60 ? `${Math.floor(sec / 60)}分${sec % 60}秒` : `${sec}秒`;
-        const comment = score >= 90 ? '融会贯通，功底扎实' : score >= 75 ? '掌握良好，再补错题' : score >= 60 ? '已达及格，尚需巩固' : '建议回看解析，温故知新';
+        const timeStr = sec >= 60 ? `${Math.floor(sec / 60)}m${sec % 60}s` : `${sec}s`;
+        const comment = score >= 90 ? '融会贯通，功底深厚' : score >= 75 ? '掌握良好，再补疏漏' : score >= 60 ? '已达及格，尚须精进' : '建议细读解析，温故知新';
 
-        $('#prac-title').textContent = '模拟小测 · 成绩单';
-        $('#prac-counter').textContent = `${correct} / ${total} 正确`;
+        $('#prac-title').textContent = '模拟小测 · 朱批榜帖';
+        $('#prac-counter').textContent = `${correct} / ${total}`;
         $('#prac-progress').style.width = '100%';
         $('#btn-toggle-recite').style.display = 'none';
 
@@ -2538,14 +2875,14 @@
               <span class="big">${score}</span>
               <span class="unit">分 · 朱批</span>
             </div>
-            <div style="font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: 1px;">${comment}</div>
-            <div class="exam-summary-grid">
-              <div class="stat-cell"><div class="stat-num jade">${correct}</div><div class="stat-lbl">答对</div></div>
-              <div class="stat-cell"><div class="stat-num cinnabar">${wrongQs.length}</div><div class="stat-lbl">错题/未答</div></div>
-              <div class="stat-cell"><div class="stat-num">${timeStr}</div><div class="stat-lbl">用时</div></div>
+            <div style="font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: 1.5px;">${comment}</div>
+            <div class="exam-metric-rail">
+              <div class="metric-col"><div class="metric-val jade">${correct}</div><div class="metric-lbl">答对</div></div>
+              <div class="metric-col"><div class="metric-val cinnabar">${wrongQs.length}</div><div class="metric-lbl">错题</div></div>
+              <div class="metric-col"><div class="metric-val">${timeStr}</div><div class="metric-lbl">用时</div></div>
             </div>
-            <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
-              ${wrongQs.length ? `<button class="action-btn cinnabar full" id="btn-exam-wrong">逐题查看 ${wrongQs.length} 道错题解析</button>` : ''}
+            <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; position: relative; z-index: 1;">
+              ${wrongQs.length ? `<button class="action-btn cinnabar full" id="btn-exam-wrong">逐题研读 ${wrongQs.length} 道错题解析</button>` : ''}
               <button class="action-btn full" id="btn-exam-review">回顾本卷全部解析</button>
               <button class="action-btn ghost full" id="btn-exam-again">再抽一套新卷</button>
             </div>
@@ -2571,7 +2908,6 @@
         startSession({ mode: 'exam', title: '模拟小测（20题）', list: mcqs, index: 0, reciteMode: false });
       }
 
-      /* ===== 底部操作栏同步 ===== */
       function syncDock() {
         const isSummary = session.mode === 'exam' && session.examSubmitted && session.index >= session.list.length;
         $('#bottom-dock').classList.toggle('show', $('#view-practice').classList.contains('active') && !isSummary);
@@ -2581,7 +2917,7 @@
         $('#btn-prev').disabled = session.index <= 0;
         const nextBtn = $('#btn-next');
         if (session.mode === 'exam' && !session.examSubmitted && session.index === session.list.length - 1) {
-          nextBtn.textContent = '交卷批阅';
+          nextBtn.textContent = '交卷朱批';
           nextBtn.disabled = false;
         } else if (session.index >= session.list.length - 1) {
           nextBtn.textContent = '已是末题';
@@ -2597,10 +2933,9 @@
         starBtn.classList.toggle('starred', !!starred);
       }
 
-      /* ===== 答题卡弹窗 ===== */
       function openSheet() {
         const isExamLive = session.mode === 'exam' && !session.examSubmitted;
-        $('#sheet-title').textContent = `答题卡（${session.index + 1} / ${session.list.length}）`;
+        $('#sheet-title').textContent = `答题卡 · ${pad2(session.index + 1)} / ${pad2(session.list.length)}`;
         $('#sheet-grid').innerHTML = session.list.map((q, i) => {
           let cls = 'grid-cell';
           if (i === session.index) cls += ' current';
@@ -2632,7 +2967,7 @@
             submitExam();
           });
         } else if (session.mode === 'exam' && session.examSubmitted) {
-          foot.innerHTML = `<button class="action-btn ghost full" id="btn-sheet-score">返回成绩单</button>`;
+          foot.innerHTML = `<button class="action-btn ghost full" id="btn-sheet-score">返回朱批榜帖</button>`;
           $('#btn-sheet-score').addEventListener('click', () => {
             closeModal('#modal-sheet');
             session.index = session.list.length;
@@ -2647,7 +2982,6 @@
 
       function closeModal(sel) { $(sel).classList.remove('open'); }
 
-      /* ===== 搜题功能 ===== */
       function handleSearch() {
         const kw = $('#search-input').value.trim().toLowerCase();
         $('#search-clear').classList.toggle('show', kw.length > 0);
@@ -2672,7 +3006,7 @@
           return `
             <div class="search-item" data-hit="${idx}">
               <div class="search-item-meta">
-                <span>${TYPE_NAME[q.type]} #${q.num}</span>
+                <span>${TYPE_NAME[q.type]} No.${pad2(q.num)}</span>
                 <span>${ch.label} · ${ch.short}</span>
               </div>
               <div class="search-item-stem">${escapeHtml(q.stem)}</div>
@@ -2688,9 +3022,8 @@
         });
       }
 
-      /* ===== 触摸左右滑动切题 ===== */
-      let touchStartX = 0;
-      let touchStartY = 0;
+      /* 触摸左右滑动切题 */
+      let touchStartX = 0, touchStartY = 0;
       const stageEl = $('#practice-stage');
       stageEl.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
@@ -2702,18 +3035,13 @@
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-          if (dx < 0 && session.index < session.list.length - 1) {
-            session.index++;
-            renderQuestion();
-          } else if (dx > 0 && session.index > 0) {
-            session.index--;
-            renderQuestion();
-          }
+          if (dx < 0 && session.index < session.list.length - 1) { session.index++; renderQuestion(); }
+          else if (dx > 0 && session.index > 0) { session.index--; renderQuestion(); }
         }
       }, { passive: true });
 
-      /* ===== 绑定全局按钮 ===== */
-      $$('#type-tabs .type-tab').forEach(btn => {
+      /* 事件绑定 */
+      $$('#type-tabs .ed-tab').forEach(btn => {
         btn.addEventListener('click', () => {
           state.filterType = btn.dataset.type;
           saveState();
@@ -2754,24 +3082,19 @@
       });
 
       $('#search-input').addEventListener('input', handleSearch);
-      $('#search-clear').addEventListener('click', () => {
-        $('#search-input').value = '';
-        handleSearch();
-      });
+      $('#search-clear').addEventListener('click', () => { $('#search-input').value = ''; handleSearch(); });
 
       $('#btn-back-home').addEventListener('click', () => showView('home'));
       $('#btn-toggle-recite').addEventListener('click', () => {
         session.reciteMode = !session.reciteMode;
-        showToast(session.reciteMode ? '已切至背题模式' : '已切回做题模式');
+        showToast(session.reciteMode ? '已切至背题速览' : '已切回做题模式');
         renderQuestion();
       });
       $('#btn-open-sheet').addEventListener('click', openSheet);
       $('#btn-close-sheet').addEventListener('click', () => closeModal('#modal-sheet'));
       $('#modal-sheet').addEventListener('click', (e) => { if (e.target.id === 'modal-sheet') closeModal('#modal-sheet'); });
 
-      $('#btn-prev').addEventListener('click', () => {
-        if (session.index > 0) { session.index--; renderQuestion(); }
-      });
+      $('#btn-prev').addEventListener('click', () => { if (session.index > 0) { session.index--; renderQuestion(); } });
       $('#btn-next').addEventListener('click', () => {
         if (session.mode === 'exam' && !session.examSubmitted && session.index === session.list.length - 1) {
           submitExam();
@@ -2784,7 +3107,6 @@
         if (q) toggleStar(q.id);
       });
 
-      // 宋韵设置抽屉
       function openPref() { $('#modal-pref').classList.add('open'); }
       $('#btn-pref-home').addEventListener('click', openPref);
       $('#btn-pref-prac').addEventListener('click', openPref);
@@ -2834,7 +3156,6 @@
         showToast('已重置全部刷题记录');
       });
 
-      // 键盘方向键支持（电脑端预览也顺手）
       document.addEventListener('keydown', (e) => {
         if (!$('#view-practice').classList.contains('active')) return;
         if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
@@ -2842,7 +3163,6 @@
         if (e.key === 'ArrowRight' && session.index < session.list.length - 1) { session.index++; renderQuestion(); }
       });
 
-      /* ===== 初始化 ===== */
       applyPrefs();
       renderHome();
     })();
