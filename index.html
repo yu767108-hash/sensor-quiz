@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="xuanzhi" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f1ece0" id="meta-theme-color" />
+  <title>传感器与检测技术基础 · 宋韵习题册</title>
+  <style>
+    /* =====================================================================
+       「宋韵 · 淡境」手机端刷题网页样式
+       审美理念：淡 · 静 · 远 · 韵
+       三境切换：宣纸 (xuanzhi) / 金桂 (jingui) / 夜墨 (yemo)
+       ===================================================================== */
+    :root {
+      --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --fs-stem: 17px;
+      --fs-opt: 15.5px;
+      --fs-body: 14.5px;
+      --lh-stem: 1.75;
+    }
+
+    html[data-font="sm"] {
+      --fs-stem: 15.5px;
+      --fs-opt: 14px;
+      --fs-body: 13.5px;
+    }
+    html[data-font="md"] {
+      --fs-stem: 17px;
+      --fs-opt: 15.5px;
+      --fs-body: 14.5px;
+    }
+    html[data-font="lg"] {
+      --fs-stem: 19px;
+      --fs-opt: 17px;
+      --fs-body: 16px;
+    }
+
+    /* 1. 宣纸素境（默认） */
+    html[data-theme="xuanzhi"] {
+      --bg: #f1ece0;
+      --bg-elev: rgba(252, 249, 242, 0.90);
+      --bg-solid: #faf7ef;
+      --bg-soft: rgba(120, 108, 90, 0.065);
+      --bg-hover: rgba(120, 108, 90, 0.11);
+      --border: rgba(154, 141, 120, 0.28);
+      --border-strong: rgba(132, 118, 96, 0.44);
+      --ink: #2c2721;
+      --ink-2: #5b5348;
+      --ink-3: #857c6e;
+      --accent: #3d524c;
+      --accent-fg: #f8f4eb;
+      --accent-soft: rgba(61, 82, 76, 0.10);
+      --cinnabar: #b03a28;
+      --cinnabar-bg: rgba(176, 58, 40, 0.085);
+      --cinnabar-border: rgba(176, 58, 40, 0.34);
+      --jade: #386b55;
+      --jade-bg: rgba(56, 107, 85, 0.095);
+      --jade-border: rgba(56, 107, 85, 0.36);
+      --gold: #a57a32;
+      --gold-bg: rgba(165, 122, 50, 0.10);
+      --shadow: 0 8px 26px rgba(72, 60, 42, 0.065);
+      --topbar-bg: rgba(241, 236, 224, 0.88);
+      --mist-color: rgba(105, 116, 108, 0.07);
+      --grain-opacity: 0.55;
+    }
+
+    /* 2. 金桂暗香 */
+    html[data-theme="jingui"] {
+      --bg: #f4efe3;
+      --bg-elev: rgba(254, 251, 244, 0.92);
+      --bg-solid: #fdfaf2;
+      --bg-soft: rgba(154, 126, 74, 0.075);
+      --bg-hover: rgba(154, 126, 74, 0.13);
+      --border: rgba(178, 148, 94, 0.30);
+      --border-strong: rgba(162, 128, 70, 0.46);
+      --ink: #2c251c;
+      --ink-2: #5b4f3f;
+      --ink-3: #867760;
+      --accent: #4b6254;
+      --accent-fg: #faf6ec;
+      --accent-soft: rgba(75, 98, 84, 0.11);
+      --cinnabar: #ad3c2a;
+      --cinnabar-bg: rgba(173, 60, 42, 0.085);
+      --cinnabar-border: rgba(173, 60, 42, 0.34);
+      --jade: #3f6d55;
+      --jade-bg: rgba(63, 109, 85, 0.10);
+      --jade-border: rgba(63, 109, 85, 0.36);
+      --gold: #aa7822;
+      --gold-bg: rgba(196, 152, 68, 0.14);
+      --shadow: 0 8px 28px rgba(88, 68, 36, 0.075);
+      --topbar-bg: rgba(244, 239, 227, 0.88);
+      --mist-color: rgba(186, 148, 74, 0.09);
+      --grain-opacity: 0.48;
+    }
+
+    /* 3. 夜墨淡岚（夜间护眼） */
+    html[data-theme="yemo"] {
+      --bg: #0f1317;
+      --bg-elev: rgba(22, 27, 34, 0.88);
+      --bg-solid: #161b22;
+      --bg-soft: rgba(140, 170, 160, 0.075);
+      --bg-hover: rgba(140, 170, 160, 0.13);
+      --border: rgba(136, 168, 158, 0.18);
+      --border-strong: rgba(154, 188, 178, 0.34);
+      --ink: #e7e2d7;
+      --ink-2: #b4b9be;
+      --ink-3: #7d8893;
+      --accent: #8cb2a6;
+      --accent-fg: #0f1317;
+      --accent-soft: rgba(140, 178, 166, 0.15);
+      --cinnabar: #dc6d5c;
+      --cinnabar-bg: rgba(220, 109, 92, 0.13);
+      --cinnabar-border: rgba(220, 109, 92, 0.42);
+      --jade: #6eb898;
+      --jade-bg: rgba(110, 184, 152, 0.13);
+      --jade-border: rgba(110, 184, 152, 0.42);
+      --gold: #d6ad63;
+      --gold-bg: rgba(214, 173, 99, 0.13);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
+      --topbar-bg: rgba(15, 19, 23, 0.88);
+      --mist-color: rgba(110, 150, 140, 0.08);
+      --grain-opacity: 0.18;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overscroll-behavior-y: none;
+    }
+
+    /* ===== 宋韵氛围背景层（纯内联，零外链） ===== */
+    .sy-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .sy-aura {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% 8%, var(--mist-color) 0%, transparent 46%),
+        radial-gradient(ellipse at 18% 92%, var(--mist-color) 0%, transparent 55%);
+      transition: background 0.6s ease;
+    }
+    .sy-grain {
+      position: absolute;
+      inset: 0;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+    .sy-mountain {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 165px;
+      opacity: 0.55;
+    }
+    .sy-branch {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      width: 195px;
+      height: 150px;
+      opacity: 0.20;
+    }
+    html[data-theme="yemo"] .sy-branch { opacity: 0.14; }
+
+    /* ===== 页面容器 ===== */
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* ===== 顶部导航栏 ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .topbar-left > div {
+      min-width: 0;
+      overflow: hidden;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .icon-btn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-family: var(--sans);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* 朱砂「宋」小印按钮 */
+    .seal-btn {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 226, 214, 0.35);
+      background: linear-gradient(155deg, #b53d2e 0%, #8b251c 100%);
+      color: #f9f2e4;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(130, 32, 24, 0.24), inset 0 0 0 1.5px rgba(255, 232, 218, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+    .seal-btn:active { transform: scale(0.93); }
+
+    /* ===== 卷首首页 (Home) ===== */
+    .home-body {
+      padding: 16px 15px calc(36px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 宋版书封 Hero 卡 */
+    .book-cover {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-kicker {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      letter-spacing: 2.5px;
+      color: var(--cinnabar);
+      margin-bottom: 6px;
+    }
+    .cover-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .cover-sub {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.5px;
+    }
+    .cover-stamp {
+      flex-shrink: 0;
+      width: 34px;
+      padding: 6px 0;
+      border: 1.5px solid var(--cinnabar);
+      border-radius: 4px;
+      color: var(--cinnabar);
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.88;
+      background: var(--cinnabar-bg);
+    }
+
+    /* 统计四宫格 */
+    .stats-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-cell {
+      text-align: center;
+      padding: 6px 2px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+    }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .stat-num.jade { color: var(--jade); }
+    .stat-num.cinnabar { color: var(--cinnabar); }
+    .stat-num.gold { color: var(--gold); }
+    .stat-lbl {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* 总进度细条 */
+    .progress-bar-wrap {
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .progress-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), var(--jade));
+      transition: width 0.4s ease;
+    }
+
+    /* 快捷刷题模式网格 */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 2px 2px 0;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .section-title::before {
+      content: "";
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--cinnabar);
+    }
+    .section-note {
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .quick-card {
+      position: relative;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .quick-card:active { transform: scale(0.975); }
+    .quick-card.primary {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+    }
+    .quick-card.primary .qc-title { color: var(--accent-fg); font-size: 16.5px; }
+    .quick-card.primary .qc-desc { color: var(--accent-fg); opacity: 0.82; }
+    .qc-badge {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .qc-badge.cinnabar { background: var(--cinnabar-bg); color: var(--cinnabar); }
+    .qc-badge.gold { background: var(--gold-bg); color: var(--gold); }
+    .qc-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: var(--ink);
+    }
+    .qc-desc {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.4;
+    }
+    .qc-arrow {
+      font-family: var(--serif);
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* 题型胶囊筛选栏 */
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .type-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--serif);
+      font-size: 13px;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .type-tab span.cnt {
+      font-family: var(--sans);
+      font-size: 11px;
+      opacity: 0.7;
+      font-variant-numeric: tabular-nums;
+    }
+    .type-tab.active {
+      background: var(--bg-solid);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .type-tab.active span.cnt { color: var(--cinnabar); opacity: 1; }
+
+    /* 搜题框 */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 38px 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-size: 14px;
+      font-family: var(--sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-input::placeholder { color: var(--ink-3); }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--ink-3);
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: inline-flex; }
+    .search-results {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-results.show { display: flex; }
+    .search-item {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .search-item:active { background: var(--bg-hover); }
+    .search-item-meta {
+      font-size: 11.5px;
+      color: var(--cinnabar);
+      margin-bottom: 4px;
+      display: flex;
+      gap: 8px;
+    }
+    .search-item-stem {
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 八章目录列表 */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .chapter-card {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .chapter-card:active { transform: scale(0.985); }
+    .ch-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--cinnabar-border);
+      background: var(--cinnabar-bg);
+      color: var(--cinnabar);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ch-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .ch-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ch-name {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ch-count {
+      flex-shrink: 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+    .ch-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+    .ch-bar {
+      margin-top: 7px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .ch-bar-fill {
+      height: 100%;
+      background: var(--jade);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    /* ===== 刷题页 (Practice) ===== */
+    .practice-progress-bar {
+      height: 2.5px;
+      background: var(--bg-soft);
+      width: 100%;
+    }
+    .practice-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cinnabar), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .practice-stage {
+      flex: 1;
+      padding: 14px 15px calc(92px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      touch-action: pan-y;
+    }
+
+    /* 题卡容器 */
+    .q-card {
+      background: var(--bg-elev);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .q-card.animate-in {
+      animation: fadeSlide 0.2s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0.45; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .q-type-pill {
+      font-family: var(--serif);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--cinnabar-border);
+      background: var(--cinnabar-bg);
+      color: var(--cinnabar);
+    }
+    .q-type-pill.fill {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .q-type-pill.short {
+      border-color: rgba(165, 122, 50, 0.36);
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+    .q-ch-pill {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+    .q-orig-id {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-stem {
+      font-family: var(--serif);
+      font-size: var(--fs-stem);
+      line-height: var(--lh-stem);
+      color: var(--ink);
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .q-blank-slot {
+      display: inline-block;
+      min-width: 72px;
+      padding: 0 8px 1px;
+      margin: 0 3px;
+      border-bottom: 1.5px solid var(--cinnabar);
+      color: var(--cinnabar);
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .q-blank-slot.revealed {
+      background: var(--jade-bg);
+      border-bottom-color: var(--jade);
+      color: var(--jade);
+      border-radius: 4px 4px 0 0;
+    }
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    /* 选择题选项列表 */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-solid);
+      color: var(--ink);
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .opt-btn:active { transform: scale(0.988); }
+    .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      margin-top: 1px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .opt-text {
+      flex: 1;
+      font-size: var(--fs-opt);
+      line-height: 1.58;
+      color: var(--ink);
+      word-break: break-word;
+    }
+    .opt-mark {
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .opt-btn.selected .opt-key {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .opt-btn.correct {
+      border-color: var(--jade-border);
+      background: var(--jade-bg);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #fff;
+    }
+    .opt-btn.correct .opt-mark { color: var(--jade); }
+    .opt-btn.wrong {
+      border-color: var(--cinnabar-border);
+      background: var(--cinnabar-bg);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+      color: #fff;
+    }
+    .opt-btn.wrong .opt-mark { color: var(--cinnabar); }
+
+    /* 填空题输入区 */
+    .fill-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fill-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .fill-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-solid);
+      color: var(--ink);
+      font-size: 15px;
+      font-family: var(--sans);
+      outline: none;
+    }
+    .fill-input:focus { border-color: var(--accent); }
+    .action-btn {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .action-btn:active { transform: scale(0.97); }
+    .action-btn.ghost {
+      background: var(--bg-soft);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .action-btn.jade {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #fff;
+    }
+    .action-btn.cinnabar {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+      color: #fff;
+    }
+    .action-btn.full { width: 100%; }
+
+    /* 简答题草稿 & 要点卡片 */
+    .short-scratch {
+      width: 100%;
+      min-height: 76px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-solid);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.6;
+      font-family: var(--sans);
+      resize: vertical;
+      outline: none;
+    }
+    .short-scratch:focus { border-color: var(--accent); border-style: solid; }
+
+    .points-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+    .point-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-solid);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .point-item.checked {
+      border-color: var(--jade-border);
+      background: var(--jade-bg);
+    }
+    .point-check {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .point-item.checked .point-check {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #fff;
+    }
+    .point-text {
+      flex: 1;
+      font-size: var(--fs-body);
+      line-height: 1.68;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* 答案与解析区 */
+    .reveal-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlide 0.22s ease;
+    }
+    .verdict-banner {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .verdict-banner.correct {
+      background: var(--jade-bg);
+      border: 1px solid var(--jade-border);
+      color: var(--jade);
+    }
+    .verdict-banner.wrong {
+      background: var(--cinnabar-bg);
+      border: 1px solid var(--cinnabar-border);
+      color: var(--cinnabar);
+    }
+    .verdict-banner.neutral {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .redo-link {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+      text-decoration: underline;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
+    .ans-block {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border-left: 3px solid var(--cinnabar);
+    }
+    .ans-label {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--cinnabar);
+      margin-bottom: 5px;
+    }
+    .ans-content {
+      font-size: var(--fs-opt);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .exp-block {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border-left: 3px solid var(--accent);
+    }
+    .exp-label {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .exp-content {
+      font-size: var(--fs-body);
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    .self-eval-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      opacity: 0.72;
+      letter-spacing: 0.8px;
+      font-family: var(--serif);
+    }
+
+    /* ===== 底部固定翻题栏 ===== */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 640px;
+      z-index: 30;
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: none;
+      align-items: center;
+      gap: 9px;
+    }
+    .bottom-dock.show { display: flex; }
+    .dock-nav {
+      flex: 1;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.14s, opacity 0.2s, background 0.2s;
+    }
+    .dock-nav:active { transform: scale(0.97); }
+    .dock-nav:disabled { opacity: 0.36; cursor: default; }
+    .dock-nav.next {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .dock-tool {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .dock-tool.starred {
+      color: var(--gold);
+      border-color: rgba(165, 122, 50, 0.42);
+      background: var(--gold-bg);
+    }
+
+    /* ===== 模拟测验结果页 ===== */
+    .exam-result-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .score-seal {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2.5px solid var(--cinnabar);
+      background: var(--cinnabar-bg);
+      color: var(--cinnabar);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      box-shadow: inset 0 0 0 3px var(--bg-solid);
+    }
+    .score-seal .big {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .score-seal .unit {
+      font-size: 11.5px;
+      margin-top: 3px;
+      letter-spacing: 1px;
+    }
+    .exam-summary-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    /* ===== 底部抽屉（答题卡 & 宋韵设置面板） ===== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 16, 18, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-mask.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 78vh;
+      background: var(--bg-solid);
+      color: var(--ink);
+      border-top: 1px solid var(--border-strong);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(20px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.18);
+      animation: sheetUp 0.22s ease;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(40px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .sheet-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--ink);
+    }
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--ink-2);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* 答题卡格子 */
+    .sheet-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-3);
+      flex-wrap: wrap;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+    .sheet-grid {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      padding: 2px 2px 6px;
+    }
+    @media (min-width: 480px) {
+      .sheet-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    .grid-cell {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-cell.correct {
+      background: var(--jade-bg);
+      border-color: var(--jade-border);
+      color: var(--jade);
+      font-weight: 600;
+    }
+    .grid-cell.wrong {
+      background: var(--cinnabar-bg);
+      border-color: var(--cinnabar-border);
+      color: var(--cinnabar);
+      font-weight: 600;
+    }
+    .grid-cell.answered {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .grid-cell.current {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* 设置项 */
+    .pref-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pref-label {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      color: var(--ink-2);
+      letter-spacing: 0.8px;
+    }
+    .theme-picks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .theme-pick {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-elev);
+      color: var(--ink);
+    }
+    .theme-pick.active { border-color: var(--cinnabar); box-shadow: 0 0 0 2px var(--cinnabar-bg); }
+    .theme-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+    }
+    .theme-name { font-family: var(--serif); font-size: 14px; font-weight: 600; }
+    .theme-desc { font-size: 11px; color: var(--ink-3); }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .seg-btn {
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--ink-2);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s;
+    }
+    .switch.on { background: var(--jade); }
+    .switch.on::after { transform: translateX(18px); }
+
+    .danger-row {
+      display: flex;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    /* Toast 轻提示 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(12px);
+      z-index: 90;
+      padding: 8px 16px;
+      border-radius: 99px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      font-family: var(--serif);
+      letter-spacing: 0.6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 0.94;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- 宋韵背景氛围层（宣纸肌理 + 极淡远山与疏枝，纯内联 SVG） -->
+  <div class="sy-backdrop" aria-hidden="true">
+    <div class="sy-aura"></div>
+    <div class="sy-grain"></div>
+    <svg class="sy-branch" viewBox="0 0 220 170" fill="none">
+      <path d="M225 18 C182 32, 148 54, 108 78 C78 96, 52 108, 28 122" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.55"/>
+      <path d="M164 46 C152 68, 140 88, 122 108" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+      <path d="M126 68 C108 58, 92 54, 74 56" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+      <circle cx="96" cy="54" r="3.6" fill="currentColor" opacity="0.42"/>
+      <circle cx="80" cy="56" r="2.8" fill="currentColor" opacity="0.35"/>
+      <circle cx="136" cy="92" r="3.2" fill="currentColor" opacity="0.38"/>
+      <circle cx="118" cy="108" r="2.6" fill="currentColor" opacity="0.32"/>
+      <circle cx="52" cy="110" r="3.0" fill="currentColor" opacity="0.34"/>
+      <circle cx="34" cy="120" r="2.3" fill="currentColor" opacity="0.28"/>
+    </svg>
+    <svg class="sy-mountain" viewBox="0 0 800 180" preserveAspectRatio="none" fill="none">
+      <path d="M0 142 Q120 82 260 118 T540 102 T800 128 L800 180 L0 180 Z" fill="currentColor" opacity="0.045"/>
+      <path d="M0 158 Q180 112 360 138 T700 124 L800 145 L800 180 L0 180 Z" fill="currentColor" opacity="0.06"/>
+    </svg>
+  </div>
+
+  <div class="app">
+    <!-- ==================== 视图一：卷首目录 ==================== -->
+    <section id="view-home" class="view active">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-title">宋韵 · 传感习题册</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-sub" id="home-theme-label">宣纸素境</span>
+          <button class="seal-btn" id="btn-pref-home" title="画境与字号设置">宋</button>
+        </div>
+      </header>
+
+      <main class="home-body">
+        <!-- 书封总览 -->
+        <div class="book-cover">
+          <div class="cover-top">
+            <div>
+              <div class="cover-kicker">第四版 · 复习自测题库</div>
+              <h1 class="cover-title">传感器与检测技术基础</h1>
+              <div class="cover-sub">选择 100 · 填空 40 · 简答 15 · 共 155 题含解析</div>
+            </div>
+            <div class="cover-stamp">自测</div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-cell">
+              <div class="stat-num" id="st-done">0</div>
+              <div class="stat-lbl">已刷题</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num jade" id="st-acc">--</div>
+              <div class="stat-lbl">正确率</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num cinnabar" id="st-wrong">0</div>
+              <div class="stat-lbl">错题本</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-num gold" id="st-star">0</div>
+              <div class="stat-lbl">收藏夹</div>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-meta">
+              <span>全卷掌握进度</span>
+              <span id="st-pct">0 / 155 (0%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="st-bar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 题型切换 -->
+        <div class="type-tabs" id="type-tabs">
+          <button class="type-tab active" data-type="all"><span>全部题型</span><span class="cnt">155</span></button>
+          <button class="type-tab" data-type="mcq"><span>选择题</span><span class="cnt">100</span></button>
+          <button class="type-tab" data-type="fill"><span>填空题</span><span class="cnt">40</span></button>
+          <button class="type-tab" data-type="short"><span>简答题</span><span class="cnt">15</span></button>
+        </div>
+
+        <!-- 快捷刷题入口 -->
+        <div class="quick-grid">
+          <button class="quick-card primary" id="btn-start-seq">
+            <div>
+              <div class="qc-title" id="btn-seq-title">顺序刷题</div>
+              <div class="qc-desc" id="btn-seq-desc">从第 1 题开始，自动记忆进度</div>
+            </div>
+            <span class="qc-arrow">→</span>
+          </button>
+
+          <button class="quick-card" id="btn-start-random">
+            <div class="qc-title">随机乱序</div>
+            <div class="qc-desc">打乱题序，检验真掌握</div>
+          </button>
+
+          <button class="quick-card" id="btn-start-exam">
+            <span class="qc-badge">20题</span>
+            <div class="qc-title">模拟小测</div>
+            <div class="qc-desc">随机抽卷，交卷朱批评分</div>
+          </button>
+
+          <button class="quick-card" id="btn-start-wrong">
+            <span class="qc-badge cinnabar" id="badge-wrong">0</span>
+            <div class="qc-title">错题重刷</div>
+            <div class="qc-desc">攻克薄弱，做对即可移出</div>
+          </button>
+
+          <button class="quick-card" id="btn-start-star">
+            <span class="qc-badge gold" id="badge-star">0</span>
+            <div class="qc-title">星标收藏</div>
+            <div class="qc-desc">高频考点随时回看</div>
+          </button>
+
+          <button class="quick-card" id="btn-start-recite" style="grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between;">
+            <div>
+              <div class="qc-title">考前背题模式</div>
+              <div class="qc-desc">直接展开答案与解析，快速过一遍核心考点</div>
+            </div>
+            <span class="qc-arrow" style="color: var(--ink-3);">閱</span>
+          </button>
+        </div>
+
+        <!-- 关键词搜题 -->
+        <div class="search-box">
+          <input type="search" id="search-input" class="search-input" placeholder="搜题查考点：如 迟滞 / 压电 / 差动 / 霍尔 / 光生伏特…" />
+          <button class="search-clear" id="search-clear" title="清空">×</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+
+        <!-- 分章目录 -->
+        <div class="section-head">
+          <div class="section-title">分章演练</div>
+          <div class="section-note" id="chapter-filter-note">当前显示：全部题型</div>
+        </div>
+        <div class="chapter-list" id="chapter-list"></div>
+      </main>
+    </section>
+
+    <!-- ==================== 视图二：沉浸刷题页 ==================== -->
+    <section id="view-practice" class="view">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="btn-back-home">← 卷首</button>
+          <div>
+            <div class="topbar-title" id="prac-title">顺序刷题</div>
+            <div class="topbar-sub" id="prac-counter">1 / 155</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="btn-toggle-recite">背题</button>
+          <button class="icon-btn" id="btn-open-sheet">题卡</button>
+          <button class="seal-btn" id="btn-pref-prac" title="画境与字号设置">宋</button>
+        </div>
+      </header>
+      <div class="practice-progress-bar">
+        <div class="practice-progress-fill" id="prac-progress" style="width: 0%"></div>
+      </div>
+
+      <main class="practice-stage" id="practice-stage">
+        <!-- 题目卡片动态渲染 -->
+      </main>
+    </section>
+  </div>
+
+  <!-- 底部固定操作栏（刷题页显示） -->
+  <div class="bottom-dock" id="bottom-dock">
+    <button class="dock-nav" id="btn-prev">‹ 上一题</button>
+    <button class="dock-tool" id="btn-star" title="收藏此题">☆</button>
+    <button class="dock-nav next" id="btn-next">下一题 ›</button>
+  </div>
+
+  <!-- ==================== 抽屉：答题卡 ==================== -->
+  <div class="modal-mask" id="modal-sheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title" id="sheet-title">答题卡</div>
+        <button class="sheet-close" id="btn-close-sheet">×</button>
+      </div>
+      <div class="sheet-legend" id="sheet-legend">
+        <span><i class="legend-dot" style="background: var(--jade)"></i>已掌握</span>
+        <span><i class="legend-dot" style="background: var(--cinnabar)"></i>错题</span>
+        <span><i class="legend-dot" style="background: var(--bg-soft); border: 1px solid var(--border-strong)"></i>未做</span>
+      </div>
+      <div class="sheet-grid" id="sheet-grid"></div>
+      <div id="sheet-footer" style="display: flex; gap: 10px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 抽屉：宋韵画境与设置 ==================== -->
+  <div class="modal-mask" id="modal-pref">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">宋韵画境 · 阅卷设置</div>
+        <button class="sheet-close" id="btn-close-pref">×</button>
+      </div>
+
+      <div class="pref-group">
+        <div class="pref-label">择一画境</div>
+        <div class="theme-picks" id="theme-picks">
+          <button class="theme-pick" data-pick="xuanzhi">
+            <span class="theme-swatch" style="background: #f1ece0;"></span>
+            <span class="theme-name">宣纸</span>
+            <span class="theme-desc">素笺淡墨</span>
+          </button>
+          <button class="theme-pick" data-pick="jingui">
+            <span class="theme-swatch" style="background: linear-gradient(135deg, #f4efe3, #e6d2a4);"></span>
+            <span class="theme-name">金桂</span>
+            <span class="theme-desc">秋绢暖香</span>
+          </button>
+          <button class="theme-pick" data-pick="yemo">
+            <span class="theme-swatch" style="background: #141920;"></span>
+            <span class="theme-name">夜墨</span>
+            <span class="theme-desc">护眼夜读</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pref-group">
+        <div class="pref-label">字号大小</div>
+        <div class="seg-row" id="font-picks">
+          <button class="seg-btn" data-font="sm">雅小</button>
+          <button class="seg-btn" data-font="md">适中</button>
+          <button class="seg-btn" data-font="lg">舒大</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <span>选择题答对后自动切下一题</span>
+        <button class="switch" id="sw-autonext" role="switch" aria-checked="false"></button>
+      </div>
+
+      <div class="danger-row">
+        <button class="action-btn ghost full" id="btn-clear-wrong">清空错题本</button>
+        <button class="action-btn ghost full" id="btn-clear-all" style="color: var(--cinnabar); border-color: var(--cinnabar-border);">重置全部记录</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const QUIZ_BANK = {"title":"传感器与检测技术基础","subtitle":"第四版 · 配套习题精编","chapters":[{"id":1,"num":"壹","label":"第一章","name":"概述","short":"概述"},{"id":2,"num":"贰","label":"第二章","name":"传感器的基本特性","short":"基本特性"},{"id":3,"num":"叁","label":"第三章","name":"电阻式传感器","short":"电阻式"},{"id":4,"num":"肆","label":"第四章","name":"电感式传感器","short":"电感式"},{"id":5,"num":"伍","label":"第五章","name":"电容式传感器","short":"电容式"},{"id":6,"num":"陆","label":"第六章","name":"压电式传感器","short":"压电式"},{"id":7,"num":"柒","label":"第七章","name":"磁敏式传感器","short":"磁敏式"},{"id":8,"num":"捌","label":"第八章","name":"光电式传感器","short":"光电式"}],"stats":{"total":155,"mcq":100,"fill":40,"short":15},"questions":[{"id":"mcq-001","type":"mcq","num":1,"chapter":1,"stem":"根据国家标准GB/T 7665—2005，传感器的定义为：能感受被测量并按照一定规律转换成可用输出信号的器件或装置，通常由（　）组成。","options":[{"key":"A","text":"敏感元件和转换元件"},{"key":"B","text":"转换元件和转换电路"},{"key":"C","text":"敏感元件和转换电路"},{"key":"D","text":"敏感元件、转换元件和基本转换电路"}],"answer":"D","explanation":"按国标定义，传感器通常由敏感元件、转换元件和基本转换电路三部分组成。敏感元件直接感受被测量，输出与被测量成确定关系的其他量；转换元件将敏感元件的输出转换为电参量；基本转换电路将电参量转换成便于传输和处理的电信号。","source_slide":4},{"id":"mcq-002","type":"mcq","num":2,"chapter":1,"stem":"传感器中直接感受被测量，并输出与被测量成确定关系的其他量的元件是（　）。","options":[{"key":"A","text":"转换元件"},{"key":"B","text":"敏感元件"},{"key":"C","text":"基本转换电路"},{"key":"D","text":"信号放大器"}],"answer":"B","explanation":"敏感元件是传感器的核心，直接感受被测量，其输出多为非电量；转换元件再把该输出转换为电参量。","source_slide":5},{"id":"mcq-003","type":"mcq","num":3,"chapter":1,"stem":"位移、力、温度、加速度传感器是按（　）分类的。","options":[{"key":"A","text":"工作原理"},{"key":"B","text":"被测量（用途）"},{"key":"C","text":"输出信号形式"},{"key":"D","text":"能量转换关系"}],"answer":"B","explanation":"按被测量分类可分为位移、力、温度、加速度、湿度等传感器；按工作原理分为电阻式、电感式、电容式等；按输出信号分为模拟式和数字式；按能量关系分为能量转换型和能量控制型。","source_slide":6},{"id":"mcq-004","type":"mcq","num":4,"chapter":1,"stem":"电阻式、电感式、电容式、压电式传感器是按（　）分类的。","options":[{"key":"A","text":"被测量"},{"key":"B","text":"输出信号形式"},{"key":"C","text":"工作原理"},{"key":"D","text":"供电方式"}],"answer":"C","explanation":"电阻式、电感式、电容式、压电式等是按传感器的工作原理（能量转换与传感机理）分类的，这也是教材章节划分的主要依据。","source_slide":7},{"id":"mcq-005","type":"mcq","num":5,"chapter":1,"stem":"传感器在自动检测系统中处于（　）的地位。","options":[{"key":"A","text":"最前端的输入环节"},{"key":"B","text":"中间处理环节"},{"key":"C","text":"末端输出环节"},{"key":"D","text":"执行机构环节"}],"answer":"A","explanation":"传感器是检测系统的第一个环节，负责从被测对象获取信息，其性能直接影响整个检测系统的精度与可靠性。","source_slide":8},{"id":"mcq-006","type":"mcq","num":6,"chapter":1,"stem":"下列属于能量转换型（自源型、发电型）传感器的是（　）。","options":[{"key":"A","text":"电阻应变式"},{"key":"B","text":"电容式"},{"key":"C","text":"压电式"},{"key":"D","text":"电感式"}],"answer":"C","explanation":"能量转换型传感器工作时不需要外部供电，由被测对象提供能量，如压电式、热电式、光电池式；电阻式、电感式、电容式属于能量控制型（他源型），需要辅助电源。","source_slide":9},{"id":"mcq-007","type":"mcq","num":7,"chapter":1,"stem":"传感器的输出信号目前大多为（　）。","options":[{"key":"A","text":"电信号"},{"key":"B","text":"光信号"},{"key":"C","text":"机械信号"},{"key":"D","text":"声信号"}],"answer":"A","explanation":"传感器的输出应为便于传输、转换和处理的可用信号，目前大多为电信号（电压、电流、电荷、电阻、电容、频率等）。","source_slide":10},{"id":"mcq-008","type":"mcq","num":8,"chapter":1,"stem":"下列不属于传感器技术发展趋势的是（　）。","options":[{"key":"A","text":"微型化（MEMS）"},{"key":"B","text":"智能化"},{"key":"C","text":"网络化、无线化"},{"key":"D","text":"大体积、单一功能化"}],"answer":"D","explanation":"传感器技术正朝着微型化、集成化、智能化、网络化、无线化、数字化方向发展，大体积、单一功能化与之相悖。","source_slide":11},{"id":"mcq-009","type":"mcq","num":9,"chapter":1,"stem":"按国标命名规则，在「电阻应变式称重传感器」中，体现转换原理的部分是（　）。","options":[{"key":"A","text":"称重"},{"key":"B","text":"电阻应变"},{"key":"C","text":"传感器"},{"key":"D","text":"电阻应变式称重"}],"answer":"B","explanation":"传感器命名一般由「被测量＋转换原理＋传感器」构成：「称重」是被测量，「电阻应变式」是转换原理，「传感器」是主题词。","source_slide":12},{"id":"mcq-010","type":"mcq","num":10,"chapter":1,"stem":"关于敏感元件与转换元件的关系，下列说法正确的是（　）。","options":[{"key":"A","text":"敏感元件的输出一定是电信号"},{"key":"B","text":"有的传感器敏感元件与转换元件合二为一，如热电偶"},{"key":"C","text":"所有传感器都必须有独立的转换电路"},{"key":"D","text":"转换元件直接感受被测量"}],"answer":"B","explanation":"热电偶、光电池等传感器的敏感元件与转换元件合为一体，直接输出电信号；敏感元件输出多为非电量，A错误；并非所有传感器都有独立转换电路，C错误；直接感受被测量的是敏感元件，D错误。","source_slide":13},{"id":"mcq-011","type":"mcq","num":11,"chapter":2,"stem":"传感器的静态特性是指被测量处于（　）时，输出与输入之间的关系。","options":[{"key":"A","text":"稳定状态（不随时间变化）"},{"key":"B","text":"正弦变化状态"},{"key":"C","text":"随机变化状态"},{"key":"D","text":"快速跃变状态"}],"answer":"A","explanation":"静态特性指被测量处于稳定（不随时间变化或变化极缓慢）状态时输出与输入的关系，主要指标有线性度、灵敏度、迟滞、重复性、分辨率、稳定性、漂移等。","source_slide":15},{"id":"mcq-012","type":"mcq","num":12,"chapter":2,"stem":"传感器在稳态下，输出量增量Δy与引起该增量的输入量增量Δx之比称为（　）。","options":[{"key":"A","text":"线性度"},{"key":"B","text":"灵敏度"},{"key":"C","text":"迟滞"},{"key":"D","text":"重复性"}],"answer":"B","explanation":"灵敏度S=Δy/Δx。线性传感器的灵敏度为常数（拟合直线斜率），非线性传感器的灵敏度随输入量变化。","source_slide":16},{"id":"mcq-013","type":"mcq","num":13,"chapter":2,"stem":"传感器的线性度（非线性误差）通常定义为（　）。","options":[{"key":"A","text":"校准曲线与拟合直线间的最大偏差与满量程输出值之比"},{"key":"B","text":"输出量与输入量之比"},{"key":"C","text":"正反行程输出之差与满量程之比"},{"key":"D","text":"多次测量输出标准差与满量程之比"}],"answer":"A","explanation":"线性度γL=±ΔLmax/YFS×100%，即校准曲线与拟合直线的最大偏差与满量程输出之比，拟合直线常用最小二乘法求得。","source_slide":17},{"id":"mcq-014","type":"mcq","num":14,"chapter":2,"stem":"传感器在输入量由小增大（正行程）和由大减小（反行程）过程中，输入—输出曲线不重合的现象称为（　）。","options":[{"key":"A","text":"重复性"},{"key":"B","text":"迟滞（回差）"},{"key":"C","text":"漂移"},{"key":"D","text":"非线性"}],"answer":"B","explanation":"迟滞主要由敏感材料的物理性质引起（如弹性元件的弹性滞后、磁性材料的磁滞），迟滞误差取正反行程最大差值与满量程输出之比。","source_slide":18},{"id":"mcq-015","type":"mcq","num":15,"chapter":2,"stem":"在相同工作条件下，对同一被测量进行多次连续测量，传感器输出不一致的程度称为（　）。","options":[{"key":"A","text":"迟滞"},{"key":"B","text":"重复性"},{"key":"C","text":"灵敏度"},{"key":"D","text":"稳定性"}],"answer":"B","explanation":"重复性反映同一方向全量程多次测量时输出的一致程度，是衡量传感器随机误差大小的指标，常用正反行程多次测量的不重复偏差表示。","source_slide":19},{"id":"mcq-016","type":"mcq","num":16,"chapter":2,"stem":"传感器可能检测出的被测量的最小变化量称为（　）。","options":[{"key":"A","text":"灵敏度"},{"key":"B","text":"分辨率（分辨力）"},{"key":"C","text":"精确度"},{"key":"D","text":"量程"}],"answer":"B","explanation":"分辨率指传感器能检测到的输入量最小变化量；灵敏度反映输出对输入变化的响应程度，两者概念不同，不能混淆。","source_slide":20},{"id":"mcq-017","type":"mcq","num":17,"chapter":2,"stem":"一阶传感器的动态响应速度主要取决于（　）。","options":[{"key":"A","text":"时间常数τ，τ越小响应越快"},{"key":"B","text":"时间常数τ，τ越大响应越快"},{"key":"C","text":"固有频率"},{"key":"D","text":"阻尼比"}],"answer":"A","explanation":"一阶系统的阶跃响应由时间常数τ决定，τ越小，输出达到稳态越快，动态特性越好。","source_slide":21},{"id":"mcq-018","type":"mcq","num":18,"chapter":2,"stem":"二阶传感器要获得较为满意的动态响应，阻尼比ζ一般取（　）。","options":[{"key":"A","text":"0.1～0.2"},{"key":"B","text":"0.6～0.7（常取0.707）"},{"key":"C","text":"1.2～1.5"},{"key":"D","text":"2.0以上"}],"answer":"B","explanation":"ζ≈0.707（最佳阻尼比）时，阶跃响应超调量小、过渡过程时间短，幅频特性平坦段最宽，动态误差较小。","source_slide":22},{"id":"mcq-019","type":"mcq","num":19,"chapter":2,"stem":"为保证动态测量精度，传感器的固有频率与被测信号最高频率的关系应满足（　）。","options":[{"key":"A","text":"固有频率远高于被测信号最高频率"},{"key":"B","text":"固有频率远低于被测信号最高频率"},{"key":"C","text":"两者相等"},{"key":"D","text":"无任何要求"}],"answer":"A","explanation":"固有频率越高，工作频带越宽。一般要求传感器固有频率为被测信号最高频率的5～10倍以上，以减小动态误差、避免共振。","source_slide":23},{"id":"mcq-020","type":"mcq","num":20,"chapter":2,"stem":"在输入量为零时，传感器输出随时间缓慢变化的现象称为（　）。","options":[{"key":"A","text":"零点漂移（零漂）"},{"key":"B","text":"迟滞"},{"key":"C","text":"重复性误差"},{"key":"D","text":"过载"}],"answer":"A","explanation":"零漂指零输入下输出随时间的缓慢变化；由环境温度变化引起的漂移称温漂，两者都属于漂移现象，反映传感器的稳定性。","source_slide":24},{"id":"mcq-021","type":"mcq","num":21,"chapter":3,"stem":"金属丝受力拉伸产生应变时，其电阻变化的根本原因是（　）。","options":[{"key":"A","text":"电阻率发生变化"},{"key":"B","text":"几何尺寸（长度、截面积）发生变化"},{"key":"C","text":"温度发生变化"},{"key":"D","text":"材料发生相变"}],"answer":"B","explanation":"由R=ρL/A可知，金属丝拉伸时L增大、A减小，几何尺寸变化是金属应变片电阻变化的主要原因（几何效应为主）；电阻率变化（压阻效应）则是半导体应变片的主要原因。","source_slide":26},{"id":"mcq-022","type":"mcq","num":22,"chapter":3,"stem":"电阻应变片灵敏系数K的物理意义是（　）。","options":[{"key":"A","text":"单位应变引起的电阻相对变化"},{"key":"B","text":"单位电阻变化引起的应变"},{"key":"C","text":"输出电压与输入电压之比"},{"key":"D","text":"电阻值与应变之比"}],"answer":"A","explanation":"K=(ΔR/R)/ε，即单位应变引起的电阻相对变化率。金属应变片K≈2左右，主要由几何效应(1+2μ)决定。","source_slide":27},{"id":"mcq-023","type":"mcq","num":23,"chapter":3,"stem":"金属电阻丝受拉伸时，其电阻值将（　）。","options":[{"key":"A","text":"增大"},{"key":"B","text":"减小"},{"key":"C","text":"不变"},{"key":"D","text":"先减小后增大"}],"answer":"A","explanation":"拉伸时长度L增大、截面积A减小，由R=ρL/A可知电阻增大；受压缩时相反。","source_slide":28},{"id":"mcq-024","type":"mcq","num":24,"chapter":3,"stem":"半导体应变片的工作原理基于（　），其灵敏系数比金属应变片约大（　）。","options":[{"key":"A","text":"应变效应；10倍"},{"key":"B","text":"压阻效应；50～100倍"},{"key":"C","text":"压电效应；2倍"},{"key":"D","text":"霍尔效应；1000倍"}],"answer":"B","explanation":"半导体应变片基于压阻效应（电阻率随应力显著变化），灵敏系数可达100～200，比金属应变片（约2）大50～100倍，但温度稳定性较差、非线性较大。","source_slide":29},{"id":"mcq-025","type":"mcq","num":25,"chapter":3,"stem":"设单臂电桥的输出灵敏度为S，则半桥（双臂差动）和全桥（四臂差动）的输出灵敏度分别为（　）。","options":[{"key":"A","text":"2S、4S"},{"key":"B","text":"S、2S"},{"key":"C","text":"2S、3S"},{"key":"D","text":"4S、8S"}],"answer":"A","explanation":"差动工作时半桥输出为单臂的2倍，全桥输出为单臂的4倍，即单臂:半桥:全桥=1:2:4。","source_slide":30},{"id":"mcq-026","type":"mcq","num":26,"chapter":3,"stem":"采用全桥差动接法（相邻臂应变极性相反、相对臂极性相同）的主要优点是（　）。","options":[{"key":"A","text":"灵敏度最高，且能消除非线性误差并具有温度自补偿作用"},{"key":"B","text":"节省应变片数量"},{"key":"C","text":"供电电压可以任意加大"},{"key":"D","text":"不需要测量电路"}],"answer":"A","explanation":"全桥差动使输出灵敏度提高4倍，各桥臂的非线性项相互抵消使输出线性化，温度等共模干扰在桥路中自动抵消。","source_slide":31},{"id":"mcq-027","type":"mcq","num":27,"chapter":3,"stem":"应变测量中为补偿温度影响，常在工作应变片旁接入一个（　）。","options":[{"key":"A","text":"参数与工作片相同、不感受应变的补偿片，接在相邻桥臂"},{"key":"B","text":"参数与工作片相同、感受应变的应变片，接在相对桥臂"},{"key":"C","text":"大阻值电阻，接在对角线上"},{"key":"D","text":"电容，接在任意桥臂"}],"answer":"A","explanation":"桥路补偿法：补偿片与工作片参数相同、处于同一温度场但不感受应变，两者接在电桥相邻臂上，温度引起的电阻变化相互抵消。","source_slide":32},{"id":"mcq-028","type":"mcq","num":28,"chapter":3,"stem":"金属应变片的灵敏系数K主要由（　）决定。","options":[{"key":"A","text":"应变片基底材料"},{"key":"B","text":"金属丝材料的泊松比与电阻率相对变化"},{"key":"C","text":"粘结剂种类"},{"key":"D","text":"引线长度"}],"answer":"B","explanation":"K=(ΔR/R)/ε=(1+2μ)+Δρ/(ρε)，前项为几何效应（与泊松比μ有关），后项为电阻率效应，均由金属材料特性决定。","source_slide":33},{"id":"mcq-029","type":"mcq","num":29,"chapter":3,"stem":"电阻应变片的测量电路通常采用（　）。","options":[{"key":"A","text":"惠斯通电桥"},{"key":"B","text":"谐振电路"},{"key":"C","text":"积分电路"},{"key":"D","text":"整流滤波电路"}],"answer":"A","explanation":"电桥电路能把微小的电阻相对变化转换为电压输出，配合差动接法可提高灵敏度、抑制共模干扰，是应变测量的标准电路。","source_slide":34},{"id":"mcq-030","type":"mcq","num":30,"chapter":3,"stem":"与直流电桥相比，交流电桥的主要优点是（　）。","options":[{"key":"A","text":"结构更简单"},{"key":"B","text":"便于载波调制放大，可避免直流放大器的零点漂移，抗干扰能力强"},{"key":"C","text":"灵敏度必然更低"},{"key":"D","text":"不需要电源"}],"answer":"B","explanation":"交流电桥用载波供电，输出为调幅波，经交流放大后检波，避免了直流放大的零漂问题并抑制工频干扰；但需解决分布电容、电感引起的平衡问题。","source_slide":35},{"id":"mcq-031","type":"mcq","num":31,"chapter":3,"stem":"电阻应变片主要由敏感栅、基底、盖层、粘结剂和引线组成，其中将构件表面应变传递给敏感栅并起绝缘作用的是（　）。","options":[{"key":"A","text":"敏感栅"},{"key":"B","text":"基底"},{"key":"C","text":"盖层"},{"key":"D","text":"引线"}],"answer":"B","explanation":"基底固定敏感栅并将其与弹性构件绝缘，同时把构件表面应变传递给敏感栅；粘结剂把应变片粘贴到构件上；敏感栅是实现应变—电阻转换的核心。","source_slide":36},{"id":"mcq-032","type":"mcq","num":32,"chapter":3,"stem":"应变片敏感栅常用的材料是（　）。","options":[{"key":"A","text":"康铜、镍铬合金等电阻合金"},{"key":"B","text":"纯铜"},{"key":"C","text":"橡胶"},{"key":"D","text":"陶瓷绝缘材料"}],"answer":"A","explanation":"敏感栅材料要求灵敏系数大而稳定、电阻率高、电阻温度系数小、耐氧化、焊接性好，常用康铜（铜镍合金）、镍铬合金、铁铬铝合金、铂钨合金等。","source_slide":37},{"id":"mcq-033","type":"mcq","num":33,"chapter":3,"stem":"金属应变片灵敏系数K≈2，其数值主要由（　）决定。","options":[{"key":"A","text":"几何效应(1+2μ)项"},{"key":"B","text":"电阻率相对变化项"},{"key":"C","text":"基底厚度"},{"key":"D","text":"粘结剂弹性"}],"answer":"A","explanation":"K=(1+2μ)+Δρ/(ρε)。金属材料的电阻率相对变化项很小，K主要由几何效应(1+2μ)决定（μ≈0.3时1+2μ≈1.6，加上较小的电阻率项后K≈2）。","source_slide":38},{"id":"mcq-034","type":"mcq","num":34,"chapter":3,"stem":"应变片敏感栅圆弧（转弯）段感受垂直于应变片轴线方向的应变，使灵敏系数减小，这种现象称为（　）。","options":[{"key":"A","text":"横向效应"},{"key":"B","text":"纵向效应"},{"key":"C","text":"趋肤效应"},{"key":"D","text":"边缘效应"}],"answer":"A","explanation":"敏感栅由轴向直线段和横向圆弧段组成，圆弧段感受横向应变，其电阻变化与轴向段相反，部分抵消轴向输出，使应变片灵敏系数低于单丝灵敏系数，称为横向效应；栅越短、圆弧段占比越大，横向效应越显著。","source_slide":39},{"id":"mcq-035","type":"mcq","num":35,"chapter":3,"stem":"与丝式应变片相比，箔式应变片的主要优点是（　）。","options":[{"key":"A","text":"散热条件好、允许较大工作电流、蠕变和机械滞后小、尺寸精确、便于批量生产"},{"key":"B","text":"灵敏系数大得多"},{"key":"C","text":"不需要粘贴"},{"key":"D","text":"只能测量静态应变"}],"answer":"A","explanation":"箔式应变片用光刻腐蚀工艺制成，栅箔薄而宽、散热好、允许通过较大电流（输出可加大）、疲劳寿命长、蠕变与滞后小、横向效应也较小，是目前应用最广的应变片形式。","source_slide":40},{"id":"mcq-036","type":"mcq","num":36,"chapter":3,"stem":"应变片的应变极限是指（　）。","options":[{"key":"A","text":"指示应变与真实应变的相对误差达到规定值（如10%）时的真实应变值"},{"key":"B","text":"应变片断裂时的应变值"},{"key":"C","text":"灵敏系数达到最大时的应变"},{"key":"D","text":"温度极限对应的应变"}],"answer":"A","explanation":"应变极限衡量应变片测量大应变的能力：在一定温度下，指示应变与真实应变的相对误差超过规定值（通常10%）时对应的真实应变值，主要受粘结剂和基底传递应变的能力限制。","source_slide":41},{"id":"mcq-037","type":"mcq","num":37,"chapter":3,"stem":"动态应变测量中，应变片栅长L的选择原则是（　）。","options":[{"key":"A","text":"栅长应远小于应变波波长（一般取L≤λ/10～λ/20）"},{"key":"B","text":"栅长越大测量越准确"},{"key":"C","text":"栅长与应变波波长无关"},{"key":"D","text":"栅长必须等于应变波波长"}],"answer":"A","explanation":"应变片输出是栅长范围内的平均应变。动态应变以波的形式沿构件传播，栅长过长时平均应变与瞬时真实应变偏差增大，一般要求栅长为应变波波长的1/10～1/20。","source_slide":42},{"id":"mcq-038","type":"mcq","num":38,"chapter":3,"stem":"应变片最常用的标准阻值是（　）。","options":[{"key":"A","text":"120Ω和350Ω"},{"key":"B","text":"1Ω"},{"key":"C","text":"10kΩ"},{"key":"D","text":"1MΩ"}],"answer":"A","explanation":"应变片常用阻值有60、120、200、350、500、1000Ω等系列，其中120Ω和350Ω最为常用，便于与电桥和二次仪表匹配。","source_slide":43},{"id":"mcq-039","type":"mcq","num":39,"chapter":3,"stem":"直流惠斯通电桥的平衡条件是（　）。","options":[{"key":"A","text":"相对两桥臂电阻乘积相等（R1R3=R2R4）"},{"key":"B","text":"相邻两桥臂电阻相等"},{"key":"C","text":"四个桥臂电阻全部相等"},{"key":"D","text":"对角线电阻之和相等"}],"answer":"A","explanation":"电桥平衡时对角输出为零，平衡条件为相对桥臂电阻乘积相等R1R3=R2R4；交流电桥除幅值条件外还需满足电抗（虚部）平衡条件。","source_slide":44},{"id":"mcq-040","type":"mcq","num":40,"chapter":3,"stem":"单臂电桥（仅一臂接应变片）在ΔR<","options":[{"key":"A","text":"Uo≈U·ΔR/(4R)"},{"key":"B","text":"Uo≈U·ΔR/R"},{"key":"C","text":"Uo≈U·ΔR/(2R)"},{"key":"D","text":"Uo≈4U·ΔR/R"}],"answer":"A","explanation":"单臂电桥Uo=U·ΔR/(4R+2ΔR)，当ΔR<","source_slide":45},{"id":"mcq-041","type":"mcq","num":41,"chapter":3,"stem":"单臂电桥的非线性误差近似与（　）成正比。","options":[{"key":"A","text":"电阻相对变化ΔR/R"},{"key":"B","text":"供电电压U"},{"key":"C","text":"桥臂电阻R"},{"key":"D","text":"环境温度"}],"answer":"A","explanation":"单臂电桥非线性误差γ≈ΔR/(2R)，与电阻相对变化量成正比；采用半桥、全桥差动接法后非线性项相互抵消，误差基本消除。","source_slide":46},{"id":"mcq-042","type":"mcq","num":42,"chapter":3,"stem":"下列不能提高应变电桥输出灵敏度的措施是（　）。","options":[{"key":"A","text":"减小供电电压"},{"key":"B","text":"采用全桥差动接法"},{"key":"C","text":"选用灵敏系数更大的应变片"},{"key":"D","text":"在允许功耗内适当提高供电电压"}],"answer":"A","explanation":"电桥输出与供电电压、差动桥臂数和灵敏系数成正比；减小供电电压只会降低灵敏度，且供电电压受应变片允许功耗（自热）限制不能任意提高。","source_slide":47},{"id":"mcq-043","type":"mcq","num":43,"chapter":3,"stem":"应变测量电桥采用恒流源供电（代替恒压源）的主要优点是（　）。","options":[{"key":"A","text":"桥臂电阻随温度变化对输出的影响小，温度稳定性好"},{"key":"B","text":"输出灵敏度更高"},{"key":"C","text":"可以不用应变片"},{"key":"D","text":"电路更简单"}],"answer":"A","explanation":"恒流源供电时，桥臂电阻随温度的变化对输出电压的影响被显著抑制，温度稳定性好；其输出灵敏度略低于恒压源供电。","source_slide":48},{"id":"mcq-044","type":"mcq","num":44,"chapter":3,"stem":"柱（筒）式应变力传感器中，应变片的典型粘贴与接桥方式是（　）。","options":[{"key":"A","text":"沿轴向和周向分别贴片，接入电桥相邻臂组成差动电桥"},{"key":"B","text":"只贴一片应变片"},{"key":"C","text":"全部贴在传感器外壳上"},{"key":"D","text":"任意方向粘贴并接成串联电路"}],"answer":"A","explanation":"圆柱受轴向力时，轴向应变εx与周向应变εy=-μεx极性相反，将轴向片与周向片接入相邻桥臂构成差动，灵敏度提高（1+μ）倍并实现温度补偿。","source_slide":49},{"id":"mcq-045","type":"mcq","num":45,"chapter":3,"stem":"应变式加速度传感器的组成与原理是（　）。","options":[{"key":"A","text":"质量块—弹性悬臂梁—应变片：惯性力使梁变形，应变与加速度成正比"},{"key":"B","text":"直接粘贴在被测物体上测量位移"},{"key":"C","text":"利用压电元件产生电荷"},{"key":"D","text":"利用霍尔元件测量磁场"}],"answer":"A","explanation":"应变式加速度传感器由质量块、悬臂梁和应变片组成。加速度a产生惯性力F=ma使梁弯曲，梁根部应变与加速度成正比，应变片输出电信号，属惯性式传感器，适合测量较低频振动。","source_slide":50},{"id":"mcq-046","type":"mcq","num":46,"chapter":3,"stem":"应变片温度误差的来源是（　）。","options":[{"key":"A","text":"敏感栅电阻温度效应，以及敏感栅与试件线膨胀系数不同引起的附加变形"},{"key":"B","text":"供电电压波动"},{"key":"C","text":"应变片栅长过长"},{"key":"D","text":"电桥不平衡"}],"answer":"A","explanation":"温度引起电阻变化的原因：①敏感栅材料电阻率随温度变化（电阻温度系数）；②敏感栅与试件线膨胀系数不同，温度变化时产生附加应变。两者叠加形成虚假输出，须补偿。","source_slide":51},{"id":"mcq-047","type":"mcq","num":47,"chapter":3,"stem":"温度自补偿应变片的补偿原理是（　）。","options":[{"key":"A","text":"选择敏感栅材料（或组合丝材），使电阻温度效应与线膨胀失配效应相互抵消"},{"key":"B","text":"增大灵敏系数"},{"key":"C","text":"采用双金属片开关"},{"key":"D","text":"对应变片加热恒温"}],"answer":"A","explanation":"温度自补偿应变片通过选择合适的敏感栅材料及合金成分，使电阻温度系数引起的电阻变化与线膨胀失配引起的附加应变效应大小相等、符号相反，实现自身温度补偿。","source_slide":52},{"id":"mcq-048","type":"mcq","num":48,"chapter":3,"stem":"扩散硅压阻式压力传感器的核心结构是（　）。","options":[{"key":"A","text":"在硅杯膜片上用扩散工艺制作四个压敏电阻并接成惠斯通电桥"},{"key":"B","text":"金属应变片粘贴在钢质膜片上"},{"key":"C","text":"可变极距电容极板"},{"key":"D","text":"压电石英晶片"}],"answer":"A","explanation":"扩散硅压阻式传感器在硅杯膜片上沿应力敏感方向扩散（注入）四个等值电阻，膜片受压时四臂电阻差动变化（两增两减），接成全桥输出；一体化结构无粘贴层，滞后与蠕变小。","source_slide":53},{"id":"mcq-049","type":"mcq","num":49,"chapter":3,"stem":"与粘贴式应变传感器相比，扩散硅压阻式传感器的突出优点是（　）。","options":[{"key":"A","text":"灵敏度高（灵敏系数大50～100倍）、体积小、无粘贴层引起的蠕变与滞后"},{"key":"B","text":"温度稳定性更好"},{"key":"C","text":"成本更低"},{"key":"D","text":"不需要激励电源"}],"answer":"A","explanation":"半导体压阻效应灵敏系数大，扩散硅传感器灵敏度高、尺寸小、频响高、无粘贴层；但温度稳定性较差，需温度补偿，成本也较高，其余选项均错误。","source_slide":54},{"id":"mcq-050","type":"mcq","num":50,"chapter":3,"stem":"应变式传感器中弹性元件的作用是（　）。","options":[{"key":"A","text":"把被测量（力、压力、扭矩等）转换为与被测量成比例的应变"},{"key":"B","text":"把应变直接转换为电压"},{"key":"C","text":"放大电桥输出信号"},{"key":"D","text":"补偿应变片的温度误差"}],"answer":"A","explanation":"弹性元件（柱、筒、梁、环、膜片等）直接承受被测量并产生与被测量成确定比例关系的应变，是应变式传感器把非电量转换为应变的第一个环节；应变—电阻转换由应变片完成。","source_slide":55},{"id":"mcq-051","type":"mcq","num":51,"chapter":4,"stem":"变间隙式自感传感器的电感L与气隙δ的关系是（　）。","options":[{"key":"A","text":"L与δ成正比"},{"key":"B","text":"L与δ成反比"},{"key":"C","text":"L与δ²成正比"},{"key":"D","text":"L与δ无关"}],"answer":"B","explanation":"L=N²μ₀S/(2δ)，电感与气隙厚度成反比，输入—输出关系为双曲线，非线性严重，只适于微小位移测量。","source_slide":57},{"id":"mcq-052","type":"mcq","num":52,"chapter":4,"stem":"变间隙式自感传感器的灵敏度（ΔL/Δδ）与气隙δ的关系是（　）。","options":[{"key":"A","text":"与δ成正比"},{"key":"B","text":"与δ成反比"},{"key":"C","text":"与δ²成反比"},{"key":"D","text":"与δ无关"}],"answer":"C","explanation":"K=ΔL/Δδ=N²μ₀S/(2δ²)，灵敏度与气隙厚度的平方成反比：δ越小灵敏度越高，但非线性越严重，故初始气隙不宜过小。","source_slide":58},{"id":"mcq-053","type":"mcq","num":53,"chapter":4,"stem":"改善变间隙式自感传感器非线性的有效措施是（　）。","options":[{"key":"A","text":"增大初始气隙"},{"key":"B","text":"采用差动结构"},{"key":"C","text":"减小铁芯截面积"},{"key":"D","text":"增大线圈电流"}],"answer":"B","explanation":"差动结构中两线圈电感一增一减，总输出为两者之差，灵敏度提高一倍，非线性误差中的偶次项相互抵消，线性显著改善。","source_slide":59},{"id":"mcq-054","type":"mcq","num":54,"chapter":4,"stem":"差动式自感传感器与单极式相比，下列说法错误的是（　）。","options":[{"key":"A","text":"灵敏度提高一倍"},{"key":"B","text":"非线性误差减小"},{"key":"C","text":"对温度、电源波动等共模干扰的抵抗能力增强"},{"key":"D","text":"灵敏度降低一半"}],"answer":"D","explanation":"差动结构灵敏度提高一倍而非降低，同时非线性误差显著减小、共模干扰相互抵消，故D说法错误。","source_slide":60},{"id":"mcq-055","type":"mcq","num":55,"chapter":4,"stem":"螺管式自感传感器的主要特点是（　）。","options":[{"key":"A","text":"灵敏度较低，但量程大、结构简单、制造装配方便"},{"key":"B","text":"灵敏度最高、量程最小"},{"key":"C","text":"只能测量微米级位移"},{"key":"D","text":"必须使用铁磁性衔铁且不能接成差动形式"}],"answer":"A","explanation":"螺管式（螺管插铁型）灵敏度比变隙式低，但示值范围大、自由行程可任意安排、结构简单、便于制造，应用广泛。","source_slide":61},{"id":"mcq-056","type":"mcq","num":56,"chapter":4,"stem":"差动变压器式传感器的工作原理基于（　）。","options":[{"key":"A","text":"自感原理"},{"key":"B","text":"互感原理（变压器原理）"},{"key":"C","text":"电涡流原理"},{"key":"D","text":"压电原理"}],"answer":"B","explanation":"差动变压器由初级线圈、两个反向串联的次级线圈和活动衔铁组成，衔铁移动改变初次级间的互感，使两个次级电压一增一减，总输出为两者之差。","source_slide":62},{"id":"mcq-057","type":"mcq","num":57,"chapter":4,"stem":"差动变压器的零位电压是指（　）。","options":[{"key":"A","text":"激励电源电压"},{"key":"B","text":"衔铁处于中间（零位）位置时，理想输出应为零而实际存在的残余电压"},{"key":"C","text":"负载上的电压降"},{"key":"D","text":"次级线圈的最大输出电压"}],"answer":"B","explanation":"由于两个次级线圈参数与几何尺寸不完全对称、初级线圈铜损电阻、导磁材料不均匀、分布电容及激励电压含高次谐波等原因，衔铁居中时输出不为零。零位电压含基波正交分量和以三次谐波为主的高次谐波，需用相敏检波与补偿电路消除。","source_slide":63},{"id":"mcq-058","type":"mcq","num":58,"chapter":4,"stem":"电涡流式传感器的工作原理是（　）。","options":[{"key":"A","text":"金属导体置于交变磁场中产生感应涡流，涡流磁场使线圈等效阻抗发生变化"},{"key":"B","text":"半导体霍尔效应"},{"key":"C","text":"光电导效应"},{"key":"D","text":"压阻效应"}],"answer":"A","explanation":"高频激励电流使线圈产生交变磁场，靠近的金属导体内感应出电涡流，涡流的反磁场改变线圈的等效阻抗（电感、Q值、等效电阻），据此可实现位移、振动等测量。","source_slide":64},{"id":"mcq-059","type":"mcq","num":59,"chapter":4,"stem":"电涡流的渗透深度与激励频率的关系是（　）。","options":[{"key":"A","text":"频率越高，渗透（趋肤）深度越浅"},{"key":"B","text":"频率越高，渗透深度越深"},{"key":"C","text":"与频率无关"},{"key":"D","text":"频率越低，渗透深度越浅"}],"answer":"A","explanation":"由趋肤效应，涡流渗透深度h∝1/√f。高频（反射式）适合测量位移、振动等表面量；低频（透射式）可测量金属厚度。","source_slide":65},{"id":"mcq-060","type":"mcq","num":60,"chapter":4,"stem":"下列材料中，不能直接用电涡流式传感器测量的是（　）。","options":[{"key":"A","text":"钢"},{"key":"B","text":"铝"},{"key":"C","text":"铜"},{"key":"D","text":"塑料"}],"answer":"D","explanation":"电涡流传感器的被测对象必须是金属导体（导电材料），塑料等绝缘材料不产生涡流，不能直接测量。","source_slide":66},{"id":"mcq-061","type":"mcq","num":61,"chapter":5,"stem":"平板电容器的电容量表达式为（　）。","options":[{"key":"A","text":"C=εA/d"},{"key":"B","text":"C=εd/A"},{"key":"C","text":"C=Ad/ε"},{"key":"D","text":"C=ε/(Ad)"}],"answer":"A","explanation":"C=εA/d，其中ε为极板间介质的介电常数，A为极板覆盖面积，d为极距。改变任一参数即构成一类电容传感器：变极距型、变面积型、变介质型。","source_slide":68},{"id":"mcq-062","type":"mcq","num":62,"chapter":5,"stem":"变极距型电容传感器的灵敏度（|dC/dd|）与极距d的关系是（　）。","options":[{"key":"A","text":"与d成正比"},{"key":"B","text":"与d成反比"},{"key":"C","text":"与d²成反比"},{"key":"D","text":"与d无关"}],"answer":"C","explanation":"|dC/dd|=εA/d²，灵敏度与极距平方成反比。d越小灵敏度越高，但由ΔC/C≈(Δd/d)·1/(1-Δd/d)可知非线性越严重，故极距不能太小，常配差动结构改善线性。","source_slide":69},{"id":"mcq-063","type":"mcq","num":63,"chapter":5,"stem":"变极距型电容传感器的输入—输出关系是（　）。","options":[{"key":"A","text":"线性关系"},{"key":"B","text":"非线性（双曲线）关系"},{"key":"C","text":"平方关系"},{"key":"D","text":"指数关系"}],"answer":"B","explanation":"C=εA/d，C与d成反比（双曲线关系），是非线性的；只有当Δd/d很小时才近似线性，因此变极距型只适于微小位移测量。","source_slide":70},{"id":"mcq-064","type":"mcq","num":64,"chapter":5,"stem":"变面积型电容传感器的输出电容与位移的关系是（　）。","options":[{"key":"A","text":"线性关系"},{"key":"B","text":"双曲线关系"},{"key":"C","text":"平方关系"},{"key":"D","text":"对数关系"}],"answer":"A","explanation":"线位移变面积型C=εbx/d，电容与位移成线性关系，量程可较大，但灵敏度较低且为常数。","source_slide":71},{"id":"mcq-065","type":"mcq","num":65,"chapter":5,"stem":"差动式变极距型电容传感器与单个（单极式）相比，其（　）。","options":[{"key":"A","text":"灵敏度提高一倍，非线性误差大大减小"},{"key":"B","text":"灵敏度降低一半"},{"key":"C","text":"灵敏度不变"},{"key":"D","text":"灵敏度提高四倍"}],"answer":"A","explanation":"差动结构输出为两电容变化之差，灵敏度提高一倍；高次非线性项相互抵消，线性度显著改善，还能补偿温度等共模干扰。","source_slide":72},{"id":"mcq-066","type":"mcq","num":66,"chapter":5,"stem":"电容传感器采用运算放大器式测量电路时，其突出优点是（　）。","options":[{"key":"A","text":"输出电压与极距（位移）成线性关系，克服了变极距型的非线性"},{"key":"B","text":"输出电压与电容成正比"},{"key":"C","text":"不需要交流电源"},{"key":"D","text":"能消除所有干扰"}],"answer":"A","explanation":"固定电容C接输入回路、传感器电容Cx接反馈回路时，Uo=-Ui·C/Cx=-Ui·C·d/(εA)，输出与极距d成线性关系，从原理上解决了变极距型的非线性问题。","source_slide":73},{"id":"mcq-067","type":"mcq","num":67,"chapter":5,"stem":"电容式传感器的主要缺点是（　）。","options":[{"key":"A","text":"寄生电容影响大、输出阻抗高、易受干扰"},{"key":"B","text":"灵敏度必然很低"},{"key":"C","text":"结构复杂、成本极高"},{"key":"D","text":"不能实现非接触测量"}],"answer":"A","explanation":"电容传感器本身电容量小（几pF至几百pF），输出阻抗高，引线电缆等寄生电容影响大，需采取屏蔽、驱动电缆等措施；它结构简单、灵敏度高、可实现非接触测量，其余选项均不成立。","source_slide":74},{"id":"mcq-068","type":"mcq","num":68,"chapter":5,"stem":"下列不属于电容式传感器优点的是（　）。","options":[{"key":"A","text":"结构简单、温度稳定性好"},{"key":"B","text":"动态响应好、功耗小"},{"key":"C","text":"可非接触测量、适应性强"},{"key":"D","text":"输出阻抗低、抗寄生电容干扰"}],"answer":"D","explanation":"电容传感器输出阻抗高、易受寄生电容干扰，这是其缺点而非优点；A、B、C均为其典型优点。","source_slide":75},{"id":"mcq-069","type":"mcq","num":69,"chapter":5,"stem":"变介质型电容传感器常用于测量（　）。","options":[{"key":"A","text":"液位、料位及介质厚度、湿度"},{"key":"B","text":"磁感应强度"},{"key":"C","text":"光照度"},{"key":"D","text":"声压级"}],"answer":"A","explanation":"变介质型通过极板间介质种类或位置变化（介电常数变化）使电容变化，典型应用为液位计、料位计、湿度计和介质厚度测量。","source_slide":76},{"id":"mcq-070","type":"mcq","num":70,"chapter":5,"stem":"减小电容传感器边缘效应影响的常用措施是（　）。","options":[{"key":"A","text":"增大极距"},{"key":"B","text":"设置保护环（等位环）"},{"key":"C","text":"减小极板面积"},{"key":"D","text":"增大介电常数"}],"answer":"B","explanation":"边缘效应使极板边缘电场发生畸变，带来非线性误差。在极板周围设置与极板同电位的保护环（等位环），可使极板间电场近似均匀，有效减小边缘效应。","source_slide":77},{"id":"mcq-071","type":"mcq","num":71,"chapter":6,"stem":"某些电介质沿一定方向受外力作用而变形时，内部产生极化，在其表面出现电荷，外力撤除后电荷消失，这种现象称为（　）。","options":[{"key":"A","text":"正压电效应"},{"key":"B","text":"逆压电效应"},{"key":"C","text":"电涡流效应"},{"key":"D","text":"光电效应"}],"answer":"A","explanation":"正压电效应（顺压电效应）：机械变形产生表面电荷，用于制作力、振动、加速度传感器；逆压电效应：施加电场产生机械变形，用于制作超声波发射器、执行器。","source_slide":79},{"id":"mcq-072","type":"mcq","num":72,"chapter":6,"stem":"在电介质极化方向施加电场，电介质产生机械变形，去掉电场后变形消失，这种现象称为（　）。","options":[{"key":"A","text":"正压电效应"},{"key":"B","text":"逆压电效应"},{"key":"C","text":"压阻效应"},{"key":"D","text":"磁致伸缩效应"}],"answer":"B","explanation":"逆压电效应是电场引起机械形变，是正压电效应的逆过程，典型应用是超声换能器的发射端。","source_slide":80},{"id":"mcq-073","type":"mcq","num":73,"chapter":6,"stem":"石英晶体中，沿（　）轴施加机械应力时，在垂直于该轴的表面上产生电荷最显著，该轴称为电轴。","options":[{"key":"A","text":"x"},{"key":"B","text":"y"},{"key":"C","text":"z"},{"key":"D","text":"任意"}],"answer":"A","explanation":"石英晶体各向异性：x轴为电轴（纵向压电效应）；y轴为机械轴（横向压电效应，电荷仍出现在垂直x轴的表面上）；z轴为光轴（中性轴），沿z轴受力不产生压电效应。","source_slide":81},{"id":"mcq-074","type":"mcq","num":74,"chapter":6,"stem":"压电陶瓷（如PZT锆钛酸铅）在烧结后必须进行（　）才能具有压电性。","options":[{"key":"A","text":"淬火处理"},{"key":"B","text":"极化处理（在一定温度下施加强直流电场）"},{"key":"C","text":"退火处理"},{"key":"D","text":"表面镀银"}],"answer":"B","explanation":"压电陶瓷烧结后内部电畴取向杂乱，宏观不显压电性；须在一定温度下施加强直流电场使电畴取向一致（极化处理），冷却撤场后才具有压电性。","source_slide":82},{"id":"mcq-075","type":"mcq","num":75,"chapter":6,"stem":"压电元件的等效电路可视为（　）。","options":[{"key":"A","text":"电荷源与电容并联（也可等效为电压源与电容串联）"},{"key":"B","text":"电阻与电感串联"},{"key":"C","text":"理想电压源"},{"key":"D","text":"理想电流源"}],"answer":"A","explanation":"压电元件受力产生电荷q，相当于电荷源q与自身电容Ca并联；由U=q/Ca也可等效为电压源与电容串联。因电荷会泄漏，要求测量电路输入阻抗足够高。","source_slide":83},{"id":"mcq-076","type":"mcq","num":76,"chapter":6,"stem":"压电式传感器配用电荷放大器时，输出电压与（　）成正比，且基本不受电缆电容影响。","options":[{"key":"A","text":"压电元件产生的电荷量"},{"key":"B","text":"电缆长度"},{"key":"C","text":"电源电压"},{"key":"D","text":"环境温度"}],"answer":"A","explanation":"电荷放大器输出Uo=-q/Cf（Cf为反馈电容），与电荷成正比，与电缆电容无关，更换电缆或长距离传输不影响灵敏度，这是其相对电压放大器的突出优点。","source_slide":84},{"id":"mcq-077","type":"mcq","num":77,"chapter":6,"stem":"压电式传感器配用电压放大器时，其输出电压受（　）影响显著。","options":[{"key":"A","text":"电缆电容（电缆长度）"},{"key":"B","text":"环境光照"},{"key":"C","text":"被测频率（无任何关系）"},{"key":"D","text":"以上都不是"}],"answer":"A","explanation":"电压放大器的输出与压电元件等效电容（含电缆电容Cc）有关，电缆长度变化会改变总电容、使灵敏度变化，且低频响应受限，故使用中电缆须固定，或改用电荷放大器。","source_slide":85},{"id":"mcq-078","type":"mcq","num":78,"chapter":6,"stem":"压电式传感器不适合测量（　）。","options":[{"key":"A","text":"动态力"},{"key":"B","text":"振动加速度"},{"key":"C","text":"恒定的静态力"},{"key":"D","text":"冲击"}],"answer":"C","explanation":"静态力产生的电荷会经测量回路电阻缓慢泄漏，输出趋于零，故压电式传感器只适合测量动态量（力、振动、加速度、冲击），不能测静态量。","source_slide":86},{"id":"mcq-079","type":"mcq","num":79,"chapter":6,"stem":"压电式传感器属于（　）。","options":[{"key":"A","text":"能量转换型（发电型、自源型）传感器"},{"key":"B","text":"能量控制型（他源型）传感器"},{"key":"C","text":"数字式传感器"},{"key":"D","text":"需外部供电的参量式传感器"}],"answer":"A","explanation":"压电式传感器直接把机械能转换为电能输出，不需要外部供电，属于能量转换型（发电型）传感器；电阻式、电感式、电容式属于能量控制型（参量式）。","source_slide":87},{"id":"mcq-080","type":"mcq","num":80,"chapter":6,"stem":"与压电陶瓷相比，石英晶体的突出优点是（　）。","options":[{"key":"A","text":"压电系数最大"},{"key":"B","text":"稳定性好、线性度好、重复性好、机械强度高、允许工作温度高"},{"key":"C","text":"价格最便宜"},{"key":"D","text":"灵敏度最高"}],"answer":"B","explanation":"石英压电系数小、灵敏度较低，但性能极其稳定、线性度和重复性好、机械强度高、居里点高（573℃），常用于精密标准传感器；压电陶瓷压电系数大、灵敏度高、易成型，但稳定性稍差。","source_slide":88},{"id":"mcq-081","type":"mcq","num":81,"chapter":7,"stem":"霍尔效应是指（　）。","options":[{"key":"A","text":"置于磁场中的载流导体（半导体薄片），当电流通过时，在垂直于电流和磁场的方向上产生电动势的现象"},{"key":"B","text":"金属两端存在温差时产生电动势的现象"},{"key":"C","text":"光照射物体表面释放电子的现象"},{"key":"D","text":"材料电阻随应力变化的现象"}],"answer":"A","explanation":"霍尔效应：UH=KH·I·B，霍尔电势方向由载流子受力（左手定则）决定；B为热电效应（塞贝克效应），C为外光电效应，D为压阻效应。","source_slide":90},{"id":"mcq-082","type":"mcq","num":82,"chapter":7,"stem":"霍尔电势UH与（　）成正比。","options":[{"key":"A","text":"控制电流I与磁感应强度B的乘积"},{"key":"B","text":"控制电流I的平方"},{"key":"C","text":"磁感应强度B的平方"},{"key":"D","text":"环境温度"}],"answer":"A","explanation":"UH=KH·I·B（KH为灵敏度系数），霍尔电势与控制电流和磁感应强度的乘积成正比，据此可测量电流、磁场，也可构成乘法器。","source_slide":91},{"id":"mcq-083","type":"mcq","num":83,"chapter":7,"stem":"霍尔元件通常采用（　）材料制造。","options":[{"key":"A","text":"金属导体"},{"key":"B","text":"半导体（如N型锗、硅、砷化铟、锑化铟、砷化镓）"},{"key":"C","text":"绝缘体"},{"key":"D","text":"铁磁材料"}],"answer":"B","explanation":"霍尔电势UH=RH·I·B/d，霍尔系数RH=1/(nq)与载流子浓度成反比。半导体载流子浓度远低于金属，霍尔系数大、输出电势高，故霍尔元件用半导体材料制作。","source_slide":92},{"id":"mcq-084","type":"mcq","num":84,"chapter":7,"stem":"霍尔元件的灵敏度系数KH与（　）。","options":[{"key":"A","text":"载流子浓度成反比，与元件厚度成反比"},{"key":"B","text":"载流子浓度成正比，与元件厚度成正比"},{"key":"C","text":"载流子浓度成正比，与元件厚度成反比"},{"key":"D","text":"材料与尺寸无关"}],"answer":"A","explanation":"KH=RH/d=1/(nqd)，与载流子浓度n成反比（故选用高迁移率、低载流子浓度的N型半导体），与厚度d成反比（元件越薄灵敏度越高）。","source_slide":93},{"id":"mcq-085","type":"mcq","num":85,"chapter":7,"stem":"霍尔元件的不等位电势属于（　）。","options":[{"key":"A","text":"零位误差，可通过桥路补偿（补偿电阻、电位器）消除"},{"key":"B","text":"动态误差"},{"key":"C","text":"无法补偿的温度误差"},{"key":"D","text":"随机误差"}],"answer":"A","explanation":"由于两个霍尔电极安装位置不对称（不在同一等位面上）或材料电阻率不均匀，无磁场、有控制电流时输出不为零，该电势称不等位电势，属零位误差，可用桥路补偿电路消除。","source_slide":94},{"id":"mcq-086","type":"mcq","num":86,"chapter":7,"stem":"霍尔元件常用的温度补偿方法是（　）。","options":[{"key":"A","text":"恒流源供电，并在输入（或输出）回路并联适当温度系数的补偿电阻"},{"key":"B","text":"增大控制电流"},{"key":"C","text":"提高磁场强度"},{"key":"D","text":"降低激励频率"}],"answer":"A","explanation":"霍尔元件的输入电阻、输出电阻和霍尔电势均随温度变化。恒流源供电可消除输入电阻变化的影响，再并联合适温度系数的补偿电阻，可显著减小输出随温度的变化。","source_slide":95},{"id":"mcq-087","type":"mcq","num":87,"chapter":7,"stem":"霍尔式转速传感器测量转速时，输出脉冲信号的频率与被测转速（　）。","options":[{"key":"A","text":"成正比"},{"key":"B","text":"成反比"},{"key":"C","text":"成平方关系"},{"key":"D","text":"无关"}],"answer":"A","explanation":"被测轴每转经过Z个磁钢（或齿），每转产生Z个脉冲，脉冲频率f=Z·n/60，与转速n成正比，测频即可得转速。","source_slide":96},{"id":"mcq-088","type":"mcq","num":88,"chapter":7,"stem":"磁阻效应是指（　）。","options":[{"key":"A","text":"材料的电阻随外加磁场变化而变化的现象"},{"key":"B","text":"材料的电阻随温度变化的现象"},{"key":"C","text":"材料的电阻随光照变化的现象"},{"key":"D","text":"材料的电阻随应力变化的现象"}],"answer":"A","explanation":"磁阻效应中电阻随磁场增强而增大，常用InSb等高迁移率半导体材料制作磁敏电阻，可用于磁场、位移、角度测量；B为热电阻效应，C为光电导效应，D为压阻效应。","source_slide":97},{"id":"mcq-089","type":"mcq","num":89,"chapter":7,"stem":"磁敏二极管的主要特点是（　）。","options":[{"key":"A","text":"灵敏度比霍尔元件高（约高一个数量级以上），体积小，但线性度较差、温漂较大"},{"key":"B","text":"灵敏度比霍尔元件低"},{"key":"C","text":"只能测量交变磁场"},{"key":"D","text":"不需要外接电源"}],"answer":"A","explanation":"磁敏二极管利用载流子在磁场中偏转引起高复合区复合率变化而工作，灵敏度比霍尔元件高得多，但线性度较差、温漂较大，常需温度补偿。","source_slide":98},{"id":"mcq-090","type":"mcq","num":90,"chapter":7,"stem":"下列不属于磁敏式传感器典型应用的是（　）。","options":[{"key":"A","text":"磁场测量"},{"key":"B","text":"转速、位移测量"},{"key":"C","text":"无触点开关（接近开关）"},{"key":"D","text":"光照度测量"}],"answer":"D","explanation":"磁敏式传感器基于磁电转换原理，用于磁场、电流、转速、位移测量及无触点开关等；光照度测量属于光电式传感器的应用范畴。","source_slide":99},{"id":"mcq-091","type":"mcq","num":91,"chapter":8,"stem":"物体受到光照后，物体内的电子获得能量逸出物体表面向外发射的现象称为（　）。","options":[{"key":"A","text":"外光电效应"},{"key":"B","text":"内光电效应"},{"key":"C","text":"光生伏特效应"},{"key":"D","text":"光电导效应"}],"answer":"A","explanation":"外光电效应：光电子逸出物体表面，基于此的有光电管、光电倍增管；内光电效应分为光电导效应（光敏电阻）和光生伏特效应（光电池、光敏二极管、光敏三极管）。","source_slide":101},{"id":"mcq-092","type":"mcq","num":92,"chapter":8,"stem":"光敏电阻的工作原理基于（　）。","options":[{"key":"A","text":"光电导效应（内光电效应）"},{"key":"B","text":"外光电效应"},{"key":"C","text":"压电效应"},{"key":"D","text":"霍尔效应"}],"answer":"A","explanation":"光照使半导体内部产生电子—空穴对，载流子浓度增大、电导率增大、阻值减小，即光电导效应，属内光电效应。","source_slide":102},{"id":"mcq-093","type":"mcq","num":93,"chapter":8,"stem":"光敏电阻的暗电阻与亮电阻的关系是（　）。","options":[{"key":"A","text":"暗电阻远大于亮电阻"},{"key":"B","text":"暗电阻远小于亮电阻"},{"key":"C","text":"两者基本相等"},{"key":"D","text":"两者均无穷大"}],"answer":"A","explanation":"暗电阻（无光照，一般1～100MΩ）远大于亮电阻（有光照，一般几千欧），两者相差越大，灵敏度越高、性能越好。","source_slide":103},{"id":"mcq-094","type":"mcq","num":94,"chapter":8,"stem":"硅光电池的（　）与光照度呈较好的线性关系，故照度测量时常利用该特性。","options":[{"key":"A","text":"短路电流"},{"key":"B","text":"开路电压"},{"key":"C","text":"内阻"},{"key":"D","text":"结电容"}],"answer":"A","explanation":"光电池开路电压与照度呈非线性（对数）关系且照度较小时即趋饱和；短路电流与照度线性关系好，故照度测量宜取短路电流（配低阻负载或电流放大电路）。","source_slide":104},{"id":"mcq-095","type":"mcq","num":95,"chapter":8,"stem":"光敏二极管正常工作时须加（　）。","options":[{"key":"A","text":"反向偏置电压"},{"key":"B","text":"正向偏置电压"},{"key":"C","text":"交流激励电压"},{"key":"D","text":"不需要外加电压"}],"answer":"A","explanation":"光敏二极管工作在反向偏置状态：无光照时仅有很小的暗电流（反向饱和电流），受光照后反向电流（光电流）随照度增大而增大。","source_slide":105},{"id":"mcq-096","type":"mcq","num":96,"chapter":8,"stem":"与光敏二极管相比，光敏三极管的主要优点是（　）。","options":[{"key":"A","text":"具有电流放大作用，灵敏度更高"},{"key":"B","text":"响应速度更快"},{"key":"C","text":"光电特性线性度更好"},{"key":"D","text":"温度稳定性更好"}],"answer":"A","explanation":"光敏三极管相当于光敏二极管与三极管的组合，光电流被放大β倍，灵敏度高得多；但响应速度较慢、线性度较差。","source_slide":106},{"id":"mcq-097","type":"mcq","num":97,"chapter":8,"stem":"光电倍增管中倍增极（打拿极）的作用是（　）。","options":[{"key":"A","text":"产生二次电子发射，使光电流逐级放大"},{"key":"B","text":"发射光电子"},{"key":"C","text":"收集电子形成输出电流"},{"key":"D","text":"聚焦光束"}],"answer":"A","explanation":"光电阴极受光照发射光电子，光电子在电场加速下轰击倍增极产生二次电子发射，经多级倍增（放大倍数可达10⁵～10⁸），最后由阳极收集输出。","source_slide":107},{"id":"mcq-098","type":"mcq","num":98,"chapter":8,"stem":"光纤传感器中，光纤既作为传光媒介又作为敏感元件的属于（　）。","options":[{"key":"A","text":"功能型（传感型）"},{"key":"B","text":"非功能型（传光型）"},{"key":"C","text":"分立光学型"},{"key":"D","text":"反射式"}],"answer":"A","explanation":"功能型（传感型）光纤传感器中，被测量改变光纤内传输光的特性（相位、波长、强度等），光纤本身是敏感元件；非功能型（传光型）中光纤仅起传光作用，敏感元件为其他器件。","source_slide":108},{"id":"mcq-099","type":"mcq","num":99,"chapter":8,"stem":"光栅传感器中，莫尔条纹间距B与栅距W、两光栅刻线夹角θ的关系为（　）。","options":[{"key":"A","text":"B=W/θ"},{"key":"B","text":"B=W·θ"},{"key":"C","text":"B=W"},{"key":"D","text":"B=θ/W"}],"answer":"A","explanation":"B=W/θ（θ为弧度）。θ很小时B远大于W，莫尔条纹对栅距起放大作用（放大倍数1/θ），使光栅的微小位移变成易于观测的条纹移动，这是光栅传感器高分辨率的根本原因。","source_slide":109},{"id":"mcq-100","type":"mcq","num":100,"chapter":8,"stem":"光电式转速传感器每转产生Z个脉冲，被测轴转速为n（r/min），则输出脉冲频率f为（　）。","options":[{"key":"A","text":"f=Z·n/60"},{"key":"B","text":"f=n/(60Z)"},{"key":"C","text":"f=60n/Z"},{"key":"D","text":"f=Z/n"}],"answer":"A","explanation":"每转Z个脉冲、每分钟n转，则每分钟脉冲数为Z·n，每秒脉冲数即频率f=Z·n/60（Hz），测得f即可求出转速n=60f/Z。","source_slide":110},{"id":"fill-01","type":"fill","num":1,"chapter":1,"stem":"传感器是能感受被测量，并按照一定规律转换成________输出信号的器件或装置。","answer":"可用（通常为电信号）","explanation":"按国家标准 GB/T 7665 的定义，传感器是“能感受被测量并按照一定规律转换成可用输出信号的器件或装置”。“可用”强调输出信号应便于传输、处理和显示，通常为电信号。","source_slide":4},{"id":"fill-02","type":"fill","num":2,"chapter":1,"stem":"传感器一般由敏感元件、转换元件和________三部分组成，此外还常配有辅助电源。","answer":"转换电路","explanation":"敏感元件直接感受被测量并输出与之成确定关系的其他量；转换元件将敏感元件的输出转换为电参量（电阻、电容、电感等）；转换电路将电参量转换成便于传输、处理和显示的电压、电流或频率信号。","source_slide":4},{"id":"fill-03","type":"fill","num":3,"chapter":1,"stem":"敏感元件是传感器中直接感受（或响应）被测量的部分，其作用是将被测非电量转换为________。","answer":"与被测量成确定关系的其他量（易于转换为电信号的中间量）","explanation":"例如弹性敏感元件将力或压力转换为位移或应变，再由转换元件（如应变片）将应变转换为电阻变化。并非所有传感器都严格包含三部分，如压电式传感器的压电元件兼有敏感与转换功能。","source_slide":4},{"id":"fill-04","type":"fill","num":4,"chapter":1,"stem":"按能量关系分类，传感器可分为能量转换型（发电型、有源型）和________型（无源型）两大类。","answer":"能量控制","explanation":"能量转换型传感器直接将被测对象的能量转换为输出电能量，如压电式、热电式传感器及光电池；能量控制型传感器的输出能量由外部辅助电源提供，被测量仅对输出起控制作用，如电阻式、电感式、电容式传感器。","source_slide":5},{"id":"fill-05","type":"fill","num":5,"chapter":1,"stem":"传感器技术的发展趋势包括新材料、新工艺、新原理的应用，以及传感器的微型化（MEMS）、集成化、智能化、网络化和________。","answer":"数字化（无线化）","explanation":"现代传感器正朝着微型化、集成化、智能化、网络化、数字化方向发展；智能传感器将传感单元与微处理器相结合，具备自校准、自补偿、自诊断和数字通信能力。","source_slide":5},{"id":"fill-06","type":"fill","num":6,"chapter":2,"stem":"传感器的静态特性是指当被测量处于稳定状态（不随时间变化或变化极其缓慢）时，输出量与________之间的关系。","answer":"输入量","explanation":"静态特性通过静态标定获得，是传感器精度评定和选型的基本依据；当输入量随时间明显变化时，则需用动态特性描述。","source_slide":6},{"id":"fill-07","type":"fill","num":7,"chapter":2,"stem":"线性度（非线性误差）是指传感器实际特性曲线与拟合直线之间的最大偏差 ΔLmax 与________之比的百分数。","answer":"满量程输出值 YFS，即 γL = ±ΔLmax/YFS × 100%","explanation":"拟合直线常用端基直线或最小二乘法直线；同一组数据采用不同拟合方法所得线性度数值不同，其中最小二乘法拟合所得线性度最好。","source_slide":6},{"id":"fill-08","type":"fill","num":8,"chapter":2,"stem":"灵敏度是指传感器在稳态下输出量的变化 Δy 与引起该变化的输入量变化________之比。","answer":"Δx，即 S = Δy/Δx","explanation":"灵敏度等于静态特性曲线的斜率。线性传感器的灵敏度为常数；非线性传感器的灵敏度随输入量变化，通常用拟合直线的斜率表示。灵敏度过高会使量程变窄、稳定性变差。","source_slide":6},{"id":"fill-09","type":"fill","num":9,"chapter":2,"stem":"迟滞表明传感器在正（输入量增大）行程与反（输入量减小）行程期间输出-输入特性曲线________的程度，主要由敏感材料的弹性滞后与机械缺陷引起。","answer":"不重合","explanation":"迟滞误差 γH = ±ΔHmax/YFS × 100%。产生原因包括敏感材料的物理性质（弹性滞后、内摩擦）以及机械部分的磨损、松动、间隙等。","source_slide":7},{"id":"fill-10","type":"fill","num":10,"chapter":2,"stem":"传感器的动态特性常用________响应和频率响应两种方法来描述。","answer":"阶跃","explanation":"时域分析采用阶跃响应，指标有上升时间、响应时间、超调量等；频域分析采用频率响应，指标有幅频特性、相频特性、频带宽度等。","source_slide":7},{"id":"fill-11","type":"fill","num":11,"chapter":2,"stem":"一阶传感器系统的动态特性参数是________，其值越小，系统对快速变化输入的响应越好。","answer":"时间常数 τ","explanation":"一阶系统传递函数为 H(s) = 1/(τs + 1)，时间常数 τ 反映传感器惯性大小。带保护套管的热电偶可近似为一阶系统。","source_slide":8},{"id":"fill-12","type":"fill","num":12,"chapter":2,"stem":"二阶传感器系统的动态特性参数是固有频率 ωn 和________，工程上通常取其值为 0.6～0.7，以获得较宽的工作频带和较好的相位特性。","answer":"阻尼比 ζ","explanation":"二阶系统传递函数为 H(s) = ωn²/(s² + 2ζωns + ωn²)。阻尼比过小易产生振荡、超调量大；过大则响应迟缓、频带变窄；ζ ≈ 0.707 时综合动态性能最佳。质量-弹簧-阻尼系统（如压电式加速度计）是典型的二阶系统。","source_slide":8},{"id":"fill-13","type":"fill","num":13,"chapter":3,"stem":"电阻应变片的工作原理是基于金属导体的________效应，即导体在外力作用下发生机械变形时，其电阻值随之发生相应变化。","answer":"应变（电阻应变）","explanation":"金属丝电阻 R = ρl/A。受拉时长度 l 增大、截面积 A 减小，电阻增大；受压时相反。应变效应是电阻应变式传感器的物理基础。","source_slide":9},{"id":"fill-14","type":"fill","num":14,"chapter":3,"stem":"金属电阻应变片的灵敏度系数主要由电阻丝________的变化引起，其值一般在 2 左右。","answer":"几何尺寸","explanation":"灵敏度系数 K = (ΔR/R)/(Δl/l) = 1 + 2μ + (Δρ/ρ)/ε。金属材料的电阻率变化项很小，几何效应（1 + 2μ）占主导，故 K ≈ 1.8～2.1，且在弹性范围内近似为常数。","source_slide":9},{"id":"fill-15","type":"fill","num":15,"chapter":3,"stem":"半导体应变片的工作原理是基于半导体材料的________效应，其灵敏度系数比金属应变片大数十倍，但温度稳定性较差、非线性较大。","answer":"压阻","explanation":"压阻效应指材料受力时电阻率发生显著变化。半导体材料的压阻系数远大于金属的几何效应，K 可达 100～200；但其阻值受温度影响大、分散性大，使用时须进行温度补偿。","source_slide":9},{"id":"fill-16","type":"fill","num":16,"chapter":3,"stem":"直流应变电桥中，若仅一个桥臂接应变片，其输出电压 Uo = ________（U 为供桥电压，ε = ΔR/R 为应变片相对电阻变化）。","answer":"Uε/4（即 UΔR/(4R)）","explanation":"单臂电桥输出经小信号线性化后为 Uo ≈ (U/4)·(ΔR/R)。半桥输出为 (U/2)ε，全桥为 Uε，灵敏度依次提高 2 倍、4 倍。","source_slide":10},{"id":"fill-17","type":"fill","num":17,"chapter":3,"stem":"电桥相邻两臂接入应变方向相反（一拉一压）的应变片、相对两臂接入应变方向相同的应变片，这种接法称为________，其输出电压是单臂接法的 4 倍。","answer":"全桥（差动全桥）","explanation":"利用电桥“相邻臂相减、相对臂相加”的加减特性，全桥输出 Uo = Uε。差动接法在提高灵敏度的同时，还能实现温度补偿并减小非线性误差。","source_slide":10},{"id":"fill-18","type":"fill","num":18,"chapter":3,"stem":"应变片的温度误差补偿方法分为桥路补偿法和________法两大类。","answer":"应变片自补偿","explanation":"桥路补偿法将补偿栅（与工作栅同材料、同温度场、不受应变）接入相邻桥臂，使温度引起的阻值变化相互抵消；自补偿法通过选用电阻温度系数合适的应变丝或双丝组合，使温度引起的阻值变化自行抵消。","source_slide":10},{"id":"fill-19","type":"fill","num":19,"chapter":4,"stem":"自感式电感传感器按磁路几何参数的变化形式分为变间隙式、变面积式和________式三种。","answer":"螺管","explanation":"变间隙式灵敏度高、非线性严重、量程小；变面积式线性好、灵敏度较低；螺管式量程大、结构简单、制造方便，但灵敏度较低，常做成差动式使用。","source_slide":11},{"id":"fill-20","type":"fill","num":20,"chapter":4,"stem":"变间隙式电感传感器的线圈自感 L = N²μ0A/(2δ)，其灵敏度与气隙 δ 的________成反比，故间隙越小灵敏度越高，但非线性越严重。","answer":"平方（二次方）","explanation":"灵敏度 S = |dL/dδ| = N²μ0A/(2δ²) ∝ 1/δ²。为改善非线性并提高灵敏度，实际应用中常采用差动结构。","source_slide":11},{"id":"fill-21","type":"fill","num":21,"chapter":4,"stem":"差动变压器式传感器（LVDT）的两个二次绕组采用________串联方式，衔铁处于中间位置时输出电压为零，衔铁偏离时输出电压的大小和相位分别反映位移的大小和方向。","answer":"反向（差动）","explanation":"两个二次绕组反向串联，使感应电势相减。理想情况下衔铁居中时输出为零；位移方向改变时输出电压反相，经相敏检波后可同时判别位移的大小和方向。","source_slide":11},{"id":"fill-22","type":"fill","num":22,"chapter":4,"stem":"电涡流式传感器的工作原理是基于金属导体在交变磁场中产生________效应，使传感线圈的等效阻抗发生变化。","answer":"电涡流","explanation":"线圈通以高频激励电流时产生交变磁场，靠近线圈的金属导体内感应出电涡流；涡流的反磁场使线圈等效阻抗 Z = f(ρ, μ, r, x, f) 发生变化，其中 x 为线圈与导体表面的距离，据此可实现非接触位移测量。","source_slide":12},{"id":"fill-23","type":"fill","num":23,"chapter":4,"stem":"电涡流的轴向穿透深度 h ≈ √(ρ/(πμf))，与激励频率 f 的平方根成________比；频率越高穿透越浅，故高频反射式电涡流传感器适合测量位移、振动等参数。","answer":"反","explanation":"高频反射式（激励频率为兆赫兹级）涡流集中于导体表层，用于位移、振动、厚度测量和金属探伤；低频透射式涡流穿透较深，用于测量金属板材厚度。","source_slide":12},{"id":"fill-24","type":"fill","num":24,"chapter":5,"stem":"电容式传感器按工作原理分为变极距型、________型和变介质型三种。","answer":"变面积","explanation":"由 C = εA/d 可知，介电常数 ε、极板覆盖面积 A、极距 d 三个参数中任何一个发生变化都会引起电容量变化，据此形成三种基本类型。","source_slide":13},{"id":"fill-25","type":"fill","num":25,"chapter":5,"stem":"平板电容器的电容量 C = ________（ε 为极板间介质的介电常数，A 为极板相互覆盖面积，d 为极距）。","answer":"εA/d","explanation":"C = εrε0A/d，其中 ε0 = 8.85×10⁻¹² F/m 为真空介电常数。","source_slide":13},{"id":"fill-26","type":"fill","num":26,"chapter":5,"stem":"变极距型电容传感器的灵敏度 S = ________，与极距的平方成反比，输出呈非线性。","answer":"εA/d²","explanation":"S = |dC/dd| = εA/d²。极距越小灵敏度越高，但非线性越严重，故变极距型传感器常做成差动式，并主要用于微小位移测量。","source_slide":13},{"id":"fill-27","type":"fill","num":27,"chapter":5,"stem":"差动式变极距型电容传感器与单极式相比，灵敏度提高________倍，且非线性误差大大减小。","answer":"一（2）","explanation":"差动输出 ΔC/C ≈ 2Δd/d，灵敏度提高一倍；两电容变化的偶次非线性项相互抵消，仅剩三次及以上奇次项，线性度显著改善。","source_slide":14},{"id":"fill-28","type":"fill","num":28,"chapter":5,"stem":"电容式传感器的常用测量电路有电桥电路、调频电路、________电路和脉冲宽度调制电路等。","answer":"运算放大器（或二极管双T形）","explanation":"运算放大器电路输出 Uo = -(Ci/Cx)·Ui，从原理上消除了变极距型的非线性；调频电路将电容变化转换为频率变化；二极管双T形电路结构简单、便于远传；脉宽调制电路输出的脉冲宽度与被测量成比例。","source_slide":14},{"id":"fill-29","type":"fill","num":29,"chapter":6,"stem":"某些电介质沿一定方向受外力作用而变形时，内部产生极化现象，在其某两个相对表面上出现符号相反的电荷，外力去掉后恢复到不带电状态，这种现象称为________效应。","answer":"压电（正压电）","explanation":"压电效应是可逆的机电能量转换现象。反之，在电介质极化方向施加电场时材料产生机械变形，称为逆压电效应（电致伸缩效应），可用于制作超声换能器、执行器。","source_slide":15},{"id":"fill-30","type":"fill","num":30,"chapter":6,"stem":"压电式传感器是典型的________（发电型）传感器，工作时不需要外部供电，直接将机械能转换为电能。","answer":"有源（自发电型）","explanation":"压电式传感器属能量转换型传感器，压电元件既是敏感元件又是转换元件，具有体积小、质量轻、频响宽等优点，适合测量动态力、振动和加速度。","source_slide":15},{"id":"fill-31","type":"fill","num":31,"chapter":6,"stem":"常用压电材料有石英晶体、________（如锆钛酸铅 PZT）和压电半导体等。","answer":"压电陶瓷","explanation":"石英晶体性能稳定、线性好、机械强度高，但压电系数小、价格高；压电陶瓷（如 PZT）压电系数大、灵敏度高、制造工艺成熟、易于成型，是目前应用最广泛的压电材料。","source_slide":15},{"id":"fill-32","type":"fill","num":32,"chapter":6,"stem":"石英晶体沿________轴（电轴）方向受力时，在垂直于该轴的表面上产生电荷，称为纵向压电效应，其电荷量与受力大小成正比而与几何尺寸无关。","answer":"x（电）","explanation":"石英晶体中 z 轴为光轴，x 轴为电轴，y 轴为机械轴。沿 x 轴受力时 Qx = d11·Fx；沿 y 轴受力（横向效应）时电荷仍出现在垂直 x 轴的表面，但电荷量与几何尺寸有关。","source_slide":16},{"id":"fill-33","type":"fill","num":33,"chapter":6,"stem":"压电式传感器配接电荷放大器时，输出电压 Uo 与传感器产生的________成正比，而与电缆电容无关，适合远距离测量。","answer":"电荷量 q","explanation":"电荷放大器输出 Uo = -q/Cf，仅取决于反馈电容 Cf；而电压放大器的输出与包含电缆电容在内的总电容有关，电缆长度变化会使灵敏度发生变化，须重新标定。","source_slide":16},{"id":"fill-34","type":"fill","num":34,"chapter":7,"stem":"置于磁场中的载流导体（半导体薄片），当电流方向与磁场方向垂直时，在垂直于电流和磁场的方向上产生电动势，这一现象称为________效应。","answer":"霍尔","explanation":"霍尔效应是磁敏式传感器的物理基础。霍尔元件由霍尔薄片、电极和封装组成，可测量磁场、电流、位移、转速等，也可用作电子开关（霍尔开关）。","source_slide":17},{"id":"fill-35","type":"fill","num":35,"chapter":7,"stem":"霍尔电势 UH = ________（I 为控制电流，B 为磁感应强度，KH 为霍尔元件灵敏度系数）。","answer":"KHIB","explanation":"UH = (RH/d)·IB = KHIB，其中 KH = 1/(ned)。霍尔电势与控制电流和磁感应强度的乘积成正比。","source_slide":17},{"id":"fill-36","type":"fill","num":36,"chapter":7,"stem":"霍尔元件的零位误差主要包括________电势和寄生直流电势等。","answer":"不等位","explanation":"不等位电势是由于两个霍尔电极装配不对称或材料电阻率不均匀，使两电极不处于同一等位面上所致；寄生直流电势主要由控制电流为交流时电极接触势垒的整流效应引起。","source_slide":18},{"id":"fill-37","type":"fill","num":37,"chapter":7,"stem":"磁阻效应是指某些材料的电阻值随________的变化而变化的现象，利用该效应可制成磁敏电阻。","answer":"外加磁场（磁感应强度 B）","explanation":"磁场使载流子受洛伦兹力作用而偏转，运动路径变长，等效电阻增大。常见磁敏元件还有磁敏二极管、磁敏三极管等。","source_slide":18},{"id":"fill-38","type":"fill","num":38,"chapter":8,"stem":"光电效应分为外光电效应和________效应两大类。","answer":"内光电","explanation":"外光电效应指光照使电子逸出物体表面；内光电效应指光照改变物体的导电率或在物体内部产生电动势，是绝大多数半导体光电器件的工作基础。","source_slide":19},{"id":"fill-39","type":"fill","num":39,"chapter":8,"stem":"基于外光电效应的光电器件主要有光电管和________。","answer":"光电倍增管","explanation":"光电倍增管利用二次电子发射效应对光电流进行多级倍增，灵敏度极高，适用于微弱光信号检测，如光子计数、光谱测量。","source_slide":19},{"id":"fill-40","type":"fill","num":40,"chapter":8,"stem":"内光电效应分为光电导效应和________效应：前者对应光敏电阻，后者对应光电池、光敏二极管和光敏三极管。","answer":"光生伏特","explanation":"光电导效应：光照使半导体内部激发出载流子，电阻率下降；光生伏特效应：光照在 PN 结附近产生电子-空穴对，在内电场作用下形成光生电动势。","source_slide":19},{"id":"short-01","type":"short","num":1,"chapter":1,"stem":"什么是传感器？传感器由哪几部分组成？各部分的作用是什么？","points":["传感器是能感受被测量并按照一定规律转换成可用输出信号的器件或装置，通常由敏感元件和转换元件组成。","敏感元件：直接感受被测量，输出与被测量成确定关系的其他量（一般为非电量），如弹性膜片将压力转换为位移。","转换元件：将敏感元件的输出转换为电参量（电阻、电容、电感、电荷等）。","转换电路：将电参量转换为便于传输、处理和显示的电信号（电压、电流、频率等）。","辅助电源：为转换电路和部分转换元件提供工作能量。"],"answer":"传感器是能感受被测量并按照一定规律转换成可用输出信号的器件或装置，通常由敏感元件和转换元件组成。\n敏感元件：直接感受被测量，输出与被测量成确定关系的其他量（一般为非电量），如弹性膜片将压力转换为位移。\n转换元件：将敏感元件的输出转换为电参量（电阻、电容、电感、电荷等）。\n转换电路：将电参量转换为便于传输、处理和显示的电信号（电压、电流、频率等）。\n辅助电源：为转换电路和部分转换元件提供工作能量。","explanation":"并非所有传感器都包含上述全部部分：结构简单的传感器可能只有敏感元件和转换电路；压电式传感器的压电元件兼有敏感元件与转换元件的功能。","source_slide":21},{"id":"short-02","type":"short","num":2,"chapter":2,"stem":"什么是传感器的静态特性？其主要性能指标有哪些？","points":["静态特性：被测量处于稳定状态（不随时间变化或变化极缓）时，输出量与输入量之间的关系。","迟滞：正、反行程输出-输入曲线不重合的程度。","线性度（非线性误差）：实际特性曲线与拟合直线的最大偏差与满量程输出之比。","重复性：输入按同一方向全量程多次变化时，输出曲线的一致程度。","灵敏度：输出变化量与输入变化量之比，即特性曲线的斜率。","分辨率与阈值：能检测到的输入量最小变化量及可检测到的最小输入量。","漂移与稳定性：零点漂移、温度漂移，以及长期工作后输出保持不变的能力。"],"answer":"静态特性：被测量处于稳定状态（不随时间变化或变化极缓）时，输出量与输入量之间的关系。\n迟滞：正、反行程输出-输入曲线不重合的程度。\n线性度（非线性误差）：实际特性曲线与拟合直线的最大偏差与满量程输出之比。\n重复性：输入按同一方向全量程多次变化时，输出曲线的一致程度。\n灵敏度：输出变化量与输入变化量之比，即特性曲线的斜率。\n分辨率与阈值：能检测到的输入量最小变化量及可检测到的最小输入量。\n漂移与稳定性：零点漂移、温度漂移，以及长期工作后输出保持不变的能力。","explanation":"静态特性通过静态标定获得，是传感器选型、精度评定和测量系统误差分析的基本依据。","source_slide":22},{"id":"short-03","type":"short","num":3,"chapter":2,"stem":"什么是传感器的动态特性？一阶、二阶传感器分别用什么参数描述其动态特性？","points":["动态特性：输入量随时间变化时，传感器输出量与输入量之间的关系；理想传感器的输出应能无失真地复现输入。","一阶系统：用时间常数 τ 描述，τ 越小响应越快、动态误差越小，如不带套管的热电偶。","二阶系统：用固有频率 ωn 和阻尼比 ζ 描述；ζ 取 0.6～0.7 时，可获得较宽的平直幅频特性和近似线性的相频特性，如压电式加速度计。"],"answer":"动态特性：输入量随时间变化时，传感器输出量与输入量之间的关系；理想传感器的输出应能无失真地复现输入。\n一阶系统：用时间常数 τ 描述，τ 越小响应越快、动态误差越小，如不带套管的热电偶。\n二阶系统：用固有频率 ωn 和阻尼比 ζ 描述；ζ 取 0.6～0.7 时，可获得较宽的平直幅频特性和近似线性的相频特性，如压电式加速度计。","explanation":"动态特性可用时域阶跃响应和频域频率响应两种方法分析；当被测量变化较快时，必须考虑传感器的动态误差，否则会产生严重的测量失真。","source_slide":23},{"id":"short-04","type":"short","num":4,"chapter":3,"stem":"什么是金属的电阻应变效应？金属应变片与半导体应变片的工作原理有何区别？","points":["应变效应：金属导体在外力作用下发生机械变形（伸长或缩短）时，其电阻值随之发生相应变化的现象。","金属应变片：电阻变化主要由几何尺寸（长度、截面积）变化引起，电阻率变化可忽略；灵敏度系数 K ≈ 2，线性好、温度稳定性好、精度高。","半导体应变片：基于压阻效应，电阻变化主要由电阻率变化引起；灵敏度系数大（可达100～200），输出信号大，但非线性较大、温度稳定性差、分散性大。"],"answer":"应变效应：金属导体在外力作用下发生机械变形（伸长或缩短）时，其电阻值随之发生相应变化的现象。\n金属应变片：电阻变化主要由几何尺寸（长度、截面积）变化引起，电阻率变化可忽略；灵敏度系数 K ≈ 2，线性好、温度稳定性好、精度高。\n半导体应变片：基于压阻效应，电阻变化主要由电阻率变化引起；灵敏度系数大（可达100～200），输出信号大，但非线性较大、温度稳定性差、分散性大。","explanation":"灵敏度系数 K = (ΔR/R)/(Δl/l) = 1 + 2μ + (Δρ/ρ)/ε：金属以几何效应（1 + 2μ）为主，半导体以压阻效应（Δρ/ρ）为主。","source_slide":24},{"id":"short-05","type":"short","num":5,"chapter":3,"stem":"应变测量电桥有哪几种接法？采用差动接法（半桥、全桥）有什么好处？","points":["接法：单臂电桥（一个桥臂接应变片）、半桥（相邻两臂接应变方向相反的应变片）、全桥（四个桥臂均接应变片，相邻臂应变方向相反）。","输出电压（ε = ΔR/R，U为供桥电压）：单臂 Uo = (U/4)ε；半桥 Uo = (U/2)ε；全桥 Uo = Uε。","好处一：灵敏度提高，半桥为单臂的2倍，全桥为4倍。","好处二：温度变化等引起的同向阻值变化在相邻臂中相互抵消，实现温度补偿。","好处三：非线性误差减小，全桥接法理论上可消除非线性。"],"answer":"接法：单臂电桥（一个桥臂接应变片）、半桥（相邻两臂接应变方向相反的应变片）、全桥（四个桥臂均接应变片，相邻臂应变方向相反）。\n输出电压（ε = ΔR/R，U为供桥电压）：单臂 Uo = (U/4)ε；半桥 Uo = (U/2)ε；全桥 Uo = Uε。\n好处一：灵敏度提高，半桥为单臂的2倍，全桥为4倍。\n好处二：温度变化等引起的同向阻值变化在相邻臂中相互抵消，实现温度补偿。\n好处三：非线性误差减小，全桥接法理论上可消除非线性。","explanation":"依据电桥“相邻臂相减、相对臂相加”的加减特性合理布置应变片，是应变测量的基本技巧。","source_slide":25},{"id":"short-06","type":"short","num":6,"chapter":4,"stem":"简述变间隙式电感传感器的工作原理，并说明为什么常采用差动结构。","points":["工作原理：线圈、铁芯与衔铁构成磁路，气隙δ随被测位移变化；气隙改变使磁路磁阻变化，线圈自感 L = N²μ0A/(2δ) 随之变化，经测量电路转换为电压输出。","单线圈式的缺点：灵敏度 S ∝ 1/δ²，非线性严重，量程小。","差动结构：两个线圈共用一个活动衔铁，位移使一个气隙增大、另一个减小，两线圈电感一增一减，输出取差值。","差动的优点：灵敏度提高一倍；偶次非线性项相消，线性度显著改善；温度、电源波动等共模干扰相互抵消。"],"answer":"工作原理：线圈、铁芯与衔铁构成磁路，气隙δ随被测位移变化；气隙改变使磁路磁阻变化，线圈自感 L = N²μ0A/(2δ) 随之变化，经测量电路转换为电压输出。\n单线圈式的缺点：灵敏度 S ∝ 1/δ²，非线性严重，量程小。\n差动结构：两个线圈共用一个活动衔铁，位移使一个气隙增大、另一个减小，两线圈电感一增一减，输出取差值。\n差动的优点：灵敏度提高一倍；偶次非线性项相消，线性度显著改善；温度、电源波动等共模干扰相互抵消。","explanation":"差动结构是传感器提高灵敏度、改善线性、抑制共模干扰的通用手段，在电感式、电容式传感器和应变电桥中均广泛应用。","source_slide":26},{"id":"short-07","type":"short","num":7,"chapter":4,"stem":"简述电涡流式传感器的工作原理、特点及主要应用。","points":["原理：线圈通以高频激励电流时产生交变磁场；金属导体靠近线圈时，导体内感应出电涡流；涡流产生反向磁场，使线圈的等效阻抗（电感、品质因数）发生变化。被测量（如位移）改变线圈与导体间的距离，从而改变涡流强弱和线圈阻抗，经测量电路转换为电压输出。","特点：结构简单、非接触测量、灵敏度高、频响范围宽、抗油污水汽干扰能力强。","应用：位移与振幅测量、转速测量、金属板材厚度测量、金属探伤、接近开关等。"],"answer":"原理：线圈通以高频激励电流时产生交变磁场；金属导体靠近线圈时，导体内感应出电涡流；涡流产生反向磁场，使线圈的等效阻抗（电感、品质因数）发生变化。被测量（如位移）改变线圈与导体间的距离，从而改变涡流强弱和线圈阻抗，经测量电路转换为电压输出。\n特点：结构简单、非接触测量、灵敏度高、频响范围宽、抗油污水汽干扰能力强。\n应用：位移与振幅测量、转速测量、金属板材厚度测量、金属探伤、接近开关等。","explanation":"涡流穿透深度 h ≈ √(ρ/(πμf)) 与激励频率的平方根成反比：高频反射式用于位移、振动测量，低频透射式用于厚度测量。","source_slide":27},{"id":"short-08","type":"short","num":8,"chapter":5,"stem":"电容式传感器有哪几种类型？各适用于测量什么参数？","points":["变极距型：改变极距d。灵敏度高，但非线性严重、量程小，适于微小位移（微米级）测量，常做成差动式。","变面积型：改变极板覆盖面积A。输出线性好、量程较大，适于较大的线位移和角位移测量。","变介质型：改变介质的介电常数ε或介质充填状态。适于液位、料位、介质厚度、湿度等测量。"],"answer":"变极距型：改变极距d。灵敏度高，但非线性严重、量程小，适于微小位移（微米级）测量，常做成差动式。\n变面积型：改变极板覆盖面积A。输出线性好、量程较大，适于较大的线位移和角位移测量。\n变介质型：改变介质的介电常数ε或介质充填状态。适于液位、料位、介质厚度、湿度等测量。","explanation":"三种类型均基于 C = εA/d；变极距型灵敏度最高但非线性最大，变面积型线性最好。","source_slide":28},{"id":"short-09","type":"short","num":9,"chapter":5,"stem":"为什么变极距型电容传感器常采用差动结构？差动结构有哪些优点？","points":["单极式变极距型输出非线性严重：ΔC/C = (Δd/d)·1/(1 - Δd/d)，仅当Δd远小于d时才近似线性。","差动结构：动极板置于两个定极板之间，位移使一侧电容增大、另一侧减小，输出取两电容之差。","优点一：灵敏度提高一倍，ΔC/C ≈ 2Δd/d。","优点二：偶次非线性项相消，非线性误差大大减小。","优点三：温度、湿度、电源波动等共模干扰相互抵消。"],"answer":"单极式变极距型输出非线性严重：ΔC/C = (Δd/d)·1/(1 - Δd/d)，仅当Δd远小于d时才近似线性。\n差动结构：动极板置于两个定极板之间，位移使一侧电容增大、另一侧减小，输出取两电容之差。\n优点一：灵敏度提高一倍，ΔC/C ≈ 2Δd/d。\n优点二：偶次非线性项相消，非线性误差大大减小。\n优点三：温度、湿度、电源波动等共模干扰相互抵消。","explanation":"差动是电容式传感器最常用的结构形式，其思想同样适用于电感式传感器和应变电桥。","source_slide":29},{"id":"short-10","type":"short","num":10,"chapter":6,"stem":"什么是压电效应和逆压电效应？为什么压电式传感器不能测量静态量？","points":["压电效应（正压电效应）：某些电介质沿一定方向受力变形时内部极化，表面出现符号相反的电荷，电荷量与外力成正比，外力去除后电荷消失。","逆压电效应：对压电材料施加电场时，材料产生机械变形（电致伸缩）。","不能测静态量的原因：压电元件产生的电荷量很小，且元件本身存在泄漏电阻，测量回路不可避免地存在放电通道，电荷经放大器输入电阻逐渐泄漏，输出电压趋于零。","因此压电式传感器只能测量动态（变化）的力、振动、加速度等，不能测量恒定的静态量。"],"answer":"压电效应（正压电效应）：某些电介质沿一定方向受力变形时内部极化，表面出现符号相反的电荷，电荷量与外力成正比，外力去除后电荷消失。\n逆压电效应：对压电材料施加电场时，材料产生机械变形（电致伸缩）。\n不能测静态量的原因：压电元件产生的电荷量很小，且元件本身存在泄漏电阻，测量回路不可避免地存在放电通道，电荷经放大器输入电阻逐渐泄漏，输出电压趋于零。\n因此压电式传感器只能测量动态（变化）的力、振动、加速度等，不能测量恒定的静态量。","explanation":"配接电荷放大器可改善低频响应、扩展可用频带的下限，但仍无法测量真正的静态量（直流分量）。","source_slide":30},{"id":"short-11","type":"short","num":11,"chapter":6,"stem":"电荷放大器与电压放大器相比有什么优点？","points":["电荷放大器是带电容负反馈的高增益运算放大器，输出 Uo = -q/Cf，仅与电荷量q和反馈电容Cf有关。","优点一：输出（灵敏度）与电缆电容无关，电缆长度变化无需重新标定，适合远距离测量。","优点二：低频响应好，下限截止频率低，可测量变化较缓慢的信号。","缺点：电路较复杂、成本较高。"],"answer":"电荷放大器是带电容负反馈的高增益运算放大器，输出 Uo = -q/Cf，仅与电荷量q和反馈电容Cf有关。\n优点一：输出（灵敏度）与电缆电容无关，电缆长度变化无需重新标定，适合远距离测量。\n优点二：低频响应好，下限截止频率低，可测量变化较缓慢的信号。\n缺点：电路较复杂、成本较高。","explanation":"电压放大器的输出与总电容 C = Ca + Cc + Ci 有关，其中电缆电容Cc随电缆长度变化，使灵敏度不稳定；这是电荷放大器成为压电传感器主流配接电路的原因。","source_slide":31},{"id":"short-12","type":"short","num":12,"chapter":7,"stem":"简述霍尔效应的原理，并说明霍尔电势的大小与哪些因素有关。","points":["原理：将半导体薄片置于磁场中，当控制电流方向与磁场方向垂直时，载流子受洛伦兹力作用向薄片一侧偏转并积累，在垂直于电流和磁场的方向上建立电场；当电场力与洛伦兹力平衡时，两侧面间形成稳定的霍尔电势。","表达式：UH = KHIB = (RH/d)·IB。","霍尔电势与控制电流I成正比，与磁感应强度B成正比。","霍尔灵敏度 KH = 1/(ned)：与载流子浓度n成反比（半导体载流子浓度低，霍尔效应显著），与薄片厚度d成反比（越薄灵敏度越高）。"],"answer":"原理：将半导体薄片置于磁场中，当控制电流方向与磁场方向垂直时，载流子受洛伦兹力作用向薄片一侧偏转并积累，在垂直于电流和磁场的方向上建立电场；当电场力与洛伦兹力平衡时，两侧面间形成稳定的霍尔电势。\n表达式：UH = KHIB = (RH/d)·IB。\n霍尔电势与控制电流I成正比，与磁感应强度B成正比。\n霍尔灵敏度 KH = 1/(ned)：与载流子浓度n成反比（半导体载流子浓度低，霍尔效应显著），与薄片厚度d成反比（越薄灵敏度越高）。","explanation":"常用材料有锗、硅、砷化铟、锑化铟、砷化镓等；霍尔元件可测量磁场、电流、位移、转速等，也可构成霍尔开关。","source_slide":32},{"id":"short-13","type":"short","num":13,"chapter":7,"stem":"霍尔元件的主要误差有哪些？如何减小或补偿？","points":["零位误差：不等位电势——两霍尔电极装配不对称或材料电阻率不均，使两电极不位于同一等位面；寄生直流电势——控制电流为交流时，电极接触势垒的整流效应等引起。","温度误差：温度变化引起载流子浓度和迁移率变化，使霍尔电势及输入、输出电阻发生变化。","不等位电势的补偿：采用电桥平衡原理，在霍尔电极间接入调零补偿网络（调节平衡电阻）。","寄生直流电势的减小：改善电极接触（如氧化处理）、采用交流激励并适当提高激励频率。","温度误差的补偿：恒流源供电、合理选择负载电阻、接入热敏电阻补偿网络、恒温措施等。"],"answer":"零位误差：不等位电势——两霍尔电极装配不对称或材料电阻率不均，使两电极不位于同一等位面；寄生直流电势——控制电流为交流时，电极接触势垒的整流效应等引起。\n温度误差：温度变化引起载流子浓度和迁移率变化，使霍尔电势及输入、输出电阻发生变化。\n不等位电势的补偿：采用电桥平衡原理，在霍尔电极间接入调零补偿网络（调节平衡电阻）。\n寄生直流电势的减小：改善电极接触（如氧化处理）、采用交流激励并适当提高激励频率。\n温度误差的补偿：恒流源供电、合理选择负载电阻、接入热敏电阻补偿网络、恒温措施等。","explanation":"温度误差是霍尔元件最主要的误差来源，恒流供电结合热敏元件补偿是工程上最常用的方案。","source_slide":33},{"id":"short-14","type":"short","num":14,"chapter":8,"stem":"什么是外光电效应和内光电效应？各对应哪些典型光电器件？","points":["【外光电效应 · 逸出】物体受光照后，内部电子吸收光子能量（hν ≥ A，A为逸出功）而逸出物体表面向外发射的现象，遵循爱因斯坦光电方程。\n典型器件：光电管、光电倍增管（真空器件）。","【内光电效应 · 不逸出】光照使物体（半导体）的导电性能发生变化或产生电动势的现象。\n光电导效应：光照使半导体电阻率下降，典型器件为光敏电阻。\n光生伏特效应：光照在PN结产生光生电动势，典型器件为光电池、光敏二极管、光敏三极管。"],"answer":"【外光电效应 · 逸出】物体受光照后，内部电子吸收光子能量（hν ≥ A，A为逸出功）而逸出物体表面向外发射的现象，遵循爱因斯坦光电方程。\n典型器件：光电管、光电倍增管（真空器件）。\n【内光电效应 · 不逸出】光照使物体（半导体）的导电性能发生变化或产生电动势的现象。\n光电导效应：光照使半导体电阻率下降，典型器件为光敏电阻。\n光生伏特效应：光照在PN结产生光生电动势，典型器件为光电池、光敏二极管、光敏三极管。","explanation":"外光电效应器件响应快、灵敏度极高，但体积大、需高压电源；内光电效应器件为固态器件，体积小、使用方便，应用最广。","source_slide":34},{"id":"short-15","type":"short","num":15,"chapter":8,"stem":"简述光敏电阻、光敏二极管和光电池的工作原理及特点。","points":["光敏电阻：基于光电导效应。无光照时暗电阻很大，光照时激发出载流子、阻值显著下降。特点：无极性、结构简单、灵敏度高、价格低；但响应速度慢、光照特性线性较差，多用于开关量检测。","光敏二极管：PN结反向偏置使用。无光照时仅有很小的反向暗电流；光照产生光生载流子，反向电流随照度增大而增大。特点：线性好、响应速度快，适于光信号检测与光电耦合。","光电池：基于光生伏特效应，PN结受光照产生光生电动势，可直接对外输出电压，无需外加电源。特点：开路电压与照度呈非线性，短路电流与照度呈良好线性；既可作检测元件，也可作电源（如硅太阳能电池）。"],"answer":"光敏电阻：基于光电导效应。无光照时暗电阻很大，光照时激发出载流子、阻值显著下降。特点：无极性、结构简单、灵敏度高、价格低；但响应速度慢、光照特性线性较差，多用于开关量检测。\n光敏二极管：PN结反向偏置使用。无光照时仅有很小的反向暗电流；光照产生光生载流子，反向电流随照度增大而增大。特点：线性好、响应速度快，适于光信号检测与光电耦合。\n光电池：基于光生伏特效应，PN结受光照产生光生电动势，可直接对外输出电压，无需外加电源。特点：开路电压与照度呈非线性，短路电流与照度呈良好线性；既可作检测元件，也可作电源（如硅太阳能电池）。","explanation":"光敏三极管相当于光敏二极管与三极管放大电路的组合，灵敏度更高，但线性与响应速度稍差。","source_slide":35}]};
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'sensor_quiz_songyun_v1';
+      const THEME_META = {
+        xuanzhi: { label: '宣纸素境', color: '#f1ece0' },
+        jingui:  { label: '金桂暗香', color: '#f4efe3' },
+        yemo:    { label: '夜墨淡岚', color: '#0f1317' },
+      };
+      const TYPE_NAME = { mcq: '选择题', fill: '填空题', short: '简答题', all: '全部题型' };
+      const CN_POINTS = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾'];
+
+      const Q_MAP = new Map(QUIZ_BANK.questions.map(q => [q.id, q]));
+      const CH_MAP = new Map(QUIZ_BANK.chapters.map(c => [c.id, c]));
+
+      /* ===== 持久化状态 ===== */
+      function loadState() {
+        const fallback = {
+          theme: 'xuanzhi',
+          font: 'md',
+          autoNext: false,
+          filterType: 'all',
+          // records[qid] = { status: 'correct'|'wrong', choice?: 'A', userInput?: string, ts: number }
+          records: {},
+          wrongIds: [],
+          starIds: [],
+          lastSeq: { filterType: 'all', index: 0 },
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return Object.assign(fallback, parsed);
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      const state = loadState();
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      /* ===== 当前刷题会话状态 ===== */
+      let session = {
+        mode: 'seq',         // 'seq' | 'random' | 'chapter' | 'wrong' | 'star' | 'recite' | 'exam' | 'search'
+        title: '顺序刷题',
+        list: [],            // question objects
+        index: 0,
+        reciteMode: false,
+        freshSession: false, // 错题重刷/随机乱序模式：本轮独立作答，不直接透出历史旧答
+        sessionChoices: {},  // qid -> chosen key (for freshSession)
+        // 模拟测验专用
+        examSubmitted: false,
+        examAnswers: {},     // qid -> chosen key
+        examStartTs: 0,
+        // 填空/简答单题临时状态
+        revealed: {},        // qid -> true
+        fillChecked: {},     // qid -> { ok: boolean, input: string }
+        checkedPoints: {},   // qid -> Set of point indices
+        scratchText: {},     // qid -> string
+        autoNextTimer: null,
+      };
+
+      /* ===== 工具函数 ===== */
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 精致印刷级物理/公式下标排版（安全无误伤）
+      function formatFormula(raw) {
+        let s = escapeHtml(raw);
+        const subs = [
+          [/ΔLmax/g, 'ΔL<sub>max</sub>'],
+          [/ΔHmax/g, 'ΔH<sub>max</sub>'],
+          [/YFS/g, 'Y<sub>FS</sub>'],
+          [/γL/g, 'γ<sub>L</sub>'],
+          [/γH/g, 'γ<sub>H</sub>'],
+          [/ωn/g, 'ω<sub>n</sub>'],
+          [/μ0/g, 'μ<sub>0</sub>'],
+          [/ε0/g, 'ε<sub>0</sub>'],
+          [/εr/g, 'ε<sub>r</sub>'],
+          [/δ0/g, 'δ<sub>0</sub>'],
+          [/\bUo\b/g, 'U<sub>o</sub>'],
+          [/\bUi\b/g, 'U<sub>i</sub>'],
+          [/\bUH\b/g, 'U<sub>H</sub>'],
+          [/\bKH\b/g, 'K<sub>H</sub>'],
+          [/\bRH\b/g, 'R<sub>H</sub>'],
+          [/\bCf\b/g, 'C<sub>f</sub>'],
+          [/\bCx\b/g, 'C<sub>x</sub>'],
+          [/\bCi\b/g, 'C<sub>i</sub>'],
+          [/\bCa\b/g, 'C<sub>a</sub>'],
+          [/\bCc\b/g, 'C<sub>c</sub>'],
+          [/\bd11\b/g, 'd<sub>11</sub>'],
+          [/\bFx\b/g, 'F<sub>x</sub>'],
+          [/\bQx\b/g, 'Q<sub>x</sub>'],
+          [/\bR([1-4])\b/g, 'R<sub>$1</sub>'],
+          [/\bC([0-2])\b/g, 'C<sub>$1</sub>'],
+          [/\bL([0-2])\b/g, 'L<sub>$1</sub>'],
+        ];
+        for (const [re, rep] of subs) s = s.replace(re, rep);
+        return s;
+      }
+
+      function normalizeAnswer(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/[（(][^）)]*[）)]/g, '')
+          .replace(/[\s·,，、。;；:：\-_]/g, '')
+          .trim();
+      }
+
+      function checkFillMatch(userRaw, stdRaw) {
+        const u = normalizeAnswer(userRaw);
+        if (!u) return false;
+        const stdNoParen = normalizeAnswer(stdRaw);
+        const stdFull = String(stdRaw || '').toLowerCase().replace(/[\s·,，、。;；:：\-_（）()]/g, '');
+        if (u === stdNoParen || u === stdFull) return true;
+        // 提取括号中的可接受别名，例如 "有源（自发电型）" / "运算放大器（或二极管双T形）"
+        const parenMatches = Array.from(String(stdRaw).matchAll(/[（(]([^）)]+)[）)]/g))
+          .map(m => m[1].replace(/^(即|或|通常为)/, '').trim());
+        for (const alt of parenMatches) {
+          const na = normalizeAnswer(alt);
+          if (na && (u === na || (na.length >= 2 && u.includes(na)))) return true;
+        }
+        // 含公式说明如 "Δx，即 S = Δy/Δx" -> 取逗号前主答案
+        const mainPart = String(stdRaw).split(/[，,]/)[0];
+        if (mainPart && normalizeAnswer(mainPart) === u) return true;
+        return false;
+      }
+
+      function getFilteredQuestions(typeFilter, chapterId) {
+        return QUIZ_BANK.questions.filter(q => {
+          if (typeFilter && typeFilter !== 'all' && q.type !== typeFilter) return false;
+          if (chapterId && q.chapter !== chapterId) return false;
+          return true;
+        });
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      /* ===== 主题与字号同步 ===== */
+      function applyPrefs() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-font', state.font);
+        const meta = THEME_META[state.theme] || THEME_META.xuanzhi;
+        $('#meta-theme-color').setAttribute('content', meta.color);
+        $('#home-theme-label').textContent = meta.label;
+
+        $$('#theme-picks .theme-pick').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pick === state.theme);
+        });
+        $$('#font-picks .seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.font === state.font);
+        });
+        const sw = $('#sw-autonext');
+        sw.classList.toggle('on', !!state.autoNext);
+        sw.setAttribute('aria-checked', String(!!state.autoNext));
+      }
+
+      /* ===== 渲染首页 ===== */
+      function renderHome() {
+        const allQs = QUIZ_BANK.questions;
+        const doneIds = Object.keys(state.records);
+        const correctCnt = doneIds.filter(id => state.records[id].status === 'correct').length;
+        const acc = doneIds.length ? Math.round((correctCnt / doneIds.length) * 100) + '%' : '--';
+        const pct = Math.round((correctCnt / allQs.length) * 100);
+
+        $('#st-done').textContent = doneIds.length;
+        $('#st-acc').textContent = acc;
+        $('#st-wrong').textContent = state.wrongIds.length;
+        $('#st-star').textContent = state.starIds.length;
+        $('#badge-wrong').textContent = state.wrongIds.length;
+        $('#badge-star').textContent = state.starIds.length;
+        $('#st-pct').textContent = `${correctCnt} / ${allQs.length} (${pct}%)`;
+        $('#st-bar').style.width = `${pct}%`;
+
+        // 题型 Tab 高亮
+        $$('#type-tabs .type-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.type === state.filterType);
+        });
+
+        // 顺序刷题按钮文案（接续上次断点）
+        const curList = getFilteredQuestions(state.filterType);
+        const resumeIdx = (state.lastSeq && state.lastSeq.filterType === state.filterType)
+          ? Math.min(state.lastSeq.index || 0, Math.max(0, curList.length - 1))
+          : 0;
+        if (resumeIdx > 0) {
+          $('#btn-seq-title').textContent = `继续刷题 · ${TYPE_NAME[state.filterType]}`;
+          $('#btn-seq-desc').textContent = `接续上次进度：第 ${resumeIdx + 1} / ${curList.length} 题`;
+        } else {
+          $('#btn-seq-title').textContent = `开始顺序刷题 · ${TYPE_NAME[state.filterType]}`;
+          $('#btn-seq-desc').textContent = `共 ${curList.length} 题，自动记录作答进度`;
+        }
+
+        // 章节目录
+        $('#chapter-filter-note').textContent = `当前筛选：${TYPE_NAME[state.filterType]}`;
+        const listEl = $('#chapter-list');
+        listEl.innerHTML = QUIZ_BANK.chapters.map(ch => {
+          const chAll = getFilteredQuestions(state.filterType, ch.id);
+          const chMcq = getFilteredQuestions('mcq', ch.id).length;
+          const chFill = getFilteredQuestions('fill', ch.id).length;
+          const chShort = getFilteredQuestions('short', ch.id).length;
+          const chMastered = chAll.filter(q => state.records[q.id] && state.records[q.id].status === 'correct').length;
+          const chPct = chAll.length ? Math.round((chMastered / chAll.length) * 100) : 0;
+          return `
+            <div class="chapter-card" data-chapter="${ch.id}">
+              <div class="ch-num">${ch.num}</div>
+              <div class="ch-main">
+                <div class="ch-top">
+                  <div class="ch-name">${ch.label} ${ch.name}</div>
+                  <div class="ch-count">${chMastered}/${chAll.length} 题</div>
+                </div>
+                <div class="ch-sub">选择 ${chMcq} · 填空 ${chFill} · 简答 ${chShort}</div>
+                <div class="ch-bar"><div class="ch-bar-fill" style="width:${chPct}%"></div></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        $$('#chapter-list .chapter-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const cid = Number(card.dataset.chapter);
+            const ch = CH_MAP.get(cid);
+            const qs = getFilteredQuestions(state.filterType, cid);
+            if (!qs.length) { showToast('本章暂无该题型题目'); return; }
+            startSession({
+              mode: 'chapter',
+              title: `${ch.label} · ${ch.short}`,
+              list: qs,
+              index: 0,
+              reciteMode: false,
+            });
+          });
+        });
+      }
+
+      /* ===== 视图切换 ===== */
+      function showView(name) {
+        $('#view-home').classList.toggle('active', name === 'home');
+        $('#view-practice').classList.toggle('active', name === 'practice');
+        $('#bottom-dock').classList.toggle('show', name === 'practice');
+        if (name === 'home') {
+          clearTimeout(session.autoNextTimer);
+          renderHome();
+        }
+        window.scrollTo(0, 0);
+      }
+
+      /* ===== 启动刷题会话 ===== */
+      function startSession(opts) {
+        clearTimeout(session.autoNextTimer);
+        session = {
+          mode: opts.mode,
+          title: opts.title,
+          list: opts.list,
+          index: opts.index || 0,
+          reciteMode: !!opts.reciteMode,
+          freshSession: opts.mode === 'wrong' || opts.mode === 'random',
+          sessionChoices: {},
+          examSubmitted: false,
+          examAnswers: {},
+          examStartTs: Date.now(),
+          revealed: {},
+          fillChecked: {},
+          checkedPoints: {},
+          scratchText: {},
+          autoNextTimer: null,
+        };
+        showView('practice');
+        renderQuestion();
+      }
+
+      /* ===== 记录答对/答错与错题本 ===== */
+      function markRecord(qid, isCorrect, extra) {
+        state.records[qid] = Object.assign({ status: isCorrect ? 'correct' : 'wrong', ts: Date.now() }, extra || {});
+        const wi = state.wrongIds.indexOf(qid);
+        if (!isCorrect) {
+          if (wi === -1) state.wrongIds.push(qid);
+        } else {
+          // 在错题重刷模式下答对自动提示可移出，普通模式答对也自动移出错题本
+          if (wi !== -1) state.wrongIds.splice(wi, 1);
+        }
+        saveState();
+      }
+
+      function toggleStar(qid) {
+        const idx = state.starIds.indexOf(qid);
+        if (idx === -1) {
+          state.starIds.push(qid);
+          showToast('已收入收藏夹 ★');
+        } else {
+          state.starIds.splice(idx, 1);
+          showToast('已移出收藏夹');
+        }
+        saveState();
+        syncDock();
+      }
+
+      /* ===== 渲染当前题目 ===== */
+      function renderQuestion() {
+        clearTimeout(session.autoNextTimer);
+        if (session.mode === 'exam' && session.examSubmitted && session.index >= session.list.length) {
+          renderExamSummary();
+          return;
+        }
+
+        const q = session.list[session.index];
+        if (!q) { showView('home'); return; }
+
+        if (session.mode === 'seq') {
+          state.lastSeq = { filterType: state.filterType, index: session.index };
+          saveState();
+        }
+
+        // 顶栏信息
+        $('#prac-title').textContent = session.title;
+        $('#prac-counter').textContent = `${session.index + 1} / ${session.list.length}`;
+        $('#prac-progress').style.width = `${((session.index + 1) / session.list.length) * 100}%`;
+
+        const reciteBtn = $('#btn-toggle-recite');
+        if (session.mode === 'exam' && !session.examSubmitted) {
+          reciteBtn.style.display = 'none';
+        } else {
+          reciteBtn.style.display = '';
+          reciteBtn.classList.toggle('active', session.reciteMode);
+        }
+
+        const ch = CH_MAP.get(q.chapter);
+        const typeCls = q.type === 'mcq' ? '' : q.type;
+        const origLabel = q.type === 'mcq' ? `选择 #${q.num}` : q.type === 'fill' ? `填空 #${q.num}` : `简答 #${q.num}`;
+
+        let bodyHtml = '';
+        if (q.type === 'mcq') {
+          bodyHtml = renderMcqBody(q);
+        } else if (q.type === 'fill') {
+          bodyHtml = renderFillBody(q);
+        } else {
+          bodyHtml = renderShortBody(q);
+        }
+
+        // 题干（填空题把 ____ 渲染为雅致空位）
+        let stemHtml = formatFormula(q.stem);
+        if (q.type === 'fill') {
+          const isRev = session.reciteMode || !!session.revealed[q.id] || !!session.fillChecked[q.id];
+          const slotText = isRev ? formatFormula(q.answer) : '　　　';
+          const slotCls = isRev ? 'q-blank-slot revealed' : 'q-blank-slot';
+          stemHtml = stemHtml.replace(/_{3,}/g, `<span class="${slotCls}">${slotText}</span>`);
+        }
+
+        const stage = $('#practice-stage');
+        const isNewCard = session._lastRenderedId !== q.id;
+        session._lastRenderedId = q.id;
+        stage.innerHTML = `
+          <article class="q-card${isNewCard ? ' animate-in' : ''}">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="q-type-pill ${typeCls}">${TYPE_NAME[q.type]}</span>
+                <span class="q-ch-pill">${ch.label} · ${ch.short}</span>
+              </div>
+              <span class="q-orig-id">${origLabel}</span>
+            </div>
+            <div class="q-stem">${stemHtml}</div>
+            ${bodyHtml}
+          </article>
+          <div class="swipe-hint">左右轻滑可切换上下题</div>
+        `;
+
+        bindQuestionEvents(q);
+        syncDock();
+        if (isNewCard) window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      /* ----- 选择题渲染 ----- */
+      function renderMcqBody(q) {
+        const isExamLive = session.mode === 'exam' && !session.examSubmitted;
+        const isExamDone = session.mode === 'exam' && session.examSubmitted;
+        const rec = state.records[q.id];
+        const chosen = isExamLive || isExamDone
+          ? session.examAnswers[q.id]
+          : session.freshSession
+            ? (session.revealed[q.id] === 'redo' ? null : session.sessionChoices[q.id])
+            : (session.revealed[q.id] === 'redo' ? null : (rec && rec.choice));
+
+        const showResult = isExamDone || session.reciteMode || (!!chosen && !isExamLive);
+
+        const optsHtml = q.options.map(opt => {
+          let cls = 'opt-btn';
+          let mark = '';
+          if (isExamLive) {
+            if (chosen === opt.key) cls += ' selected';
+          } else if (showResult) {
+            if (opt.key === q.answer) {
+              cls += ' correct';
+              mark = '✓';
+            } else if (chosen === opt.key && opt.key !== q.answer) {
+              cls += ' wrong';
+              mark = '✕';
+            }
+          }
+          return `
+            <button class="${cls}" data-opt="${opt.key}">
+              <span class="opt-key">${opt.key}</span>
+              <span class="opt-text">${formatFormula(opt.text)}</span>
+              <span class="opt-mark">${mark}</span>
+            </button>
+          `;
+        }).join('');
+
+        let footerHtml = '';
+        if (isExamLive) {
+          const answeredCnt = Object.keys(session.examAnswers).length;
+          const isLast = session.index === session.list.length - 1;
+          footerHtml = isLast ? `
+            <button class="action-btn full" id="btn-submit-exam">
+              交卷批阅（已答 ${answeredCnt} / ${session.list.length} 题）
+            </button>
+          ` : '';
+        } else if (showResult) {
+          let bannerHtml = '';
+          if (chosen) {
+            const ok = chosen === q.answer;
+            bannerHtml = `
+              <div class="verdict-banner ${ok ? 'correct' : 'wrong'}">
+                <span>${ok ? '作答正确 · 答案 ' + q.answer : '作答有误 · 你选 ' + chosen + '，正确答案 ' + q.answer}</span>
+                ${!isExamDone ? '<button class="redo-link" id="btn-redo">重做</button>' : ''}
+              </div>
+            `;
+          } else {
+            bannerHtml = `
+              <div class="verdict-banner neutral">
+                <span>背题模式 · 正确答案：${q.answer}</span>
+              </div>
+            `;
+          }
+          footerHtml = `
+            <div class="reveal-box">
+              ${bannerHtml}
+              <div class="exp-block">
+                <div class="exp-label">【解析】</div>
+                <div class="exp-content">${formatFormula(q.explanation)}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `<div class="options-list">${optsHtml}</div>${footerHtml}`;
+      }
+
+      /* ----- 填空题渲染 ----- */
+      function renderFillBody(q) {
+        const fc = session.fillChecked[q.id];
+        const isRev = session.reciteMode || !!session.revealed[q.id] || !!fc;
+        const rec = state.records[q.id];
+
+        if (!isRev) {
+          const val = escapeHtml(session.scratchText[q.id] || '');
+          return `
+            <div class="fill-box">
+              <div class="fill-input-row">
+                <input type="text" id="fill-input" class="fill-input" value="${val}" placeholder="输入答案核对（或直接点下方揭晓）" autocomplete="off" />
+                <button class="action-btn" id="btn-check-fill">核对</button>
+              </div>
+              <button class="action-btn ghost full" id="btn-reveal-fill">默想好了 · 揭晓答案与解析</button>
+            </div>
+          `;
+        }
+
+        let bannerHtml = '';
+        if (fc) {
+          bannerHtml = `
+            <div class="verdict-banner ${fc.ok ? 'correct' : 'wrong'}">
+              <span>${fc.ok ? '核对正确 ✓' : '与标准表述有差异，请对照自查'}</span>
+              <button class="redo-link" id="btn-redo-fill">重填</button>
+            </div>
+          `;
+        } else if (rec) {
+          bannerHtml = `
+            <div class="verdict-banner ${rec.status === 'correct' ? 'correct' : 'wrong'}">
+              <span>${rec.status === 'correct' ? '已标为掌握 ✓' : '已记入错题本'}</span>
+              <button class="redo-link" id="btn-redo-fill">再练一次</button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="reveal-box">
+            ${bannerHtml}
+            <div class="ans-block">
+              <div class="ans-label">【标准答案】</div>
+              <div class="ans-content">${formatFormula(q.answer)}</div>
+            </div>
+            <div class="exp-block">
+              <div class="exp-label">【解析】</div>
+              <div class="exp-content">${formatFormula(q.explanation)}</div>
+            </div>
+            ${!session.reciteMode ? `
+              <div class="self-eval-row">
+                <button class="action-btn jade" id="btn-eval-ok">已掌握 ✓</button>
+                <button class="action-btn cinnabar" id="btn-eval-bad">记入错题 ✕</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      /* ----- 简答题渲染 ----- */
+      function renderShortBody(q) {
+        const isRev = session.reciteMode || !!session.revealed[q.id];
+        const rec = state.records[q.id];
+        const draft = escapeHtml(session.scratchText[q.id] || '');
+
+        if (!isRev) {
+          return `
+            <div class="fill-box">
+              <textarea id="short-scratch" class="short-scratch" placeholder="可先在心中默背要点，或在此随手记下关键词…">${draft}</textarea>
+              <button class="action-btn full" id="btn-reveal-short">揭晓评分要点（共 ${q.points.length} 点）</button>
+            </div>
+          `;
+        }
+
+        const checkedSet = session.checkedPoints[q.id] || new Set();
+        const pointsHtml = q.points.map((pt, i) => {
+          const isChk = checkedSet.has(i);
+          const lbl = CN_POINTS[i] || String(i + 1);
+          return `
+            <div class="point-item ${isChk ? 'checked' : ''}" data-pt="${i}">
+              <span class="point-check">${isChk ? '✓' : lbl}</span>
+              <div class="point-text">${formatFormula(pt)}</div>
+            </div>
+          `;
+        }).join('');
+
+        const statusBanner = rec ? `
+          <div class="verdict-banner ${rec.status === 'correct' ? 'correct' : 'wrong'}">
+            <span>${rec.status === 'correct' ? '已标为掌握 ✓' : '已记入错题本'}</span>
+            <button class="redo-link" id="btn-redo-short">收起自测</button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="reveal-box">
+            ${statusBanner}
+            <div>
+              <div class="ans-label">【答案要点】（轻点条目可自检背诵情况：${checkedSet.size}/${q.points.length}）</div>
+              <div class="points-list">${pointsHtml}</div>
+            </div>
+            <div class="exp-block">
+              <div class="exp-label">【解析补充】</div>
+              <div class="exp-content">${formatFormula(q.explanation)}</div>
+            </div>
+            ${!session.reciteMode ? `
+              <div class="self-eval-row">
+                <button class="action-btn jade" id="btn-eval-ok">要点已背熟 ✓</button>
+                <button class="action-btn cinnabar" id="btn-eval-bad">生疏 · 记错题</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      /* ----- 绑定单题交互事件 ----- */
+      function bindQuestionEvents(q) {
+        // 选择题选项
+        if (q.type === 'mcq') {
+          const isExamLive = session.mode === 'exam' && !session.examSubmitted;
+          const isExamDone = session.mode === 'exam' && session.examSubmitted;
+
+          $$('.opt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const pick = btn.dataset.opt;
+              if (isExamLive) {
+                session.examAnswers[q.id] = pick;
+                renderQuestion();
+                if (session.index < session.list.length - 1) {
+                  session.autoNextTimer = setTimeout(() => {
+                    session.index++;
+                    renderQuestion();
+                  }, 240);
+                }
+                return;
+              }
+              if (isExamDone || session.reciteMode) return;
+              const rec = state.records[q.id];
+              const alreadyAnswered = session.freshSession
+                ? (session.revealed[q.id] !== 'redo' && !!session.sessionChoices[q.id])
+                : (session.revealed[q.id] !== 'redo' && rec && rec.choice);
+              if (alreadyAnswered) return;
+
+              delete session.revealed[q.id];
+              const ok = pick === q.answer;
+              if (session.freshSession) session.sessionChoices[q.id] = pick;
+              const wasWrong = state.wrongIds.includes(q.id);
+              markRecord(q.id, ok, { choice: pick });
+              if (ok && wasWrong && session.mode === 'wrong') {
+                showToast('已攻克，移出错题本 ✓');
+              }
+              renderQuestion();
+              if (ok && state.autoNext && session.index < session.list.length - 1) {
+                session.autoNextTimer = setTimeout(() => {
+                  session.index++;
+                  renderQuestion();
+                }, 650);
+              }
+            });
+          });
+
+          const redoBtn = $('#btn-redo');
+          if (redoBtn) {
+            redoBtn.addEventListener('click', () => {
+              session.revealed[q.id] = 'redo';
+              renderQuestion();
+            });
+          }
+          const subExamBtn = $('#btn-submit-exam');
+          if (subExamBtn) {
+            subExamBtn.addEventListener('click', submitExam);
+          }
+        }
+
+        // 填空题事件
+        if (q.type === 'fill') {
+          const inp = $('#fill-input');
+          if (inp) {
+            inp.addEventListener('input', () => { session.scratchText[q.id] = inp.value; });
+            inp.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); $('#btn-check-fill').click(); }
+            });
+          }
+          const chkBtn = $('#btn-check-fill');
+          if (chkBtn) {
+            chkBtn.addEventListener('click', () => {
+              const val = (inp ? inp.value : '').trim();
+              if (!val) {
+                session.revealed[q.id] = true;
+                renderQuestion();
+                return;
+              }
+              const ok = checkFillMatch(val, q.answer);
+              session.fillChecked[q.id] = { ok, input: val };
+              session.revealed[q.id] = true;
+              markRecord(q.id, ok, { userInput: val });
+              renderQuestion();
+            });
+          }
+          const revBtn = $('#btn-reveal-fill');
+          if (revBtn) {
+            revBtn.addEventListener('click', () => {
+              session.revealed[q.id] = true;
+              renderQuestion();
+            });
+          }
+          const redoFill = $('#btn-redo-fill');
+          if (redoFill) {
+            redoFill.addEventListener('click', () => {
+              delete session.revealed[q.id];
+              delete session.fillChecked[q.id];
+              session.scratchText[q.id] = '';
+              renderQuestion();
+            });
+          }
+        }
+
+        // 简答题事件
+        if (q.type === 'short') {
+          const ta = $('#short-scratch');
+          if (ta) {
+            ta.addEventListener('input', () => { session.scratchText[q.id] = ta.value; });
+          }
+          const revShort = $('#btn-reveal-short');
+          if (revShort) {
+            revShort.addEventListener('click', () => {
+              session.revealed[q.id] = true;
+              renderQuestion();
+            });
+          }
+          const redoShort = $('#btn-redo-short');
+          if (redoShort) {
+            redoShort.addEventListener('click', () => {
+              delete session.revealed[q.id];
+              delete session.checkedPoints[q.id];
+              renderQuestion();
+            });
+          }
+          $$('.point-item').forEach(item => {
+            item.addEventListener('click', () => {
+              const pi = Number(item.dataset.pt);
+              if (!session.checkedPoints[q.id]) session.checkedPoints[q.id] = new Set();
+              const set = session.checkedPoints[q.id];
+              if (set.has(pi)) set.delete(pi); else set.add(pi);
+              renderQuestion();
+            });
+          });
+        }
+
+        // 填空/简答 自评按钮
+        const okBtn = $('#btn-eval-ok');
+        if (okBtn) {
+          okBtn.addEventListener('click', () => {
+            markRecord(q.id, true);
+            showToast('已标记掌握 ✓');
+            if (session.index < session.list.length - 1) {
+              session.index++;
+              renderQuestion();
+            } else {
+              renderQuestion();
+            }
+          });
+        }
+        const badBtn = $('#btn-eval-bad');
+        if (badBtn) {
+          badBtn.addEventListener('click', () => {
+            markRecord(q.id, false);
+            showToast('已收入错题本');
+            if (session.index < session.list.length - 1) {
+              session.index++;
+              renderQuestion();
+            } else {
+              renderQuestion();
+            }
+          });
+        }
+      }
+
+      /* ===== 模拟测验交卷与成绩单 ===== */
+      function submitExam() {
+        session.examSubmitted = true;
+        session.list.forEach(q => {
+          const pick = session.examAnswers[q.id];
+          if (pick) {
+            markRecord(q.id, pick === q.answer, { choice: pick });
+          } else {
+            markRecord(q.id, false, { choice: '' });
+          }
+        });
+        session.index = session.list.length;
+        renderExamSummary();
+      }
+
+      function renderExamSummary() {
+        const total = session.list.length;
+        let correct = 0;
+        let wrongQs = [];
+        session.list.forEach(q => {
+          if (session.examAnswers[q.id] === q.answer) correct++;
+          else wrongQs.push(q);
+        });
+        const score = Math.round((correct / total) * 100);
+        const sec = Math.max(1, Math.round((Date.now() - session.examStartTs) / 1000));
+        const timeStr = sec >= 60 ? `${Math.floor(sec / 60)}分${sec % 60}秒` : `${sec}秒`;
+        const comment = score >= 90 ? '融会贯通，功底扎实' : score >= 75 ? '掌握良好，再补错题' : score >= 60 ? '已达及格，尚需巩固' : '建议回看解析，温故知新';
+
+        $('#prac-title').textContent = '模拟小测 · 成绩单';
+        $('#prac-counter').textContent = `${correct} / ${total} 正确`;
+        $('#prac-progress').style.width = '100%';
+        $('#btn-toggle-recite').style.display = 'none';
+
+        $('#practice-stage').innerHTML = `
+          <div class="exam-result-card">
+            <div class="score-seal">
+              <span class="big">${score}</span>
+              <span class="unit">分 · 朱批</span>
+            </div>
+            <div style="font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: 1px;">${comment}</div>
+            <div class="exam-summary-grid">
+              <div class="stat-cell"><div class="stat-num jade">${correct}</div><div class="stat-lbl">答对</div></div>
+              <div class="stat-cell"><div class="stat-num cinnabar">${wrongQs.length}</div><div class="stat-lbl">错题/未答</div></div>
+              <div class="stat-cell"><div class="stat-num">${timeStr}</div><div class="stat-lbl">用时</div></div>
+            </div>
+            <div style="width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+              ${wrongQs.length ? `<button class="action-btn cinnabar full" id="btn-exam-wrong">逐题查看 ${wrongQs.length} 道错题解析</button>` : ''}
+              <button class="action-btn full" id="btn-exam-review">回顾本卷全部解析</button>
+              <button class="action-btn ghost full" id="btn-exam-again">再抽一套新卷</button>
+            </div>
+          </div>
+        `;
+
+        const wBtn = $('#btn-exam-wrong');
+        if (wBtn) {
+          wBtn.addEventListener('click', () => {
+            startSession({ mode: 'wrong', title: '本卷错题解析', list: wrongQs, index: 0, reciteMode: true });
+          });
+        }
+        $('#btn-exam-review').addEventListener('click', () => {
+          session.index = 0;
+          renderQuestion();
+        });
+        $('#btn-exam-again').addEventListener('click', startMockExam);
+        syncDock();
+      }
+
+      function startMockExam() {
+        const mcqs = shuffle(getFilteredQuestions('mcq')).slice(0, 20);
+        startSession({ mode: 'exam', title: '模拟小测（20题）', list: mcqs, index: 0, reciteMode: false });
+      }
+
+      /* ===== 底部操作栏同步 ===== */
+      function syncDock() {
+        const isSummary = session.mode === 'exam' && session.examSubmitted && session.index >= session.list.length;
+        $('#bottom-dock').classList.toggle('show', $('#view-practice').classList.contains('active') && !isSummary);
+        if (isSummary) return;
+
+        const q = session.list[session.index];
+        $('#btn-prev').disabled = session.index <= 0;
+        const nextBtn = $('#btn-next');
+        if (session.mode === 'exam' && !session.examSubmitted && session.index === session.list.length - 1) {
+          nextBtn.textContent = '交卷批阅';
+          nextBtn.disabled = false;
+        } else if (session.index >= session.list.length - 1) {
+          nextBtn.textContent = '已是末题';
+          nextBtn.disabled = true;
+        } else {
+          nextBtn.textContent = '下一题 ›';
+          nextBtn.disabled = false;
+        }
+
+        const starred = q && state.starIds.includes(q.id);
+        const starBtn = $('#btn-star');
+        starBtn.textContent = starred ? '★' : '☆';
+        starBtn.classList.toggle('starred', !!starred);
+      }
+
+      /* ===== 答题卡弹窗 ===== */
+      function openSheet() {
+        const isExamLive = session.mode === 'exam' && !session.examSubmitted;
+        $('#sheet-title').textContent = `答题卡（${session.index + 1} / ${session.list.length}）`;
+        $('#sheet-grid').innerHTML = session.list.map((q, i) => {
+          let cls = 'grid-cell';
+          if (i === session.index) cls += ' current';
+          if (isExamLive) {
+            if (session.examAnswers[q.id]) cls += ' answered';
+          } else if (session.mode === 'exam' && session.examSubmitted) {
+            cls += session.examAnswers[q.id] === q.answer ? ' correct' : ' wrong';
+          } else {
+            const rec = state.records[q.id];
+            if (rec) cls += rec.status === 'correct' ? ' correct' : ' wrong';
+          }
+          return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+        }).join('');
+
+        $$('#sheet-grid .grid-cell').forEach(btn => {
+          btn.addEventListener('click', () => {
+            session.index = Number(btn.dataset.jump);
+            closeModal('#modal-sheet');
+            renderQuestion();
+          });
+        });
+
+        const foot = $('#sheet-footer');
+        if (isExamLive) {
+          const answered = Object.keys(session.examAnswers).length;
+          foot.innerHTML = `<button class="action-btn full" id="btn-sheet-submit">立即交卷（已答 ${answered}/${session.list.length}）</button>`;
+          $('#btn-sheet-submit').addEventListener('click', () => {
+            closeModal('#modal-sheet');
+            submitExam();
+          });
+        } else if (session.mode === 'exam' && session.examSubmitted) {
+          foot.innerHTML = `<button class="action-btn ghost full" id="btn-sheet-score">返回成绩单</button>`;
+          $('#btn-sheet-score').addEventListener('click', () => {
+            closeModal('#modal-sheet');
+            session.index = session.list.length;
+            renderExamSummary();
+          });
+        } else {
+          foot.innerHTML = '';
+        }
+
+        $('#modal-sheet').classList.add('open');
+      }
+
+      function closeModal(sel) { $(sel).classList.remove('open'); }
+
+      /* ===== 搜题功能 ===== */
+      function handleSearch() {
+        const kw = $('#search-input').value.trim().toLowerCase();
+        $('#search-clear').classList.toggle('show', kw.length > 0);
+        const box = $('#search-results');
+        if (!kw) {
+          box.classList.remove('show');
+          box.innerHTML = '';
+          return;
+        }
+        const hits = QUIZ_BANK.questions.filter(q => {
+          const hay = (q.stem + ' ' + q.answer + ' ' + q.explanation + ' ' + (q.options ? q.options.map(o => o.text).join(' ') : '')).toLowerCase();
+          return hay.includes(kw);
+        }).slice(0, 20);
+
+        box.classList.add('show');
+        if (!hits.length) {
+          box.innerHTML = `<div class="search-item" style="text-align:center;color:var(--ink-3);">未检得包含「${escapeHtml(kw)}」的题目</div>`;
+          return;
+        }
+        box.innerHTML = hits.map((q, idx) => {
+          const ch = CH_MAP.get(q.chapter);
+          return `
+            <div class="search-item" data-hit="${idx}">
+              <div class="search-item-meta">
+                <span>${TYPE_NAME[q.type]} #${q.num}</span>
+                <span>${ch.label} · ${ch.short}</span>
+              </div>
+              <div class="search-item-stem">${escapeHtml(q.stem)}</div>
+            </div>
+          `;
+        }).join('');
+
+        $$('#search-results .search-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = Number(el.dataset.hit);
+            startSession({ mode: 'search', title: `检索「${kw}」`, list: hits, index: idx, reciteMode: false });
+          });
+        });
+      }
+
+      /* ===== 触摸左右滑动切题 ===== */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const stageEl = $('#practice-stage');
+      stageEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stageEl.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0 && session.index < session.list.length - 1) {
+            session.index++;
+            renderQuestion();
+          } else if (dx > 0 && session.index > 0) {
+            session.index--;
+            renderQuestion();
+          }
+        }
+      }, { passive: true });
+
+      /* ===== 绑定全局按钮 ===== */
+      $$('#type-tabs .type-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterType = btn.dataset.type;
+          saveState();
+          renderHome();
+        });
+      });
+
+      $('#btn-start-seq').addEventListener('click', () => {
+        const list = getFilteredQuestions(state.filterType);
+        const idx = (state.lastSeq && state.lastSeq.filterType === state.filterType)
+          ? Math.min(state.lastSeq.index || 0, Math.max(0, list.length - 1))
+          : 0;
+        startSession({ mode: 'seq', title: `顺序刷题 · ${TYPE_NAME[state.filterType]}`, list, index: idx });
+      });
+
+      $('#btn-start-random').addEventListener('click', () => {
+        const list = shuffle(getFilteredQuestions(state.filterType));
+        startSession({ mode: 'random', title: `随机乱序 · ${TYPE_NAME[state.filterType]}`, list, index: 0 });
+      });
+
+      $('#btn-start-exam').addEventListener('click', startMockExam);
+
+      $('#btn-start-wrong').addEventListener('click', () => {
+        const list = state.wrongIds.map(id => Q_MAP.get(id)).filter(Boolean);
+        if (!list.length) { showToast('错题本空空如也，继续保持'); return; }
+        startSession({ mode: 'wrong', title: '错题重刷', list, index: 0 });
+      });
+
+      $('#btn-start-star').addEventListener('click', () => {
+        const list = state.starIds.map(id => Q_MAP.get(id)).filter(Boolean);
+        if (!list.length) { showToast('收藏夹暂无题目，刷题时可点 ☆ 收藏'); return; }
+        startSession({ mode: 'star', title: '星标收藏', list, index: 0 });
+      });
+
+      $('#btn-start-recite').addEventListener('click', () => {
+        const list = getFilteredQuestions(state.filterType);
+        startSession({ mode: 'recite', title: `背题速览 · ${TYPE_NAME[state.filterType]}`, list, index: 0, reciteMode: true });
+      });
+
+      $('#search-input').addEventListener('input', handleSearch);
+      $('#search-clear').addEventListener('click', () => {
+        $('#search-input').value = '';
+        handleSearch();
+      });
+
+      $('#btn-back-home').addEventListener('click', () => showView('home'));
+      $('#btn-toggle-recite').addEventListener('click', () => {
+        session.reciteMode = !session.reciteMode;
+        showToast(session.reciteMode ? '已切至背题模式' : '已切回做题模式');
+        renderQuestion();
+      });
+      $('#btn-open-sheet').addEventListener('click', openSheet);
+      $('#btn-close-sheet').addEventListener('click', () => closeModal('#modal-sheet'));
+      $('#modal-sheet').addEventListener('click', (e) => { if (e.target.id === 'modal-sheet') closeModal('#modal-sheet'); });
+
+      $('#btn-prev').addEventListener('click', () => {
+        if (session.index > 0) { session.index--; renderQuestion(); }
+      });
+      $('#btn-next').addEventListener('click', () => {
+        if (session.mode === 'exam' && !session.examSubmitted && session.index === session.list.length - 1) {
+          submitExam();
+          return;
+        }
+        if (session.index < session.list.length - 1) { session.index++; renderQuestion(); }
+      });
+      $('#btn-star').addEventListener('click', () => {
+        const q = session.list[session.index];
+        if (q) toggleStar(q.id);
+      });
+
+      // 宋韵设置抽屉
+      function openPref() { $('#modal-pref').classList.add('open'); }
+      $('#btn-pref-home').addEventListener('click', openPref);
+      $('#btn-pref-prac').addEventListener('click', openPref);
+      $('#btn-close-pref').addEventListener('click', () => closeModal('#modal-pref'));
+      $('#modal-pref').addEventListener('click', (e) => { if (e.target.id === 'modal-pref') closeModal('#modal-pref'); });
+
+      $$('#theme-picks .theme-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.pick;
+          saveState();
+          applyPrefs();
+        });
+      });
+
+      $$('#font-picks .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.font = btn.dataset.font;
+          saveState();
+          applyPrefs();
+        });
+      });
+
+      $('#sw-autonext').addEventListener('click', () => {
+        state.autoNext = !state.autoNext;
+        saveState();
+        applyPrefs();
+      });
+
+      $('#btn-clear-wrong').addEventListener('click', () => {
+        if (!state.wrongIds.length) { showToast('错题本已是空的'); return; }
+        state.wrongIds = [];
+        saveState();
+        closeModal('#modal-pref');
+        renderHome();
+        showToast('已清空错题本');
+      });
+
+      $('#btn-clear-all').addEventListener('click', () => {
+        if (!confirm('确定要重置全部刷题进度、错题本与收藏夹吗？')) return;
+        state.records = {};
+        state.wrongIds = [];
+        state.starIds = [];
+        state.lastSeq = { filterType: state.filterType, index: 0 };
+        saveState();
+        closeModal('#modal-pref');
+        showView('home');
+        showToast('已重置全部刷题记录');
+      });
+
+      // 键盘方向键支持（电脑端预览也顺手）
+      document.addEventListener('keydown', (e) => {
+        if (!$('#view-practice').classList.contains('active')) return;
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        if (e.key === 'ArrowLeft' && session.index > 0) { session.index--; renderQuestion(); }
+        if (e.key === 'ArrowRight' && session.index < session.list.length - 1) { session.index++; renderQuestion(); }
+      });
+
+      /* ===== 初始化 ===== */
+      applyPrefs();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
